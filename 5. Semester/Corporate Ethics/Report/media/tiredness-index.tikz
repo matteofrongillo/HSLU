@@ -1,0 +1,68 @@
+% Vector recreation of tiredness-index.png; standard TikZ, no shell escape.
+% Coordinates use the original image dimensions for faithful proportions.
+% Marker centres traced from the source PNG; unprovided decimals are not inferred.
+% The original Chart Title and Series1 labels are deliberately retained.
+% R12 tiredness of 98 is confirmed in the report and agrees with the traced marker.
+\begin{tikzpicture}[x=1pt,y=-1pt,
+    font=\sffamily\fontsize{10}{12}\selectfont,
+    line cap=round,line join=round]
+    \path[use as bounding box] (0,0) rectangle (476,279);
+    \fill[white] (0,0) rectangle (476,279);
+    \definecolor{chartD9D9D9}{HTML}{D9D9D9}
+    \draw[chartD9D9D9,line width=0.65pt] (0.5,0.5) -- (475.5,0.5) -- (475.5,278.5) -- (0.5,278.5) -- (0.5,0.5);
+    \definecolor{chart595959}{HTML}{595959}
+    \node[anchor=center,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{17}{20.4}\selectfont] at (238,23) {Tiredness index};
+    \draw[chartD9D9D9,line width=0.65pt] (48,211) -- (466,211);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,211) {0,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,194.8) -- (466,194.8);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,194.8) {10,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,178.6) -- (466,178.6);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,178.6) {20,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,162.4) -- (466,162.4);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,162.4) {30,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,146.2) -- (466,146.2);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,146.2) {40,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,130) -- (466,130);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,130) {50,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,113.8) -- (466,113.8);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,113.8) {60,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,97.6) -- (466,97.6);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,97.6) {70,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,81.4) -- (466,81.4);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,81.4) {80,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,65.2) -- (466,65.2);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,65.2) {90,0};
+    \draw[chartD9D9D9,line width=0.65pt] (48,49) -- (466,49);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (36,49) {100,0};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (65,222) {Round 1};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (100,222) {Round 2};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (135,222) {Round 3};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (170,222) {Round 4};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (204,222) {Round 5};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (239,222) {Round 6};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (274,222) {Round 7};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (309,222) {Round 8};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (344,222) {Round 9};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (379,222) {Round 10};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (414,222) {Round 11};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (448,222) {Round 12};
+    % Series: Series1
+    % Marker centres digitised from the PNG; these are drawing coordinates, not claimed exact simulation data.
+    \definecolor{chart4472C4}{HTML}{4472C4}
+    \draw[chart4472C4,line width=2.2pt] (65,105) -- (100,128) -- (135,211) -- (170,99) -- (204,117) -- (239,117) -- (274,211) -- (309,211) -- (344,190) -- (379,175) -- (414,163) -- (448,52);
+    \fill[chart4472C4] (65,105) circle[radius=2.85pt];
+    \fill[chart4472C4] (100,128) circle[radius=2.85pt];
+    \fill[chart4472C4] (135,211) circle[radius=2.85pt];
+    \fill[chart4472C4] (170,99) circle[radius=2.85pt];
+    \fill[chart4472C4] (204,117) circle[radius=2.85pt];
+    \fill[chart4472C4] (239,117) circle[radius=2.85pt];
+    \fill[chart4472C4] (274,211) circle[radius=2.85pt];
+    \fill[chart4472C4] (309,211) circle[radius=2.85pt];
+    \fill[chart4472C4] (344,190) circle[radius=2.85pt];
+    \fill[chart4472C4] (379,175) circle[radius=2.85pt];
+    \fill[chart4472C4] (414,163) circle[radius=2.85pt];
+    \fill[chart4472C4] (448,52) circle[radius=2.85pt];
+    \draw[chart4472C4,line width=2.2pt] (209,269) -- (235,269);
+    \fill[chart4472C4] (222,269) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (238,269) {Tiredness index [-]};
+\end{tikzpicture}

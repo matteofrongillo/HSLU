@@ -1,0 +1,56 @@
+% Vector recreation of bop-simulation.png; standard TikZ, no shell escape.
+% Coordinates use the original image dimensions for faithful proportions.
+% Baseline BOP is 4; R1--R12 values were explicitly confirmed by the user.
+\begin{tikzpicture}[x=1pt,y=-1pt,
+    font=\sffamily\fontsize{10}{12}\selectfont,
+    line cap=round,line join=round]
+    \path[use as bounding box] (0,0) rectangle (474,245);
+    \fill[white] (0,0) rectangle (474,245);
+    \definecolor{chartD9D9D9}{HTML}{D9D9D9}
+    \draw[chartD9D9D9,line width=0.65pt] (0.5,2.5) -- (473.5,2.5) -- (473.5,244.5) -- (0.5,244.5) -- (0.5,2.5);
+    \definecolor{chart595959}{HTML}{595959}
+    \node[anchor=center,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{16}{19.2}\selectfont] at (237,26) {Remaining BOP};
+    \draw[chartD9D9D9,line width=0.65pt] (24,160) -- (463,160);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (12,160) {0};
+    \draw[chartD9D9D9,line width=0.65pt] (24,133) -- (463,133);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (12,133) {1};
+    \draw[chartD9D9D9,line width=0.65pt] (24,106) -- (463,106);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (12,106) {2};
+    \draw[chartD9D9D9,line width=0.65pt] (24,79) -- (463,79);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (12,79) {3};
+    \draw[chartD9D9D9,line width=0.65pt] (24,52) -- (463,52);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (12,52) {4};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (40,175) {Baseline};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (74,175) {Round 1};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (108,175) {Round 2};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (142,175) {Round 3};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (176,175) {Round 4};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (210,175) {Round 5};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (244,175) {Round 6};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (278,175) {Round 7};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (312,175) {Round 8};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (346,175) {Round 9};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (380,175) {Round 10};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (414,175) {Round 11};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (448,175) {Round 12};
+    % Series: Remaining BOP
+    % Values in category order: 4, 3, 2, 4, 3, 2, 1, 0, 0, 4, 3, 2, 1.
+    \definecolor{chartFFC000}{HTML}{FFC000}
+    \draw[chartFFC000,line width=2.2pt] (40,52) -- (74,79) -- (108,106) -- (142,52) -- (176,79) -- (210,106) -- (244,133) -- (278,160) -- (312,160) -- (346,52) -- (380,79) -- (414,106) -- (448,133);
+    \fill[chartFFC000] (40,52) circle[radius=2.85pt];
+    \fill[chartFFC000] (74,79) circle[radius=2.85pt];
+    \fill[chartFFC000] (108,106) circle[radius=2.85pt];
+    \fill[chartFFC000] (142,52) circle[radius=2.85pt];
+    \fill[chartFFC000] (176,79) circle[radius=2.85pt];
+    \fill[chartFFC000] (210,106) circle[radius=2.85pt];
+    \fill[chartFFC000] (244,133) circle[radius=2.85pt];
+    \fill[chartFFC000] (278,160) circle[radius=2.85pt];
+    \fill[chartFFC000] (312,160) circle[radius=2.85pt];
+    \fill[chartFFC000] (346,52) circle[radius=2.85pt];
+    \fill[chartFFC000] (380,79) circle[radius=2.85pt];
+    \fill[chartFFC000] (414,106) circle[radius=2.85pt];
+    \fill[chartFFC000] (448,133) circle[radius=2.85pt];
+    \draw[chartFFC000,line width=2.2pt] (188,231) -- (214,231);
+    \fill[chartFFC000] (201,231) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont] at (217,231) {Remaining BOP};
+\end{tikzpicture}

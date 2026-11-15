@@ -1,0 +1,224 @@
+% Vector recreation of crew-management.png; standard TikZ, no shell escape.
+% Coordinates use the original image dimensions for faithful proportions.
+% Crew counts reconstructed from the labelled PNG axis; all nine source series retained.
+% Training is a two-round process: simultaneous trainees and newly assigned trainees differ.
+% Off Rig and In Training are separate plotted series; their R9 values are intentionally different.
+\begin{tikzpicture}[x=1pt,y=-1pt,
+    font=\sffamily\fontsize{10}{12}\selectfont,
+    line cap=round,line join=round]
+    \path[use as bounding box] (0,0) rectangle (474,528);
+    \fill[white] (0,0) rectangle (474,528);
+    \definecolor{chartD9D9D9}{HTML}{D9D9D9}
+    \draw[chartD9D9D9,line width=0.65pt] (3.5,2.5) -- (473.5,2.5) -- (473.5,527.5) -- (3.5,527.5) -- (3.5,2.5);
+    \definecolor{chart595959}{HTML}{595959}
+    \node[anchor=center,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{16}{19.2}\selectfont] at (240,25) {Crew};
+    \draw[chartD9D9D9,line width=0.65pt] (41,399) -- (468,399);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (29,399) {0};
+    \draw[chartD9D9D9,line width=0.65pt] (41,349.286) -- (468,349.286);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (29,349.286) {20};
+    \draw[chartD9D9D9,line width=0.65pt] (41,299.571) -- (468,299.571);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (29,299.571) {40};
+    \draw[chartD9D9D9,line width=0.65pt] (41,249.857) -- (468,249.857);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (29,249.857) {60};
+    \draw[chartD9D9D9,line width=0.65pt] (41,200.143) -- (468,200.143);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (29,200.143) {80};
+    \draw[chartD9D9D9,line width=0.65pt] (41,150.429) -- (468,150.429);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (29,150.429) {100};
+    \draw[chartD9D9D9,line width=0.65pt] (41,100.714) -- (468,100.714);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (29,100.714) {120};
+    \draw[chartD9D9D9,line width=0.65pt] (41,51) -- (468,51);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (29,51) {140};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (57,415) {Baseline};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (89.917,415) {Round 1};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (122.833,415) {Round 2};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (155.75,415) {Round 3};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (188.667,415) {Round 4};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (221.583,415) {Round 5};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (254.5,415) {Round 6};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (287.417,415) {Round 7};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (320.333,415) {Round 8};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (353.25,415) {Round 9};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (386.167,415) {Round 10};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (419.083,415) {Round 11};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (452,415) {Round 12};
+    % Series: On Rig
+    % Values in category order: 105, 110, 105, 105, 112, 117, 117, 117, 117, 122, 102, 97, 92.
+    \definecolor{chart4472C4}{HTML}{4472C4}
+    \draw[chart4472C4,line width=2.2pt] (57,138) -- (89.917,125.571) -- (122.833,138) -- (155.75,138) -- (188.667,120.6) -- (221.583,108.171) -- (254.5,108.171) -- (287.417,108.171) -- (320.333,108.171) -- (353.25,95.743) -- (386.167,145.457) -- (419.083,157.886) -- (452,170.314);
+    \fill[chart4472C4] (57,138) circle[radius=2.85pt];
+    \fill[chart4472C4] (89.917,125.571) circle[radius=2.85pt];
+    \fill[chart4472C4] (122.833,138) circle[radius=2.85pt];
+    \fill[chart4472C4] (155.75,138) circle[radius=2.85pt];
+    \fill[chart4472C4] (188.667,120.6) circle[radius=2.85pt];
+    \fill[chart4472C4] (221.583,108.171) circle[radius=2.85pt];
+    \fill[chart4472C4] (254.5,108.171) circle[radius=2.85pt];
+    \fill[chart4472C4] (287.417,108.171) circle[radius=2.85pt];
+    \fill[chart4472C4] (320.333,108.171) circle[radius=2.85pt];
+    \fill[chart4472C4] (353.25,95.743) circle[radius=2.85pt];
+    \fill[chart4472C4] (386.167,145.457) circle[radius=2.85pt];
+    \fill[chart4472C4] (419.083,157.886) circle[radius=2.85pt];
+    \fill[chart4472C4] (452,170.314) circle[radius=2.85pt];
+    % Series: Off Rig
+    % Values in category order: 0, 5, 10, 10, 10, 10, 10, 10, 10, 5, 0, 5, 10.
+    \definecolor{chartED7D31}{HTML}{ED7D31}
+    \draw[chartED7D31,line width=2.2pt] (57,399) -- (89.917,386.571) -- (122.833,374.143) -- (155.75,374.143) -- (188.667,374.143) -- (221.583,374.143) -- (254.5,374.143) -- (287.417,374.143) -- (320.333,374.143) -- (353.25,386.571) -- (386.167,399) -- (419.083,386.571) -- (452,374.143);
+    \fill[chartED7D31] (57,399) circle[radius=2.85pt];
+    \fill[chartED7D31] (89.917,386.571) circle[radius=2.85pt];
+    \fill[chartED7D31] (122.833,374.143) circle[radius=2.85pt];
+    \fill[chartED7D31] (155.75,374.143) circle[radius=2.85pt];
+    \fill[chartED7D31] (188.667,374.143) circle[radius=2.85pt];
+    \fill[chartED7D31] (221.583,374.143) circle[radius=2.85pt];
+    \fill[chartED7D31] (254.5,374.143) circle[radius=2.85pt];
+    \fill[chartED7D31] (287.417,374.143) circle[radius=2.85pt];
+    \fill[chartED7D31] (320.333,374.143) circle[radius=2.85pt];
+    \fill[chartED7D31] (353.25,386.571) circle[radius=2.85pt];
+    \fill[chartED7D31] (386.167,399) circle[radius=2.85pt];
+    \fill[chartED7D31] (419.083,386.571) circle[radius=2.85pt];
+    \fill[chartED7D31] (452,374.143) circle[radius=2.85pt];
+    % Series: Injured
+    % Values in category order: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.
+    \definecolor{chartA5A5A5}{HTML}{A5A5A5}
+    \draw[chartA5A5A5,line width=2.2pt] (57,399) -- (89.917,399) -- (122.833,399) -- (155.75,399) -- (188.667,399) -- (221.583,399) -- (254.5,399) -- (287.417,399) -- (320.333,399) -- (353.25,399) -- (386.167,399) -- (419.083,399) -- (452,399);
+    \fill[chartA5A5A5] (57,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (89.917,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (122.833,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (155.75,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (188.667,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (221.583,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (254.5,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (287.417,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (320.333,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (353.25,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (386.167,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (419.083,399) circle[radius=2.85pt];
+    \fill[chartA5A5A5] (452,399) circle[radius=2.85pt];
+    % Series: In Training
+    % Values in category order: 0, 5, 10, 10, 10, 10, 10, 10, 10, 10, 0, 5, 10.
+    \definecolor{chartFFC000}{HTML}{FFC000}
+    \draw[chartFFC000,line width=2.2pt] (57,399) -- (89.917,386.571) -- (122.833,374.143) -- (155.75,374.143) -- (188.667,374.143) -- (221.583,374.143) -- (254.5,374.143) -- (287.417,374.143) -- (320.333,374.143) -- (353.25,374.143) -- (386.167,399) -- (419.083,386.571) -- (452,374.143);
+    \fill[chartFFC000] (57,399) circle[radius=2.85pt];
+    \fill[chartFFC000] (89.917,386.571) circle[radius=2.85pt];
+    \fill[chartFFC000] (122.833,374.143) circle[radius=2.85pt];
+    \fill[chartFFC000] (155.75,374.143) circle[radius=2.85pt];
+    \fill[chartFFC000] (188.667,374.143) circle[radius=2.85pt];
+    \fill[chartFFC000] (221.583,374.143) circle[radius=2.85pt];
+    \fill[chartFFC000] (254.5,374.143) circle[radius=2.85pt];
+    \fill[chartFFC000] (287.417,374.143) circle[radius=2.85pt];
+    \fill[chartFFC000] (320.333,374.143) circle[radius=2.85pt];
+    \fill[chartFFC000] (353.25,374.143) circle[radius=2.85pt];
+    \fill[chartFFC000] (386.167,399) circle[radius=2.85pt];
+    \fill[chartFFC000] (419.083,386.571) circle[radius=2.85pt];
+    \fill[chartFFC000] (452,374.143) circle[radius=2.85pt];
+    % Series: Current Count
+    % Values in category order: 105, 115, 115, 115, 122, 127, 127, 127, 127, 127, 102, 102, 102.
+    \definecolor{chart5B9BD5}{HTML}{5B9BD5}
+    \draw[chart5B9BD5,line width=2.2pt] (57,138) -- (89.917,113.143) -- (122.833,113.143) -- (155.75,113.143) -- (188.667,95.743) -- (221.583,83.314) -- (254.5,83.314) -- (287.417,83.314) -- (320.333,83.314) -- (353.25,83.314) -- (386.167,145.457) -- (419.083,145.457) -- (452,145.457);
+    \fill[chart5B9BD5] (57,138) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (89.917,113.143) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (122.833,113.143) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (155.75,113.143) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (188.667,95.743) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (221.583,83.314) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (254.5,83.314) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (287.417,83.314) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (320.333,83.314) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (353.25,83.314) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (386.167,145.457) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (419.083,145.457) circle[radius=2.85pt];
+    \fill[chart5B9BD5] (452,145.457) circle[radius=2.85pt];
+    % Series: Initial Count
+    % Values in category order: 105, 105, 115, 115, 115, 122, 127, 127, 127, 127, 127, 102, 102.
+    \definecolor{chart70AD47}{HTML}{70AD47}
+    \draw[chart70AD47,line width=2.2pt] (57,138) -- (89.917,138) -- (122.833,113.143) -- (155.75,113.143) -- (188.667,113.143) -- (221.583,95.743) -- (254.5,83.314) -- (287.417,83.314) -- (320.333,83.314) -- (353.25,83.314) -- (386.167,83.314) -- (419.083,145.457) -- (452,145.457);
+    \fill[chart70AD47] (57,138) circle[radius=2.85pt];
+    \fill[chart70AD47] (89.917,138) circle[radius=2.85pt];
+    \fill[chart70AD47] (122.833,113.143) circle[radius=2.85pt];
+    \fill[chart70AD47] (155.75,113.143) circle[radius=2.85pt];
+    \fill[chart70AD47] (188.667,113.143) circle[radius=2.85pt];
+    \fill[chart70AD47] (221.583,95.743) circle[radius=2.85pt];
+    \fill[chart70AD47] (254.5,83.314) circle[radius=2.85pt];
+    \fill[chart70AD47] (287.417,83.314) circle[radius=2.85pt];
+    \fill[chart70AD47] (320.333,83.314) circle[radius=2.85pt];
+    \fill[chart70AD47] (353.25,83.314) circle[radius=2.85pt];
+    \fill[chart70AD47] (386.167,83.314) circle[radius=2.85pt];
+    \fill[chart70AD47] (419.083,145.457) circle[radius=2.85pt];
+    \fill[chart70AD47] (452,145.457) circle[radius=2.85pt];
+    % Series: New Hires
+    % Values in category order: 0, 10, 0, 0, 7, 5, 0, 0, 0, 0, 0, 0, 0.
+    \definecolor{chart264478}{HTML}{264478}
+    \draw[chart264478,line width=2.2pt] (57,399) -- (89.917,374.143) -- (122.833,399) -- (155.75,399) -- (188.667,381.6) -- (221.583,386.571) -- (254.5,399) -- (287.417,399) -- (320.333,399) -- (353.25,399) -- (386.167,399) -- (419.083,399) -- (452,399);
+    \fill[chart264478] (57,399) circle[radius=2.85pt];
+    \fill[chart264478] (89.917,374.143) circle[radius=2.85pt];
+    \fill[chart264478] (122.833,399) circle[radius=2.85pt];
+    \fill[chart264478] (155.75,399) circle[radius=2.85pt];
+    \fill[chart264478] (188.667,381.6) circle[radius=2.85pt];
+    \fill[chart264478] (221.583,386.571) circle[radius=2.85pt];
+    \fill[chart264478] (254.5,399) circle[radius=2.85pt];
+    \fill[chart264478] (287.417,399) circle[radius=2.85pt];
+    \fill[chart264478] (320.333,399) circle[radius=2.85pt];
+    \fill[chart264478] (353.25,399) circle[radius=2.85pt];
+    \fill[chart264478] (386.167,399) circle[radius=2.85pt];
+    \fill[chart264478] (419.083,399) circle[radius=2.85pt];
+    \fill[chart264478] (452,399) circle[radius=2.85pt];
+    % Series: Terminations
+    % Values in category order: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0.
+    \definecolor{chart9E480E}{HTML}{9E480E}
+    \draw[chart9E480E,line width=2.2pt] (57,399) -- (89.917,399) -- (122.833,399) -- (155.75,399) -- (188.667,399) -- (221.583,399) -- (254.5,399) -- (287.417,399) -- (320.333,399) -- (353.25,399) -- (386.167,336.857) -- (419.083,399) -- (452,399);
+    \fill[chart9E480E] (57,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (89.917,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (122.833,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (155.75,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (188.667,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (221.583,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (254.5,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (287.417,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (320.333,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (353.25,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (386.167,336.857) circle[radius=2.85pt];
+    \fill[chart9E480E] (419.083,399) circle[radius=2.85pt];
+    \fill[chart9E480E] (452,399) circle[radius=2.85pt];
+    % Series: Fatalities
+    % Values in category order: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.
+    \definecolor{chart636363}{HTML}{636363}
+    \draw[chart636363,line width=2.2pt] (57,399) -- (89.917,399) -- (122.833,399) -- (155.75,399) -- (188.667,399) -- (221.583,399) -- (254.5,399) -- (287.417,399) -- (320.333,399) -- (353.25,399) -- (386.167,399) -- (419.083,399) -- (452,399);
+    \fill[chart636363] (57,399) circle[radius=2.85pt];
+    \fill[chart636363] (89.917,399) circle[radius=2.85pt];
+    \fill[chart636363] (122.833,399) circle[radius=2.85pt];
+    \fill[chart636363] (155.75,399) circle[radius=2.85pt];
+    \fill[chart636363] (188.667,399) circle[radius=2.85pt];
+    \fill[chart636363] (221.583,399) circle[radius=2.85pt];
+    \fill[chart636363] (254.5,399) circle[radius=2.85pt];
+    \fill[chart636363] (287.417,399) circle[radius=2.85pt];
+    \fill[chart636363] (320.333,399) circle[radius=2.85pt];
+    \fill[chart636363] (353.25,399) circle[radius=2.85pt];
+    \fill[chart636363] (386.167,399) circle[radius=2.85pt];
+    \fill[chart636363] (419.083,399) circle[radius=2.85pt];
+    \fill[chart636363] (452,399) circle[radius=2.85pt];
+    \draw[chart4472C4,line width=2.2pt] (95,471) -- (121,471);
+    \fill[chart4472C4] (108,471) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (124,471) {On Rig};
+    \draw[chartED7D31,line width=2.2pt] (196,471) -- (222,471);
+    \fill[chartED7D31] (209,471) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (225,471) {Off Rig};
+    \draw[chartA5A5A5,line width=2.2pt] (298,471) -- (324,471);
+    \fill[chartA5A5A5] (311,471) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (327,471) {Injured};
+    \draw[chartFFC000,line width=2.2pt] (95,493) -- (121,493);
+    \fill[chartFFC000] (108,493) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (124,493) {In Training};
+    \draw[chart5B9BD5,line width=2.2pt] (196,493) -- (222,493);
+    \fill[chart5B9BD5] (209,493) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (225,493) {Current Count};
+    \draw[chart70AD47,line width=2.2pt] (298,493) -- (324,493);
+    \fill[chart70AD47] (311,493) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (327,493) {Initial Count};
+    \draw[chart264478,line width=2.2pt] (95,515) -- (121,515);
+    \fill[chart264478] (108,515) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (124,515) {New Hires};
+    \draw[chart9E480E,line width=2.2pt] (196,515) -- (222,515);
+    \fill[chart9E480E] (209,515) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (225,515) {Terminations};
+    \draw[chart636363,line width=2.2pt] (298,515) -- (324,515);
+    \fill[chart636363] (311,515) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9.3}{11.16}\selectfont] at (327,515) {Fatalities};
+\end{tikzpicture}

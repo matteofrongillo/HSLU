@@ -17,21 +17,24 @@
 
 \pdftitle{Report-Maersk-Developer-CE-SB}
 
-% === TEXT ===
 \begin{document}
 \thispagestyle{empty}
 
 \vspace*{1.5cm}
 
 \textbf{\huge Report Maersk Developer Oil Rig}\\[.25cm]
-{\large Bürli Norman, Frongillo Matteo, Spichtig David}\\[3.5cm]
+{\large
+Bürli Norman (CEO)\\[1ex]
+Frongillo Matteo (CFO)\\[1ex]
+Spichtig David (CCO)
+}\\[3.5cm]
 \begin{center}
     \includegraphics[\lw=.8]{media/main-page.png}\\
 \end{center}
 
 \vfill
 
-{\large HS26 -- Corporate Ethics and Sustainability -- Prof. Dr. Claas Wagner}
+{\large HS 2026 -- Corporate Ethics and Sustainable Business -- Prof.\ Claas Wagner}
 
 \newpage
 \noindent\fbox{%
@@ -47,125 +50,91 @@
 }
 
 \section*{Initial strategy}
-The group's initial strategy prioritizes safety while seeking profitable
-production, combining planned overhauls, maintenance spending, and crew development.
-
-\subsection*{Production volume}
-In practice round 1 (PR1), the production volume was tested by increasing
-the production to its maximum (1,650,000 bbls) and hiring more workers.
-This allowed the group to understand how extreme conditions affect the sustainability factors.\\
-The takeaway for PR1 was that increasing the production volume to
-its maximum value was not the correct strategy under the specific starting conditions of PR1,
-as profit was reduced by high hiring costs.
-
-In practice round 2 (PR2), the focus shifted from maximizing crude oil
-production to testing a more safety-oriented approach.
-
-Decisions in PR1 and PR2 were made to understand how the economic factors
-respond to these decisions.
-
-The production volume in Round 1 was set to 1,300,000 bbls. To ensure a
-high volume, ten workers were hired. The same strategy was applied
-for Round 2.
-
-After Round 1 and Round 2, the group was breaking even.
-This result is helpful in identifying the threshold at which production
-becomes profitable under specific conditions.
-
-The next steps in production aim to keep the company profitable.
-
-\subsection*{Overhauls}
-The overhaul schedule in \autoref{fig:overhauls} illustrates how the
-timing of major overhauls affects the BOP (Blow out preventer) value over successive rounds.
-\begin{figure}[H]
-    \centering
-    \resizebox{.9\linewidth}{!}{\input{media/bop_rounds.tikz}}
-    \caption{BOP planning schedule}
-    \label{fig:overhauls}
-\end{figure}
-
-The weather report predicts Beaufort 10 (Storm) in Round 3.
-A shut-in is necessary if a storm occurs, as the platform and the oil pumps might
-be compromised. An early overhaul is the best option
-because it restores the BOP before the expected storm, reducing the risk of a blowout.
-Assuming that a Beaufort 10 will occur only in Round 3, this strategy allows
-crude oil production to continue for multiple rounds, meaning that major overhauls
-would only be needed in Rounds 8 and 9.
-
-The overhaul schedule aims to keep the BOP value above 0. The risk of a blowout
-exists regardless of the BOP value, but once it reaches 0, the BOP can no longer
-effectively prevent a blowout.
-
-\subsection*{Maintenance and safety spending}
-Regular maintenance spending aims to keep the Rig Equipment Condition Index
-(RECI) above its baseline value of 100.
-
-Two spending approaches are being considered:
-\begin{enumerate}
-    \item Invest in maintenance and safety to keep the probability of failures and accidents low\\
-    $\to$ Higher spending, lower risk
-    \begin{table}[H]
-        \centering
-        \caption{Maintenance and safety expenditure}
-        \begin{tabularx}{0.8\linewidth}{*{4}{>{\centering\arraybackslash}X}}
-            \toprule
-            & \makecell[c]{\textbf{Maintenance}\\\textbf{[\$/bbl.]}} & \textbf{Safety [\$]} & \textbf{RECI}\\
-            \midrule
-            \textbf{Baseline} & 8 & 1,200,000 & 100\\
-            \textbf{Round 1} & 12 & 2,000,000 & 141\\
-            \textbf{Round 2} & 12 & 2,000,000 & 182\\
-            \bottomrule
-        \end{tabularx}
-    \end{table}
-    \item Let the RECI degrade and restore it to its baseline value (100) during major overhauls perfomed every six rounds.\\
-    $\to$ Cheap but risky. 
-\end{enumerate}
-
-During Rounds 1 and 2, the first strategy was used.
-To decide which strategy to adopt, a better understanding of the RECI and its effect on safety is needed.
-
-\subsection*{Crew management}
-Five crew members were hired in Round 1 to support increased production
-while keeping the tiredness index low.
-
-Each round, five crew members receive training, allowing expertise to develop over time while
-keeping training costs low.
-
-\section*{Ethical Questions}
-\subsection*{\#1: Arctic Investment Opportunity}
-The Arctic investment was considered too risky given the expected
-return and the high initial cost. Therefore, no investment was made.
-
-\subsection*{\#2: Backup Battery}
-The BOP backup battery test costs approximately \$5 million.
+\subsection*{Practice rounds}
+In practice round 1 (PR1), we set the maximum permitted production volume to test the limit.
+At the same time, we hired 25 crew members to compensate for the increased crew utilisation.
+\textcolor{black}{We recorded net cash of \$20.1 million, while the tiredness index remained around 70.}
 
 \begin{table}[H]
     \centering
-    \caption{Cost and probability comparison of a blowout and the BOP backup battery test}
-    \label{tab:backup-battery}
-    \definecolor{backupBatteryGreen}{HTML}{00B050}
-    \renewcommand{\arraystretch}{1.4}
-    \setlength{\extrarowheight}{4pt}
-    \begin{tabularx}{0.92\linewidth}{>{\raggedright\arraybackslash}X *{3}{>{\centering\arraybackslash}X}}
+    \caption{Practice-round inputs and results}
+    \label{tab:practice-rounds}
+    \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X *{2}{>{\raggedright\arraybackslash}X}}
         \toprule
-        & \makecell[c]{\textbf{Cost}\\\textbf{[1e6 \$]}} & \makecell[c]{\textbf{Estimated chance}\\\textbf{[\%]}} & \makecell[c]{\textbf{Normalized cost}\\\textbf{[1e6 \$]}}\\
+        & \textbf{Practice round 1} & \textbf{Practice round 2}\\
         \midrule
-        \textbf{Blowout (minimum)} & 250 & 1 & 2.5\\
-        \makecell[l]{\textbf{Backup Battery}\\\textbf{test of BOP}} & 5 & 100 & \cellcolor{backupBatteryGreen}5\\
-        \textbf{Blowout (realistic)} & 500 & 1 & \cellcolor{backupBatteryGreen}5\\
+        Production volume [million bbl] & 1.65 & 1.4\\
+        Hires & 25 & 5\\
+        Tiredness index & 70.5 & 57.6\\
+        Maintenance [\$/bbl] & 8 & 30\\
+        Safety spending & \$1.2 million & \$5 million\\
+        RECI & 50 & 373\\
+        Net cash & \$20.1 million & \$3.3 million\\
         \bottomrule
     \end{tabularx}
 \end{table}
 
+In PR2, we set maintenance spending to \$30 per barrel and safety spending to \$5 million.
+This resulted in a high Rig Equipment Condition Index (RECI), well above what was needed for safe operation.
+Based on the practice rounds, we adopted 70 as our working upper target for the tiredness index.
 
-A blowout has an estimated minimum cost of \$250 million, while a
-more realistic estimate is \$500 million.
-Assuming a 1\% probability of blowout, the expected cost would be
-\$5 million, equal to the cost of the test \parenref{tab:backup-battery}.
+\subsection*{Production volume}
+We initially set production to 1.3 million barrels, based on the information gathered in PR1 and PR2.
+The goal was to use conservative initial inputs and avoid an early blowout.
+We planned to adjust the inputs as more information became available in subsequent rounds.
 
-Under these assumptions, the test costs as much as the estimated expected
-loss from a blowout. Carrying out the test is justified as a precaution
-to verify the backup system's reliability before relying on it during production.
+\subsection*{Overhauls}
+\textcolor{black}{Our strategy was to keep the blowout preventer (BOP) value above zero during production, because otherwise the blowout protection would not function optimally in an emergency.}
+To determine the timing of overhauls, we plotted the BOP progression over R1--R12 in \autoref{fig:overhauls}.
+\begin{figure}[H]
+    \centering
+    \resizebox{.9\linewidth}{!}{\input{media/bop_rounds.tikz}}
+    \vspace*{-.5cm}
+    \caption[Initial BOP planning schedule]{Initial BOP planning schedule}
+    \label{fig:overhauls}
+\end{figure}
+
+We scheduled the first overhaul in R3 because of a predicted storm, resulting in a BOP value of 4.
+\textcolor{black}{From there, the goal was to extract oil in R4--R6 and build cash reserves to fund the complete overhaul in R7--R8.}
+
+\subsection*{Maintenance and safety spending}
+According to the simulation rules, RECI returns to 100 following a successful overhaul.
+This meant that we could follow either of two approaches:
+\begin{enumerate}
+    \item Maintain a reasonable equipment condition by investing in maintenance and safety to support safe and reliable operation.
+    We started above the baseline, with maintenance spending of \$12 per barrel and safety spending of \$2 million.
+    This increased RECI by approximately 40 points in each of the first two rounds.
+    \begin{table}[H]
+        \centering
+        \caption{Initial maintenance and safety spending}
+        \label{tab:initial-maintenance}
+        \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+            \toprule
+            & \makecell[c]{\textbf{Maintenance}\\\textbf{[\$/barrel]}} & \textbf{Safety spending} & \textbf{RECI}\\
+            \midrule
+            \textbf{Baseline} & 8 & \$1.2 million & 100\\
+            \textbf{R1} & 12 & \$2 million & 141\\
+            \textbf{R2} & 12 & \$2 million & 182\\
+            \bottomrule
+        \end{tabularx}
+    \end{table}
+    \item Allow RECI to decline during production by spending below the baseline levels.
+    This would result in RECI falling below 100 and could increase the probability of a blowout despite proper BOP servicing.
+    An overhaul would then restore RECI to 100.
+\end{enumerate}
+
+We chose the first option because it was safer.
+Our main goal was to ensure safety and reduce accidents and accidental pollution.
+
+\subsection*{Crew management}
+We planned to hire modest numbers of crew members, no more than 15 at a time, to support production above the default baseline while keeping the tiredness index at or below our working target of 70.
+
+We trained five crew members per round to spread training expenditure and limit the number unavailable for operations at any one time.
+Training lasted two rounds, so the overlapping groups usually meant that ten crew members were away for training simultaneously.
+\textcolor{black}{Training was intended to develop crew competence, but our results do not establish how much it reduced accident or blowout risk.}
+
+\subsection*{Ethical question 1: Arctic investment opportunity}
+We considered the Arctic investment too risky for its potential future return and therefore decided not to invest.
 
 \newpage
 \noindent\fbox{%
@@ -180,10 +149,38 @@ to verify the backup system's reliability before relying on it during production
     \end{minipage}%
 }
 
+\section*{Industry pollution control initiative}
+In R4, we voted against the voluntary industry pollution control initiative.
+The initiative required all offshore rigs to install at least Type A pollution control equipment if 75\% or more of the companies voted in favour.
+
+The main argument against the initiative was the additional financial cost.
+Installing pollution control equipment would increase expenses and potentially reduce profitability.
+In R4, we already recorded an operating loss of \$13.2 million, with operating expenses of \$222.2 million compared with revenue of \$209 million.
+We therefore wanted to avoid unnecessary costs until we reached the break-even point.
+
+However, there were also strong arguments in favour.
+If every company was required to install the equipment, no individual company would face a competitive disadvantage.
+Furthermore, the initiative could help prevent stricter government regulations.
+According to the industry report, the proposed legislation had approximately a 50\% chance of reaching the President for signature.
+It would limit production to 1.4 million barrels per round and require companies to spend at least \$10 per barrel on maintenance and \$1.5 million per round on safety.
+
+Even though we were already spending \$12 per barrel on maintenance and \$2 million on safety, supporting the initiative could have helped the industry demonstrate environmental responsibility and potentially avoid further government intervention.
+
+From the perspective of ethical egoism, voting against the initiative can be justified because it protected our company's immediate financial interests.
+However, egoism could also support voting in favour if avoiding future regulations and environmental liabilities created greater long-term benefits.
+
+From a utilitarian perspective, supporting the initiative would likely have been the better decision.
+Although companies would face additional costs, reducing pollution would benefit society, marine ecosystems and future generations.
+These collective benefits could outweigh the financial disadvantages.
+
+The two theories therefore do not necessarily lead to the same conclusion.
+We find the utilitarian perspective more convincing in this situation because environmental damage affects far more people than just the companies operating the rigs.
+Even though we voted against the initiative, we recognise that supporting it would have been more responsible from a broader societal perspective.
+
 \newpage
 \noindent\fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-    Q3: Analyze strategy-evolution during the simulation.
+    Q3: Analyse strategy evolution during the simulation.
     \begin{itemize}
         \item Explain any major strategy change and the decision process behind.\\
         (consider all points from question 1.)
@@ -193,12 +190,121 @@ to verify the backup system's reliability before relying on it during production
     \end{minipage}%
 }
 
+\section*{Strategy evolution}
+\subsection*{Production volume}
+\begin{figure}[H]
+    \centering
+    \resizebox{.85\linewidth}{!}{\input{media/production-volume.tikz}}
+    \caption{Production volume over the simulation}
+    \label{fig:production-volume}
+\end{figure}
+
+The red line in \autoref{fig:production-volume} shows production volume over the 12 rounds.
+We started at 1.3 million barrels, followed by an initial decline due to bad weather and a short overhaul.
+In R4--R6, production remained roughly constant at 1.4 million barrels.
+\textcolor{black}{Over this period, our cash balance recovered to \$523 million, above the starting balance of \$456 million; this cash recovery did not, by itself, establish overall profitability.}
+
+From R8 onwards, production interruptions, the collective production cap and compulsory layoffs shifted our focus towards preserving cash and recovering earnings.
+
+Finally, in R12, production reached its highest level at more than 1.5 million barrels.
+
+\textcolor{black}{We must distinguish liquidity from profitability when assessing the strategy's financial success.
+We finished R12 with \$501.6 million in cash and a positive cumulative operating margin of \$15.6 million, but cumulative net income remained negative at approximately \$40.5 million after interest expenses.
+We preserved liquidity, although we did not fully achieve overall profitability.}
+
+\subsection*{Overhauls}
+\begin{figure}[H]
+    \centering
+    \resizebox{.85\linewidth}{!}{\input{media/bop-simulation.tikz}}
+    \caption{Remaining BOP service life over the simulation}
+    \label{fig:bop-simulation}
+\end{figure}
+
+\textcolor{black}{The complete overhaul took place in R7--R8, as planned in \autoref{fig:overhauls}.}
+
+\textcolor{black}{The severe weather in R9--R11 reduced the production opportunities after the overhaul.
+This does not, by itself, show that the overhaul was scheduled too early, because those conditions were not known when we made the plan.
+No blowout occurred, but this outcome alone does not prove that the risks were justified.
+We should assess the timing using the BOP condition, forecasts and operating alternatives available when the decision was made.}
+
+\subsection*{Maintenance and safety spending}
+\begin{figure}[H]
+    \centering
+    \resizebox{.68\linewidth}{!}{\input{media/maintenance-safety.tikz}}
+    \caption{Maintenance and safety spending over the simulation}
+    \label{fig:maintenance-safety}
+\end{figure}
+% The TikZ chart uses the confirmed zero maintenance and safety spending in R9.
+
+\textcolor{black}{Maintenance and safety spending changed during the simulation.
+We initially spent \$12 per barrel on maintenance and \$2 million on safety, but financial pressure later led us to reduce spending and allow equipment condition to decline temporarily.
+In R6, for example, we spent \$6 per barrel and \$1 million respectively.
+During overhauls, we reduced spending to zero because we assumed that maintenance and safety spending were unnecessary without production.
+We also set both to zero in R9, despite attempting production, before restoring spending in R10.}
+
+This was a mistake because the rig still needed to be maintained even when no oil was being extracted.
+\textcolor{black}{We incurred three safety violations after cutting protective spending.}
+Reducing protective spending lowered immediate expenditure, but the resulting violations added costs and weakened the expected financial benefit.
+We therefore decided to increase maintenance and safety spending in R12 and subsequent rounds.
+
+\subsection*{Crew management}
+\begin{figure}[H]
+    \centering
+    \resizebox{.68\linewidth}{!}{\input{media/crew-management.tikz}}
+    \caption{Crew management over the simulation}
+    \label{fig:crew-management}
+\end{figure}
+
+Our goal was to grow the crew gradually as production increased.
+
+\textcolor{black}{The tiredness index was approximately 50--60 in R5--R6, fell to zero during the R7--R8 shut-in, and remained below 70 during the restricted production in R9--R11, as shown in \autoref{fig:tiredness-index}.
+These lower readings reflected shutdowns and reduced output; they do not, on their own, show that earlier hiring was unnecessary or justify further crew reductions.}
+
+\textcolor{black}{The compulsory dismissal of 25 crew members in R10 reduced the workforce available for later rounds.
+We expected further weather restrictions to limit production and, under financial pressure, did not hire enough workers for a stronger production recovery.
+When output increased in R12, the tiredness index rose to 98.
+The layoffs were imposed, but our subsequent production and staffing decisions did not adequately account for the possibility of higher output.
+Financial pressure and the weather forecast explain our decision, but they do not justify the resulting fatigue risk. We should have aligned the production request with the available crew or hired additional workers before increasing output.}
+
+\textcolor{black}{By R12, 39\% of the crew had received training through the staggered approach described in Q1.
+This shows the extent of training participation, but it does not establish that training prevented accidents or compensated for the high tiredness index in R12.}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{.8\linewidth}{!}{\input{media/tiredness-index.tikz}}
+    \caption{Tiredness index over the simulation}
+    \label{fig:tiredness-index}
+\end{figure}
+
 \newpage
 \noindent\fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
     Q4: Make notes about how you address the missing RECI and expense reduction.
     \end{minipage}%
 }
+
+\section*{Missing RECI and expense reduction}
+\subsection*{Missing RECI}
+We relied heavily on RECI to determine equipment condition and support our production decisions.
+We calculated the condition of the rig using the previous trend and our maintenance spending when reliable readings were unavailable.
+We estimated RECI at about 260 for R5 and 120 for R6, against the last confirmed reading of 218 in R4.
+These estimates helped guide our discussions but were not verified measurements.
+
+\subsection*{Cost reduction}
+Maintenance spending was capped at \$8 per barrel and safety spending at \$1.2 million per round.
+In R6, we chose \$6 per barrel and \$1 million, cutting spending further than required.
+At actual production of 1,221,000 barrels, spending at both permitted ceilings would have cost an additional \$2.64 million.
+
+\subsection*{Our reasoning}
+We felt comfortable reducing spending temporarily to improve profitability because of our previous maintenance investment and RECI above baseline.
+We continued to monitor BOP service life and maintained our planned overhaul.
+We wanted to benefit from our investment in previous rounds while moving further into profitability.
+
+\subsection*{Our assessment}
+The combination of unavailable RECI readings and additional spending cuts increased uncertainty and was less consistent with our initial safety priority.
+In retrospect, keeping spending at the permitted ceilings would have been more defensible.
+We should have treated the estimated RECI cautiously and considered it alongside weather, crew condition and BOP service life.
+A high RECI did not guarantee that the underwater BOP was reliable and did not eliminate the need for continued maintenance spending.
 
 \newpage
 \noindent\fbox{%
@@ -211,6 +317,35 @@ to verify the backup system's reliability before relying on it during production
     \end{itemize}
     \end{minipage}%
 }
+
+\section*{Voluntary production cap negotiations}
+During R9, the participating companies negotiated a voluntary production cap.
+Total production from all five rigs was limited to 1.8 million barrels.
+Since one company decided to shut in, the remaining four agreed to divide production equally, allowing each company to produce 450,000 barrels per round.
+The objective was to reduce overall production, prevent oversupply and encourage cooperation between competing companies.
+
+There were several incentives to cooperate.
+Staying within the production cap was expected to increase the oil price to approximately \$70 per barrel, while exceeding it would cause the price to fall to around \$30 per barrel.
+Limiting production could therefore generate higher revenue despite selling fewer barrels.
+It could also reduce operational pressure and the environmental impacts associated with high production levels.
+
+However, individual companies also had incentives to defect from the agreement.
+If other companies reduced production while one exceeded its agreed share, that company could potentially increase its market share and production volume.
+This resembles the prisoner's dilemma, where cooperation benefits the group but individual companies may be tempted to act in their own interests.
+Cooperation between competitors can therefore be difficult because companies cannot always trust others to respect an agreement, particularly without an effective enforcement mechanism.
+
+We also considered exceeding our allocated production volume to generate additional revenue.
+However, our calculations indicated that the lower oil price and additional production-related charges would leave ending cash below \$455 million, requiring a 20\% crew reduction.
+Producing 450,000 barrels at the higher price was expected to leave cash between \$455 million and \$470 million, limiting the mandatory crew reduction to 10\%.
+We therefore supported the agreement because it offered a better expected financial outcome and the prospect of protecting more jobs.
+
+However, unfavourable weather reduced actual production to 292,500 barrels.
+We also reduced maintenance and safety spending to zero, resulting in safety violations and additional costs.
+Ending cash was \$451.8 million, triggering the 20\% crew reduction and the dismissal of 25 crew members in R10.
+
+Overall, we assess our contribution to the negotiations positively because we supported the collective agreement rather than prioritising short-term production gains.
+Although the final financial outcome was less favourable than expected, this was largely influenced by unfavourable weather and operational decisions rather than the production cap itself.
+The outcome demonstrates that cooperation between competing companies can provide financial benefits, but its success depends on mutual trust, compliance with agreements and effective risk management.
 
 \newpage
 \noindent\fbox{%
@@ -226,25 +361,145 @@ to verify the backup system's reliability before relying on it during production
     \end{minipage}%
 }
 
+\section*{Waste oil holding tank and crude oil assay}
+In R8, we faced a decision about an overflowing waste oil holding tank.
+We decided to return the waste oil to the engines rather than discharge it into the ocean.
+
+Our main reasoning was that releasing oil into the ocean would cause environmental damage and violate the Clean Water Act.
+Although returning the oil to the engines could have technical or operational disadvantages, we considered this preferable to deliberately polluting the environment.
+
+The stakeholders potentially affected by an oil discharge included marine ecosystems, coastal communities, fishing industries and society.
+We therefore had both legal and ethical obligations to prevent unnecessary environmental damage.
+
+In R10, another ethical challenge arose when crude oil produced in an earlier round was found to exceed the contractual quality limits for sulphur, vanadium and nickel.
+
+We decided to disclose the crude oil assay results despite the potential financial consequences.
+This exposed us to possible repayment claims from downstream customers who had received oil that did not meet the agreed specifications.
+
+We considered transparency important because withholding the information would prevent customers from accurately assessing the quality of the oil they received.
+Although nondisclosure could protect short-term profitability, it could also damage customer trust, create legal risks and harm long-term business relationships.
+
+These decisions can be evaluated using Carroll's Corporate Social Responsibility (CSR) Pyramid, which identifies four levels of corporate responsibility: economic, legal, ethical and philanthropic.
+\begin{figure}[H]
+    \centering
+    \resizebox{.8\linewidth}{!}{\input{media/carroll-csr.tikz}}
+    \caption{Carroll's CSR pyramid}
+    \label{fig:carroll-csr}
+\end{figure}
+
+\subsection*{Economic responsibility}
+The company must maintain profitability to ensure continued operation.
+Both decisions involved potential financial disadvantages.
+Returning waste oil to the engines could increase operating costs, while disclosing the crude oil assay results exposed us to possible financial claims.
+Nevertheless, these decisions could also contribute to long-term financial stability by reducing environmental liabilities and maintaining customer trust.
+
+\subsection*{Legal responsibility}
+Companies are required to comply with environmental legislation and contractual obligations.
+Discharging waste oil into the ocean would violate environmental regulations, while withholding information about crude oil quality could create contractual and legal risks.
+Both decisions therefore reflected the importance of regulatory compliance and accountability.
+
+\subsection*{Ethical responsibility}
+Companies are expected to act responsibly beyond the minimum requirements of the law.
+Preventing deliberate environmental pollution and disclosing crude oil quality issues demonstrated a commitment to environmental protection, transparency and fairness, even when these actions involved potential financial disadvantages.
+
+\subsection*{Philanthropic responsibility}
+Companies are encouraged to contribute voluntarily to societal well-being.
+Although neither decision represented a direct philanthropic activity, both demonstrated consideration for the broader interests of society and the environment.
+However, these actions are more appropriately classified as legal and ethical responsibilities than philanthropic contributions.
+
+Overall, we consider the decisions made in R8 and R10 ethically justified.
+Both situations demonstrate that corporate responsibility extends beyond short-term profitability and requires consideration of the potential consequences for customers, society and the environment.
+
 \newpage
 \noindent\fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-    Q7: Analyze your production and overhaul decisions during unfavorable weather conditions in R8--11.
+    Q7: Analyse your production and overhaul decisions during unfavourable weather conditions in R8--11.
     \begin{itemize}
         \item What factors determined whether you attempted production?
         \item How, if at all, did your willingness to accept risk change during these rounds?
         \item Do you consider the risks you accepted justified based on the information available at the time?
-        \item To what extent should the actual outcomes (e.g. whether accidents or blowouts eventually occurred) influence your assessment of those decisions?
+        \item To what extent should the actual outcomes (e.g.\ whether accidents or blowouts eventually occurred) influence your assessment of those decisions?
     \end{itemize}
     \end{minipage}%
 }
 
+\section*{Production and overhauls during unfavourable weather}
+\subsection*{1. Factors determining whether we attempted production}
+We considered the weather forecast, RECI, remaining BOP service life, maintenance and safety spending, and the financial impact of another shut-in.
+In R9, the collective production agreement and the cash thresholds that triggered compulsory terminations became particularly important.
 
+\subsubsection*{R8}
+We remained shut in to complete the overhaul started in R7.
+This coincided with Beaufort 10 weather, reducing the opportunity cost of maintenance because production would have been restricted anyway.
+\textcolor{black}{At the end of R8, RECI was 196.
+The recorded BOP value was zero in R8 and 4 in R9 following the R7--R8 overhaul.}
 
+\subsubsection*{R9}
+Total production from all rigs was limited to 1.8 million barrels.
+One of the five groups was shutting in, and the remaining four agreed to share production equally, with each group receiving 450,000 barrels.
+Staying within the cap was expected to push the oil price up to around \$70 per barrel, while exceeding it would bring the price down to around \$30 per barrel.
 
+We considered exceeding our share to generate more revenue.
+However, our calculations suggested that the lower oil price and production-related charges would leave ending cash below \$455 million, requiring a 20\% crew reduction.
+Producing 450,000 barrels at the higher price was expected to leave cash between \$455 million and \$470 million, limiting the mandatory reduction to 10\%.
+We therefore supported the agreement because it offered a better expected financial outcome and the prospect of protecting more jobs.
 
+Unfortunately, weather reduced actual production to 292,500 barrels.
+We also cut maintenance and safety spending to zero and incurred safety violations that added costs.
+Ending cash was \$451.8 million, triggering the 20\% reduction and the dismissal of 25 crew members in R10.
 
+\subsubsection*{R10--R11}
+In both rounds, we requested maximum production of 1,650,000 barrels to recover earnings and cover costs.
+We restored maintenance and safety spending in R10 and continued spending on both in R11, when we also approved the SEM test.
+Actual output was much lower, at 412,500 and 519,750 barrels respectively, because of operating restrictions, mainly weather and, in R11, testing.
 
+\subsection*{2. Changes in our willingness to accept risk}
+After the overhaul and repeated production interruptions, we became more willing to accept operating risk.
+However, our decisions involved different types of risk.
+
+In R9, we considered increasing our production share but supported the collective cap because the higher oil price offered a better expected cash position.
+This decision aimed to limit compulsory layoffs to 10\%.
+At the same time, we increased operational risk by cutting maintenance and safety spending.
+Our previous maintenance investment, RECI above baseline and completed overhaul gave us confidence, but we relied heavily on those earlier safeguards.
+
+After missing the cash threshold and reducing the crew, recovering earnings remained important.
+We requested maximum production in R10 and R11 while restoring safety spending.
+Nevertheless, approving the R11 SEM test showed that we remained willing to sacrifice production to investigate a specific safety concern.
+
+\subsection*{3. Whether the risks were justified at the time}
+The R8 shut-in was justified because it allowed us to complete essential maintenance during unfavourable weather.
+However, zero safety spending was a weakness because workers remained exposed to hazards even without production.
+
+Our calculations supported the R9 production agreement.
+Maintaining the higher oil price offered a better expected financial outcome than triggering a price collapse and gave us an opportunity to limit layoffs to 10\%.
+
+The weakness was how we translated the agreement into a production request.
+The cap applied to actual production, but we requested exactly 450,000 barrels despite knowing that bad weather would significantly reduce output.
+We should have requested a higher volume, adjusted for the expected weather reduction, to bring actual production closer to our agreed share.
+
+Cutting protective spending to zero also weakened the decision.
+It saved money immediately but increased exposure to violations and other costs that could undermine our financial and employment objectives.
+
+R10 was the hardest decision to justify.
+The weather advisory indicated that weakening conditions and a Beaufort 12 hurricane were equally likely, and warned that we might not have time to adapt.
+Financial pressure explained why we wanted to produce.
+A more conservative decision, possibly including a shut-in, would have been more consistent with our original safety strategy.
+
+In R11, maintenance, safety spending and the decision to test the SEM strengthened the case for operating.
+However, these measures did not remove the risks associated with severe weather.
+
+\subsection*{4. How actual outcomes should influence our assessment}
+Actual outcomes should help us improve future decisions, but they should not be the sole basis for judging decisions.
+Avoiding a blowout does not prove that the risk was justified.
+We should assess decisions using the forecasts, warnings and financial alternatives available at the time.
+
+The R9 outcome helps us distinguish the pricing strategy from how we implemented it.
+Missing the cash threshold does not, by itself, show that supporting the cap was a mistake.
+Our calculations favoured cooperation to preserve the higher oil price over exceeding the cap and triggering a price reduction.
+However, the outcome revealed weaknesses in our production and cash forecasts.
+We did not sufficiently account for weather-related production losses and left too little financial protection against additional costs.
+
+Future decisions should therefore use weather-adjusted production estimates and retain adequate safety spending.
 
 \newpage
 \noindent\fbox{%
@@ -258,6 +513,51 @@ to verify the backup system's reliability before relying on it during production
     \end{minipage}%
 }
 
+\section*{BOP testing decisions}
+\subsection*{1. How we perceived the two situations}
+Both situations involved uncertainty about emergency equipment and a choice between testing immediately or preserving short-term production.
+We approved testing in both cases, but the evidence and financial circumstances differed.
+
+In R2, the main issue was missing documentation confirming that backup Battery B had been replaced.
+The replacement of primary Battery A was documented, and technicians provided some reassurance about Battery B.
+This made the situation appear less urgent.
+
+The R11 Subsea Electronic Module (SEM) issue involved stronger technical evidence.
+The Quality Assurance (QA) team determined that the manufacturer's testing procedures were unreliable, and 23 out of 87 tested modules failed, approximately 26.4\%.
+This was the component failure rate within the tested sample, not the probability of a blowout on our rig.
+Nevertheless, a defective SEM could prevent the Emergency Disconnect System from functioning, making verification particularly important.
+
+By R11, financial pressure had also increased.
+We had faced repeated production interruptions and had already been required to lay off 25 crew members after missing the R9 cash threshold.
+The financial cost of testing therefore felt more immediate.
+
+\subsection*{2. Main arguments in each case}
+\subsubsection*{R2: Backup battery}
+Postponing testing would avoid an immediate cost of approximately \$1 million and a 25\% production reduction.
+The component was a backup, technicians offered some reassurance, and an overhaul was approaching.
+We nevertheless tested because the missing documentation left uncertainty about an emergency safeguard.
+Actual production fell from the requested 1,300,000 barrels to 975,000 barrels, and the battery passed.
+
+\subsubsection*{R11: SEM}
+Postponing testing would preserve production and help earnings recover after shutdowns and compulsory layoffs.
+However, the substantial component failure rate in QA testing and the SEM's critical function provided stronger reasons to test.
+Our high RECI could not confirm that this component worked.
+We accepted the testing expense and production reduction, and the reported test result was ``Good''.
+
+Avoiding testing offered an immediate saving, but equipment failure could cause much greater financial losses, harm workers and release oil into the water.
+Testing was also consistent with our commitment to rig safety.
+
+\subsection*{3. Changes in risk perception and tolerance}
+As financial pressure began to threaten profitability and employment, we became more willing to accept operating risk.
+However, our response to specific emergency-equipment warnings remained consistent, and we approved testing in both R2 and R11.
+
+Our risk tolerance therefore changed differently across decisions.
+We accepted greater uncertainty when attempting production but still chose verification when evidence raised concerns about critical safety equipment, because the failure of any part of the rig would have led to greater financial problems.
+In R11, the stronger evidence of possible failure made testing particularly important despite the pressure to recover earnings.
+
+The favourable results did not mean that either test was unnecessary.
+Testing reduced uncertainty before we relied on the emergency equipment.
+
 \newpage
 \noindent\fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
@@ -265,6 +565,54 @@ to verify the backup system's reliability before relying on it during production
     \end{minipage}%
 }
 
+\section*{Operating strategy beyond R12}
+Overall, our strategy remains largely sound.
+The main goal remains the safe and continuous operation of Maersk Developer, with commitments to protecting workers, preventing pollution, disclosing quality problems and complying with applicable obligations.
+Some aspects affected overall profitability, for example when a component needed testing or replacement and production fell by 25\%.
+These issues are part of operations, and handling them correctly is essential to a healthy business.
+Some decisions could have been improved to achieve a better result.
+\textcolor{black}{We maintained liquidity but did not fully achieve overall profitability.}
+Despite the uncertainty, Maersk Developer remained in business and no blowout occurred during our operations.
+
+\subsection*{Safety and maintenance}
+One of the most important lessons was not to reduce safety spending to zero during a shut-in or overhaul.
+The rig still requires safety investment because workers remain on board even without production, as our three safety violations confirmed.
+The comparatively small expenditure is worthwhile for the improvement in RECI and working conditions.
+
+From R13 onwards, spending will remain at least at baseline levels during overhauls.
+Estimated RECI values will only be used alongside weather, crew condition and BOP service life, rather than on their own.
+
+\subsection*{Production and weather}
+The main challenges were the limited predictability of the weather and significant oil-price fluctuations.
+Producing in R10 and R11 was risky: in R10, a Beaufort 12 hurricane was just as likely as better weather.
+Looking back, a shut-in would have been more consistent with our original safety strategy.
+In the next phase, we will set clear rules before each round, such as shutting in if a severe storm is forecast.
+We will also adjust production requests for expected weather losses within the permitted production limits, addressing the forecasting weakness in R9.
+In R10 and R11, requests were already at the maximum, so a higher request was not an available way to offset those losses.
+
+\subsection*{Risk and financial pressure}
+As financial pressure increased, we became more willing to accept risk.
+This should not have affected our decision-making.
+Instead, it should have encouraged us to build a better overall strategy rather than focus on short-term earnings at the expense of safety.
+To reduce this pressure, we will aim to maintain a cash buffer above \$470 million, allowing for weather-related revenue losses and additional costs.
+Remaining only above \$455 million would still expose us to a mandatory 10\% crew reduction.
+
+\subsection*{Crew management}
+In R12, the rig operated at full production of more than 1.5 million barrels, and the crew was overworked, with a tiredness index of 98.
+\textcolor{black}{Earlier tiredness readings were lower during shutdowns and restricted production, but this did not mean that the reduced crew could safely support the later increase in output.}
+Beyond R12, we will respond more quickly to staffing needs.
+We will assess staffing each round against the working tiredness-index target introduced in Q1, aiming to keep the index at or below 70, and hire new workers before increasing production.
+Hires and terminations will take place in smaller, more frequent steps.
+We will continue the staggered training approach introduced in Q1.
+
+\subsection*{Ethics and cooperation}
+We will continue testing critical emergency equipment when concerns arise, as in R2 and R11, and apply our commitments to worker safety, pollution prevention and transparent disclosure consistently.
+These measures support compliance and reduce risk, but they do not guarantee that all legal obligations are met or that operations are risk-free.
+Continued cooperation with OPACC to support a healthy market price is also favourable for Maersk Developer.
+
+\subsection*{Conclusion}
+In the next phase, we will maintain protective spending during shutdowns, assess production using weather-adjusted forecasts, and align staffing with expected output.
+We will continue testing critical emergency equipment and assess decisions using the information available at the time, rather than treating favourable outcomes as proof that the risks were justified.
 
 \newpage
 \appendix
@@ -275,7 +623,7 @@ to verify the backup system's reliability before relying on it during production
 \listoftables
 
 \section*{Declarations on the use of AI tools}
-``\textit{ChatGPT 6}'' was used to enhance vocabulary.\\
+``\textit{ChatGPT-6}'' was used to enhance vocabulary and assist with the report's formatting and layout.\\
 {\color{darkgray!95}{\textit{All sentences originate from our own ideas and were refined with the support of this tool.}}}\\
 \url{https://chatgpt.com/}
 \thispagestyle{fancy}

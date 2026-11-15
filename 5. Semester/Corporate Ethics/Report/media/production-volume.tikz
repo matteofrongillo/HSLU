@@ -1,0 +1,57 @@
+% Vector recreation of production-volume.png; standard TikZ, no shell escape.
+% Coordinates use the original image dimensions for faithful proportions.
+% Marker centres traced from the source PNG to retain its plotted geometry.
+% No raw simulation table is available; pixel coordinates are not an exact numeric data export.
+\begin{tikzpicture}[x=1pt,y=-1pt,
+    font=\sffamily\fontsize{10}{12}\selectfont,
+    line cap=round,line join=round]
+    \path[use as bounding box] (0,0) rectangle (492,225);
+    \fill[white] (0,0) rectangle (492,225);
+    \definecolor{chartD9D9D9}{HTML}{D9D9D9}
+    \draw[chartD9D9D9,line width=0.65pt] (0.5,1.5) -- (491.5,1.5) -- (491.5,224.5) -- (0.5,224.5) -- (0.5,1.5);
+    \definecolor{chart595959}{HTML}{595959}
+    \node[anchor=center,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{16}{19.2}\selectfont] at (246,24) {Production Volume (bbls)};
+    \draw[chartD9D9D9,line width=0.65pt] (61,133) -- (479,133);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (49,133) {0};
+    \draw[chartD9D9D9,line width=0.65pt] (61,112.25) -- (479,112.25);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (49,112.25) {500000};
+    \draw[chartD9D9D9,line width=0.65pt] (61,91.5) -- (479,91.5);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (49,91.5) {1000000};
+    \draw[chartD9D9D9,line width=0.65pt] (61,70.75) -- (479,70.75);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (49,70.75) {1500000};
+    \draw[chartD9D9D9,line width=0.65pt] (61,50) -- (479,50);
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (49,50) {2000000};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (77,148) {Baseline};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (109,148) {Round 1};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (141,148) {Round 2};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (173,148) {Round 3};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (206,148) {Round 4};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (238,148) {Round 5};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (270,148) {Round 6};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (302,148) {Round 7};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (334,148) {Round 8};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (366,148) {Round 9};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (398,148) {Round 10};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (431,148) {Round 11};
+    \node[anchor=east,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{9}{10.8}\selectfont,rotate=45] at (463,148) {Round 12};
+    % Series: Production Volume (bbls)
+    % Marker centres digitised from the PNG; these are drawing coordinates, not claimed exact simulation data.
+    \definecolor{chartFF0000}{HTML}{FF0000}
+    \draw[chartFF0000,line width=2.2pt] (77,87) -- (109,79) -- (141,93) -- (173,133) -- (206,75) -- (238,82) -- (270,82) -- (302,133) -- (334,133) -- (366,121) -- (398,116) -- (431,112) -- (463,66);
+    \fill[chartFF0000] (77,87) circle[radius=2.85pt];
+    \fill[chartFF0000] (109,79) circle[radius=2.85pt];
+    \fill[chartFF0000] (141,93) circle[radius=2.85pt];
+    \fill[chartFF0000] (173,133) circle[radius=2.85pt];
+    \fill[chartFF0000] (206,75) circle[radius=2.85pt];
+    \fill[chartFF0000] (238,82) circle[radius=2.85pt];
+    \fill[chartFF0000] (270,82) circle[radius=2.85pt];
+    \fill[chartFF0000] (302,133) circle[radius=2.85pt];
+    \fill[chartFF0000] (334,133) circle[radius=2.85pt];
+    \fill[chartFF0000] (366,121) circle[radius=2.85pt];
+    \fill[chartFF0000] (398,116) circle[radius=2.85pt];
+    \fill[chartFF0000] (431,112) circle[radius=2.85pt];
+    \fill[chartFF0000] (463,66) circle[radius=2.85pt];
+    \draw[chartFF0000,line width=2.2pt] (173,204) -- (199,204);
+    \fill[chartFF0000] (186,204) circle[radius=2.85pt];
+    \node[anchor=west,text=chart595959,inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{10}{12}\selectfont] at (202,204) {Production Volume (bbls)};
+\end{tikzpicture}

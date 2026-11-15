@@ -1,0 +1,47 @@
+% Vector recreation of carroll-csr.jpg (640 x 325 pixels).
+% Preserve the original four tiers, colours, wording and surrounding explanations.
+% Standard TikZ only; compatible with Tectonic, with no shell escape.
+\begin{tikzpicture}[x=1pt,y=-1pt,
+    font=\sffamily\fontsize{10.5}{12.5}\selectfont,
+    every node/.style={inner sep=0pt,outer sep=0pt,align=center}]
+    \path[use as bounding box] (0,0) rectangle (640,325);
+    \fill[white] (0,0) rectangle (640,325);
+
+    \definecolor{csrBlue}{HTML}{49ACC3}
+    \definecolor{csrGreen}{HTML}{64BD71}
+    \definecolor{csrLime}{HTML}{B0D248}
+    \definecolor{csrOrange}{HTML}{F79647}
+    \definecolor{csrText}{HTML}{202020}
+    \definecolor{csrTitle}{HTML}{BFBFBF}
+
+    % Straight pyramid edges and narrow white gaps between the tiers.
+    \fill[csrBlue] (310.5,19.5) -- (362.4,80) -- (258.6,80) -- cycle;
+    \fill[csrGreen] (255.2,84) -- (365.8,84) -- (418.1,145) -- (202.9,145) -- cycle;
+    \fill[csrLime] (200.4,148) -- (420.6,148) -- (472.5,208.5) -- (148.5,208.5) -- cycle;
+    \fill[csrOrange] (145.5,212) -- (475.5,212) -- (527.9,273) -- (93.1,273) -- cycle;
+
+    % Responsibility names, in the same order and positions as the source.
+    \node[text=csrText,font=\sffamily\bfseries\fontsize{10.5}{12.5}\selectfont]
+        at (310.5,55) {Philanthropic\\Responsibilities};
+    \node[text=csrText,font=\sffamily\bfseries\fontsize{11}{13}\selectfont]
+        at (310.5,115) {Ethical Responsibilities};
+    \node[text=csrText,font=\sffamily\bfseries\fontsize{11}{13}\selectfont]
+        at (310.5,179) {Legal Responsibilities};
+    \node[text=csrText,font=\sffamily\bfseries\fontsize{11}{13}\selectfont]
+        at (310.5,242) {Economic Responsibilities};
+
+    % Short principles on the left.
+    \node[text=csrText] at (241,45) {Be a good\\corporate\\citizen};
+    \node[text=csrText] at (190,104.5) {Be ethical};
+    \node[text=csrText] at (127,171) {Obey the law};
+    \node[text=csrText] at (80,238) {Be profitable};
+
+    % Explanations on the right.
+    \node[text=csrText] at (397,45) {Contribute\\resources to\\the community};
+    \node[text=csrText] at (435,100) {Obligation to do\\what is right,\\just and fair};
+    \node[text=csrText] at (500,168) {Law is society's\\condition of right\\and wrong};
+    \node[text=csrText] at (552,229) {The foundation\\on which all the\\others are built};
+
+    \node[text=csrTitle,font=\sffamily\bfseries\fontsize{24}{28}\selectfont]
+        at (310.5,302) {Carroll's CSR model};
+\end{tikzpicture}

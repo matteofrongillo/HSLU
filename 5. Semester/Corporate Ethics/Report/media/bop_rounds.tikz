@@ -1,4 +1,5 @@
-% Vector recreation of bop_rounds.png; standard TikZ, no shell escape required.
+% BOP values confirmed by the user for R1--R12: 3,2,4,3,2,1,0,0,4,3,2,1.
+% Planned overhaul periods: R3 and R7--R8. Standard TikZ; no shell escape.
 \begin{tikzpicture}[x=1cm,y=1cm,
     font=\sffamily\fontsize{9}{11}\selectfont]
     \definecolor{bopBlue}{HTML}{2B7BDD}
@@ -8,7 +9,8 @@
     \definecolor{bopAxis}{HTML}{565550}
     \path[use as bounding box] (0,0) rectangle (20,10);
     \begin{scope}[shift={(1.22,2.44)},x=1.53cm,y=1.683cm]
-        % Shut-in periods: round 3 and rounds 8--9.
+        % Round labels coincide with their recorded BOP values.
+        % Shut-in shading: quick overhaul from 2 to 3; complete overhaul from 7 to 9.
         \fill[bopShade] (2,0) rectangle (3,4.3);
         \fill[bopShade] (7,0) rectangle (9,4.3);
         \foreach \x in {0,...,12}
@@ -28,7 +30,7 @@
             }
         \end{scope}
 
-        % Axes and ticks; round numbers are centred within each round.
+        % Axes and ticks; each round number aligns with its data point.
         \draw[bopAxis,line width=.65pt] (-.05,4.3) -- (-.05,0) -- (12.05,0);
         \foreach \y in {0,...,4} {
             \draw[bopAxis,line width=.65pt] (-.115,\y) -- (-.05,\y);
@@ -39,7 +41,7 @@
             \draw[bopAxis,line width=.45pt] (\x,0) -- (\x,-.06);
         \foreach \round in {1,...,12} {
             \node[anchor=north,text=bopAxis,inner sep=0pt]
-                at ({\round-.5},-.09) {\round};
+                at (\round,-.09) {\round};
         }
 
         \draw[bopBlue,line width=1.7pt,line join=round]
@@ -54,15 +56,15 @@
         % Brackets and overhaul annotations below the horizontal axis.
         \draw[bopAxis,line width=.8pt]
             (2.05,-.25) -- (2.05,-.365) -- (2.95,-.365) -- (2.95,-.25);
-        \draw[bopAxis,line width=.8pt]
+        \draw[black,line width=.8pt]
             (7.05,-.25) -- (7.05,-.365) -- (8.95,-.365) -- (8.95,-.25);
         \node[anchor=north,align=center,text=bopAxis,inner sep=0pt,
             font=\sffamily\fontsize{8}{9}\selectfont]
-            at (2.5,-.47) {Shut-in\\$\rightarrow$ overhaul (1)};
-        \node[anchor=north,align=center,text=bopAxis,inner sep=0pt,
+            at (2.5,-.47) {Shut-in R3\\quick overhaul};
+        \node[anchor=north,align=center,text=black,inner sep=0pt,
             font=\sffamily\fontsize{8}{9}\selectfont]
-            at (8,-.47) {Shut-in\\$\rightarrow$ overhaul (2)};
+            at (8,-.47) {Shut-in R7--R8\\complete overhaul};
     \end{scope}
     \node[rotate=90,inner sep=0pt] at (.44,6.05) {BOP};
-    \node[inner sep=0pt] at (10.4,.49) {Rounds};
+    \node[inner sep=0pt] at (10.4,1.4) {Rounds};
 \end{tikzpicture}

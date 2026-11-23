@@ -690,13 +690,32 @@ demands of the process and the associated operating costs.
 A vapor recompression may only absorb heat below the pinch
 (excess heat) and give off heat above the pinch (heat deficit).
 
+\part{Optimizing Heat Exchanger Networks}
+Relaxed HEN: allows violation of the three pinch rules and the $\Delta T_\text{min}$
 
+Relaxen HEN is used to:
+\begin{itemize}
+  \item optimize the heat exchanger network
+  \item to assess the current process design for retrofit purposes
+\end{itemize}
 
+Independent subsystem = set of streams separated from the rest of streams.\\
+To identify a subsystem the MER HEN is needed
 
+\section{Relaxed HEN}
+Minimal number of units is reduced if there is a subsystem.
 
+\subsection{Classic HEN optimization}
+\[N_\text{Units,MER} = (N_A - 1) + (N_B - 1)\]
+where\\
+$N_A$ = Number of streams above Pinch,\\
+$N_B$ = Number of streams below the Pinch.
 
-
-
+\subsection{With subsystem}
+\[N_\text{Units,MER} = (N_A - S_A) + (N_B - S_B)\]
+where\\
+$S_A$ = Subsystem above Pinch,\\
+$S_B$ = Subsystem of streams below the Pinch.
 
 
 

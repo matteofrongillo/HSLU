@@ -1,9 +1,10 @@
 \documentclass{article}
 
 \usepackage{Paper}
+
 \renewcommand\theadfont{\bfseries}
 \setcellgapes{2pt}
-% Long section names are wrapped in the existing left-header position.
+
 \fancyhead[L]{\parbox[b]{.87\textwidth}{\small\raggedright\leftmark}}
 \setlength{\headheight}{28pt}
 \pdftitle{Hazardous Waste Treatment and Safe Disposal}
@@ -29,8 +30,8 @@
 \noindent
 \begin{minipage}[t]{.7\textwidth}
     \textbf{\Large Waste Management and Recycling}\\[.5cm]
-    {\large HSLU Engineering \& Architecture}\\[.5cm]
-    December 10, 2026
+    \textbf{Dr. Macarena San Martín Ruiz}\\
+    \textbf{Lecturer}
 \end{minipage}\hfill
 \begin{minipage}[t]{.25\textwidth}
     \raggedleft\large
@@ -44,267 +45,626 @@
 \clearpage
 
 
-\section{General Context}
-
+\section{General context}
 \label{sec:waste-1}
 
-\subsection{Hazardous Waste and its Management Challenges}
+This chapter introduces the main management challenges, their relevance to
+environmental protection and resource recovery, and the Bonfol chemical landfill
+remediation as the case study examined in this report.
 
+\subsection{Hazardous waste and its management challenges}
 \label{sec:waste-1.1}
 
-Hazardous waste comprises substances that pose severe acute or chronic risks to human health and ecosystems due to high toxicity, environmental persistence, bioaccumulation, or chemical reactivity \parencite{LaGrega2010}. Unlike municipal solid waste, hazardous waste cannot be safely managed through conventional composting, standard biological treatment, or unlined landfilling. Historically, prior to strict environmental legislation, industrial chemical residues were routinely deposited into unlined pits or quarries under the assumption that natural geological formations would contain them.
+Hazardous waste comprises substances that pose severe acute or chronic risks to human
+health and ecosystems due to high toxicity, environmental persistence, bioaccumulation,
+or chemical reactivity \parencite{LaGrega2010}. Unlike municipal solid waste,
+hazardous waste cannot be safely managed through conventional composting,
+standard biological treatment, or unlined landfilling. Historically, prior to strict
+environmental legislation, industrial chemical residues were routinely deposited into
+unlined pits or quarries under the assumption that natural geological formations
+would contain them.
 
-In Switzerland, the combination of limited land availability, dense population centers, and vulnerable groundwater aquifers makes legacy contaminated sites a critical engineering challenge \parencite{SanMartinRuiz2025}. When unlined chemical dumps age, container corrosion paired with rainwater infiltration generate toxic leachate containing chlorinated solvents, heavy metals, and persistent organic pollutants that migrate into surrounding soil and groundwater systems.
+In Switzerland, the combination of limited land availability, dense population centers,
+and vulnerable groundwater aquifers makes legacy contaminated sites a critical
+engineering challenge \parencite{SanMartinRuiz2025}. When unlined chemical dumps age,
+container corrosion paired with rainwater infiltration generate toxic leachate containing
+chlorinated solvents, heavy metals, and persistent organic pollutants that migrate into
+surrounding soil and groundwater systems.
 
-\subsection{Environmental and Resource Relevance}
-
+\subsection{Environmental and resource relevance}
 \label{sec:waste-1.2}
 
-Managing hazardous chemical waste involves two fundamental engineering trade-offs:
-
+The treatment of hazardous chemical waste depends on its composition:
 \begin{itemize}
-
-\item Destruction vs. Immobilization: Complex organic compounds (such as chlorinated hydrocarbons, pesticides, and solvents) can be thermally destroyed via high-temperature oxidation, achieving volume reductions of 80–90\% and enabling energy recovery \parencite{Block2015}. Conversely, inorganic heavy metals (e.g., Pb, Cd, Zn, Hg) cannot be destroyed by combustion; they concentrate in incinerator bottom slag, boiler ash, and fly ash, requiring chemical stabilization and long-term engineered containment \parencite{LaGrega2010}.
-
-\item Lifecycle Liability: Every stage, from excavation and transport to thermal treatment and residue landfilling, carries acute operational hazards (fires, explosions, toxic gas releases) and multi-decade structural liabilities \parencite{SanMartinRuiz2025}.
-
+    \item Complex organic compounds (such as chlorinated hydrocarbons, pesticides, and solvents) can be thermally destroyed via high-temperature oxidation, achieving volume reductions of 80--90\% and enabling energy recovery \parencite{Block2015}.
+    \item Inorganic heavy metals (such as Pb, Cd, Zn, and Hg) cannot be destroyed by combustion. Instead, they concentrate in the bottom slag, boiler ash, and fly ash, where they require chemical stabilization and long-term containment \parencite{LaGrega2010}.
 \end{itemize}
 
-\subsection{Introduction to the Real-World Case Study}
+Every stage, from excavation and transport to thermal treatment and residue landfilling, carries acute operational hazards, including fires, explosions, and toxic gas releases, as well as long-term structural liabilities \parencite{SanMartinRuiz2025}.
 
+\subsection{Introduction to the case study}
 \label{sec:waste-1.3}
 
-This report examines the Bonfol Chemical Landfill Remediation (\textit{Décharge Industrielle de Bonfol}, DCSB) in the Canton of Jura, Switzerland. Operated between 1961 and 1976 by the Basel chemical industry consortium (bci Betriebs-AG), the site received approximately 114,000 tonnes of mixed industrial chemical waste deposited into a former clay pit \parencite{Weber2008}. Following decades of groundwater monitoring and regulatory negotiations, Bonfol became one of Europe’s largest total-excavation remediation projects, requiring airtight negative-pressure containment, automated remote handling, regulated rail transport, high-temperature rotary kiln incineration, and secure disposal of stabilized residues \parencite{BCI2016}.
+This report examines the \textit{Bonfol Chemical Landfill Remediation}
+(Décharge Industrielle de Bonfol, DCSB) in the canton of Jura, Switzerland. Operated
+between 1961 and 1976 by the Basel chemical industry consortium (bci Betriebs-AG), the
+site received approximately 114'000 tonnes of mixed industrial chemical waste deposited
+into a former clay pit \parencite{Weber2008}. Following decades of groundwater
+monitoring and regulatory negotiations, Bonfol became one of Europe's largest total-excavation
+remediation projects, requiring airtight negative-pressure containment, automated remote
+handling, regulated rail transport, high-temperature rotary kiln incineration, and
+secure disposal of stabilized residues \parencite{BCI2016}.
 
-\section{Objectives and System Boundaries}
-
+\newpage
+\section{Objectives and system boundaries}
 \label{sec:waste-2}
 
-\subsection{Project Objective and Research Questions}
+This chapter establishes the project objective, sets the gate-to-grave boundary from
+on-site containment to final residue disposal, and identifies the activities excluded
+from the assessment. It also introduces the key stakeholders and their roles in
+financing, regulating, executing, and overseeing the remediation.
 
+\subsection{Project Objective and research questions}
 \label{sec:waste-2.1}
 
-The primary objective of this report is to evaluate the end-to-end engineering, regulatory, and risk-control framework required to remediate legacy hazardous chemical waste, using the Bonfol (DCSB) remediation project as a benchmark. Specifically, this study addresses four engineering questions:
-
+The primary objective of this report is to evaluate the engineering, regulatory, and
+risk-control framework required to remediate hazardous chemical waste, using the
+Bonfol (DCSB) remediation project as a case study. Specifically, this study addresses
+four engineering questions:
 \begin{enumerate}
-
-\item Containment \& Risk Control: How do hydraulic gradient control and negative-pressure enclosure systems prevent acute toxic emissions and worker exposure during the excavation of uncharacterized, reactive waste?
-
-\item Thermal Destruction \& Gas Cleaning: What operating parameters and flue-gas cleaning controls are necessary to destroy halogenated organic wastes in compliance with Swiss air and thermal treatment regulations?
-
-\item Mass Balance \& Final Disposal: For a representative chlorinated chemical waste batch, what are the stoichiometric reagent demands for acid-gas neutralization, and how much stabilized inorganic residue still requires secure Type E landfilling?
-
-\item Dynamic Process Control: How do closed-loop auxiliary burner and wet-scrubber dosing controls maintain legal temperature and emission compliance under sudden batch variations in heating value and chlorine content?
-
+    \item How do hydraulic gradient control and negative-pressure enclosure systems prevent acute toxic emissions and worker exposure during the excavation of uncharacterized, reactive waste?
+    \item What operating parameters and flue-gas cleaning controls are necessary to destroy halogenated organic wastes in compliance with the Swiss Ordinance on Air Pollution Control and the Ordinance on the Avoidance and the Disposal of Waste?
+    \item For a representative chlorinated chemical waste batch: what are the stoichiometric reagent demands for the acid-gas neutralization, and how much stabilized inorganic residue still requires secure Type E landfilling?
+    \item How do the auxiliary burner and wet-scrubber dosing controls maintain temperature and emission compliance under sudden changes in waste heating value and chlorine content?
 \end{enumerate}
 
-\subsection{System Boundary}
-
+\subsection{System boundary}
 \label{sec:waste-2.2}
 
-The engineering analysis follows a gate-to-grave remediation boundary:
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\small,
+        process/.style={draw=blue!55!black, fill=blue!4, rounded corners=2pt,
+            text width=3.65cm, minimum height=1.25cm, align=center, inner sep=5pt},
+        excluded/.style={draw=black!45, fill=black!3, rounded corners=2pt,
+            text width=13.8cm, align=center, inner sep=6pt},
+        flow/.style={-{Latex[length=2mm]}, thick, draw=blue!55!black},
+        stream/.style={font=\footnotesize, inner sep=1pt, align=center}
+    ]
+        \node[excluded] at (0,2.5) {Excluded: upstream chemical manufacturing processes (1961--1976)};
 
-\begin{itemize}
+        \node[font=\small\bfseries, text=blue!55!black] at (0,1.15)
+            {Included: gate-to-grave engineering analysis};
+        \node[process] (isolation) at (-4.85,0) {On-site hydraulic\\isolation};
+        \node[process] (excavation) at (0,0) {Automated excavation\\inside a sealed\\negative-pressure hall};
+        \node[process] (sorting) at (4.85,0) {Sorting and\\homogenization};
 
-\item Included: In-situ hydraulic isolation, automated excavation inside a sealed negative-pressure hall, on-site sorting and homogenization, regulated rail transport, off-site high-temperature rotary kiln incineration, multi-stage flue-gas cleaning, and chemical stabilization and disposal of solid treatment residues.
+        \node[process] (rail) at (4.85,-2.5) {Regulated rail\\transport};
+        \node[process] (kiln) at (0,-2.5) {Off-site high-temperature\\rotary kiln incineration};
+        \node[process] (gas) at (-4.85,-2.5) {Flue-gas\\cleaning};
 
-\item Excluded: Upstream chemical manufacturing processes from 1961–1976 and long-term post-closure ecological restoration of the surrounding forest after clean backfilling.
+        \node[process] (stabilization) at (0,-5) {Chemical stabilization\\of solid treatment residues};
+        \node[process] (disposal) at (4.85,-5) {Disposal of stabilized\\solid treatment residues};
 
-\end{itemize}
+        \draw[flow] (isolation) -- (excavation);
+        \draw[flow] (excavation) -- (sorting);
+        \draw[flow] (sorting) -- (rail);
+        \draw[flow] (rail) -- (kiln);
+        \draw[flow] (kiln) -- node[stream, midway, above=3pt] {Flue\\gas} (gas);
+        \draw[flow] (kiln) -- node[stream, midway, right=3pt] {Solid residues} (stabilization);
+        \draw[flow] (gas.south) |- node[stream, pos=0.75, above=3pt] {Solid residues} (stabilization.west);
+        \draw[flow] (stabilization) -- (disposal);
+        \draw[flow] (gas.west) -- ++(-0.45,0) -- ++(0,-1.3)
+            node[stream, below=4pt] {Cleaned\\flue gas};
 
-\subsection{Key Stakeholders}
+        \draw[blue!55!black, thick, dashed, rounded corners=5pt]
+            (-8.1,1.65) rectangle (7.15,-6);
+        \node[excluded] at (0,-7.1) {Excluded: long-term post-closure ecological restoration of the surrounding forest\\after clean backfilling};
 
+        \draw[-{Latex[length=2mm]}, thick, draw=black!50]
+            (7.65,2.5) -- (7.65,-7.1)
+            node[midway, sloped, above=4pt, font=\footnotesize, text=black!65]
+            {Life-cycle sequence};
+    \end{tikzpicture}
+    \caption{Gate-to-grave system boundary for the Bonfol case study.}
+    \label{fig:waste-system-boundary}
+\end{figure}
+
+\newpage
+\subsection{Key stakeholders}
 \label{sec:waste-2.3}
 
+Figure~\ref{fig:waste-stakeholders} presents a qualitative stakeholder analysis based on
+the roles of the groups involved.
+
+\begin{figure}[H]
+    \centering
+    \pgfmathsetlengthmacro{\stakeholderunit}{(\linewidth-1.8cm)/12}
+    \pgfmathsetlengthmacro{\stakeholdertextwidth}{(\linewidth-1.8cm)/2-0.8cm}
+    \begin{tikzpicture}[
+        x=\stakeholderunit,
+        font=\small,
+        stakeholder/.style={draw=blue!55!black, fill=white, rounded corners=2pt,
+            font=\small\linespread{1}\selectfont,
+            text width=\stakeholdertextwidth, align=left, inner sep=6pt},
+        quadrant/.style={font=\footnotesize, text=black!60, align=center}
+    ]
+        \fill[black!2] (0,0) rectangle (6,8.8);
+        \fill[blue!4] (6,0) rectangle (12,4.4);
+        \fill[blue!9] (6,4.4) rectangle (12,8.8);
+        \draw[black!35] (0,0) rectangle (12,8.8);
+        \draw[dashed, black!40] (6,0) -- (6,8.8);
+        \draw[dashed, black!40] (0,4.4) -- (12,4.4);
+
+        \node[quadrant] at (3,8.45) {High power / Low influence};
+        \node[quadrant] at (9,8.45) {High power / High influence};
+        \node[quadrant] at (3,4.05) {Low power / Low influence};
+        \node[quadrant] at (9,4.05) {Low power / High influence};
+
+        \node[stakeholder] at (9,7.15) {
+            \textbf{Waste holders / Polluters}\\
+            \textit{bci Betriebs-AG}\\
+            Finance and execute the remediation.};
+        \node[stakeholder] at (9,5.45) {
+            \textbf{Regulatory authorities}\\
+            FOEN / BAFU and Canton of Jura\\
+            Enforce compliance and oversee approval.};
+        \node[stakeholder] at (9,2.85) {
+            \textbf{Treatment \& disposal operators}\\
+            Licensed incinerators and Type E landfill operators,
+            shape treatment, disposal delivery.};
+        \node[stakeholder] at (9,1.05) {
+            \textbf{Local community \& environmental NGOs}\\
+            Bonfol residents and water protection groups.
+            Scrutinize air quality and groundwater safety.};
+
+        \draw[-{Latex[length=2mm]}, thick] (0,-0.35) -- (12.35,-0.35);
+        \node[below=5pt] at (6,-0.35) {Influence};
+        \node[below=5pt, anchor=north west] at (0,-0.35) {Low};
+        \node[below=5pt, anchor=north east] at (12,-0.35) {High};
+        \draw[-{Latex[length=2mm]}, thick] (-0.35,0) -- (-0.35,9.15);
+        \node[rotate=90, above=5pt] at (-0.35,4.4) {Power};
+        \node[left=5pt] at (-0.35,0.2) {Low};
+        \node[left=5pt] at (-0.35,8.6) {High};
+    \end{tikzpicture}
+    \caption{Qualitative power--influence matrix for the Bonfol remediation case study.}
+    \label{fig:waste-stakeholders}
+\end{figure}
+
+Power denotes formal authority over funding, project decisions, or regulatory approval.
+Influence denotes the ability to shape operational delivery or public scrutiny.
+
 \begin{itemize}
-
-\item Waste Holders / Polluters (\textit{bci Betriebs-AG}): Consortium of Basel chemical and pharmaceutical companies (including Novartis, Roche, Syngenta, Clariant, and BASF) responsible for financing and executing the remediation under the Swiss polluter-pays principle.
-
-\item Regulatory Authorities: Federal Office for the Environment (FOEN / BAFU) and the Canton of Jura, enforcing compliance with the Contaminated Sites Ordinance (AltlV), the Ordinance on Movements of Waste (VeVA, SR 814.610), and the Waste Ordinance (VVEA, SR 814.600).
-
-\item Treatment \& Disposal Operators: Licensed European and Swiss hazardous waste rotary kiln incinerators and Type E secure landfill operators.
-
-\item Local Community \& Environmental NGOs: Residents of Bonfol and regional water protection groups overseeing air quality and groundwater safety.
-
+    \item The waste holders comprise the Basel chemical and pharmaceutical consortium (including Novartis, Roche, Syngenta, Clariant, and BASF), responsible for financing and executing remediation under the Swiss polluter-pays principle.
+    \item Regulatory authorities enforce compliance with the Contaminated Sites Ordinance (AltlV), the Ordinance on Movements of Waste (VeVA, SR 814.610), and the Waste Ordinance (VVEA, SR 814.600).
+    \item Treatment and disposal operators comprise licensed European and Swiss hazardous waste rotary kiln incinerators and Type E secure landfill operators.
+    \item Local stakeholders comprise residents of Bonfol and regional water protection groups overseeing air quality and groundwater safety.
 \end{itemize}
 
-\section{Background and Current Situation}
-
+\newpage
+\section{Background and current situation}
 \label{sec:waste-3}
 
-\subsection{Hazardous Waste Classification and Characterization}
+This chapter outlines the properties used to classify hazardous waste and the
+characterization uncertainties associated with legacy landfill material.
+It then introduces the Swiss and international regulatory framework relevant to waste
+transport, thermal treatment, and the disposal of treatment residues.
 
+\subsection{Hazardous waste classification and characterization}
 \label{sec:waste-3.1}
 
-Under modern regulatory frameworks, a waste stream is classified as hazardous not merely by the presence of harmful molecules, but by crossing specific regulatory risk thresholds \parencite{LaGrega2010}:
-
+Under modern regulatory frameworks, a waste stream is classified as hazardous not merely
+by the presence of harmful molecules, but by crossing specific regulatory thresholds \parencite{LaGrega2010}:
 \begin{itemize}
-
-\item Ignitability: Liquids with flash points < 60 \(^{\circ}\mathrm{C}\), friction-sensitive solids, or ignitable compressed gases capable of initiating fires during handling or transport.
-
-\item Corrosivity: Strongly acidic or alkaline wastes (extreme pH) capable of corroding steel drums, containment liners, and human tissue.
-
-\item Reactivity: Chemically unstable compounds that undergo violent reactions, generate toxic gases, or detonate when exposed to water, heat, or incompatible waste classes (e.g., oxidizers contacting organics).
-
-\item Toxicity: Acute or chronic toxicity (carcinogenic, mutagenic, teratogenic) or high potential to leach mobile heavy metals and persistent organics into soil and groundwater.
-
+    \item Ignitability: liquids with flash points below 60 \cel, friction-sensitive solids, or ignitable compressed gases capable of initiating fires during handling or transport.
+    \item Corrosivity: strongly acidic or alkaline wastes (extreme pH) that can corrode steel drums, containment liners, and human tissue.
+    \item Reactivity: chemically unstable compounds that undergo violent reactions, generate toxic gases, or detonate when exposed to water, heat, or incompatible waste classes (e.g., oxidizers contacting organics).
+    \item Toxicity: acute or chronic toxicity (carcinogenic, mutagenic, or teratogenic) or a high potential to leach mobile heavy metals and persistent organics into soil and groundwater.
 \end{itemize}
 
-While contemporary industrial waste generators must declare exact chemical compositions prior to shipment, legacy sites like Bonfol suffer from characterization uncertainty: corroded steel drums, degraded labels, and commingled sludges cause physical properties (calorific value, halogen content, viscosity, moisture) to vary significantly within meters of excavation \parencite{Forter2006}.
+While current regulations require industrial waste generators to declare the
+chemical composition before shipment, legacy sites such as Bonfol present
+significant characterization uncertainty.
 
-\subsection{Regulatory Framework (Swiss \& International Context)}
+The exact contents of the thousands of corroded steel drums excavated from the
+pit remain unknown. During remediation, the physical properties of the waste,
+including its calorific value, halogen content, viscosity, and moisture, therefore
+varied substantially over short distances \parencite{Forter2006}.
 
+\subsection{Regulatory framework (Swiss and international context)}
 \label{sec:waste-3.2}
 
-Switzerland enforces one of the world’s strictest hazardous waste regimes due to scarce land area and stringent groundwater protection standards \parencite{SanMartinRuiz2025}:
+Switzerland enforces one of the world's strictest waste regimes due to its limited land area
+and stringent groundwater protection standards \parencite{SanMartinRuiz2025}.
 
-\begin{itemize}
+\subsubsection{Basel convention and EU EWC linkage}
+The Basel Convention governs transboundary movements of hazardous waste under
+its Annexes I and III.
+Where specialized domestic incineration capacity is insufficient for peak excavation
+volumes, exports from Bonfol to licensed German or French high-temperature kilns require
+prior informed consent under Basel and Swiss law.
 
-\item Basel Convention \& EU EWC Linkage: Governs transboundary movements of hazardous waste (Annex I and Annex III criteria). Where specialized domestic incineration capacity is insufficient for peak excavation volumes, exports from Bonfol to licensed German or French high-temperature kilns require prior informed consent under Basel and Swiss law.
+\subsubsection{VeVA (Verordnung über den Verkehr mit Abfällen, SR 814.610)}
+The VeVA mandates end-to-end tracking through consignment notes, ensuring hazardous
+waste moves exclusively from authorized senders to licensed treatment facilities \parencite{VeVA2005}.
 
-\item VeVA (\textit{Verordnung über den Verkehr mit Abfällen}, SR 814.610): Mandates end-to-end electronic tracking via consignment notes (\textit{Begleitscheine}), ensuring hazardous waste moves exclusively from authorized senders to licensed treatment facilities \parencite{VeVA2005}.
+\subsubsection{VVEA (Verordnung über die Vermeidung und Entsorgung von Abfällen, SR 814.600, Art. 17)}
+Establishes binding standards for thermal treatment installations \parencite{VVEA2015}:
+\begin{enumerate}[label=(\roman*)]
+    \item Waste containing more than 1 wt\% organically bound halogens must be incinerated at a minimum temperature of 1'100 \cel with a gas residence time of at least 2 seconds to destroy dioxin precursors.
+    \item Bottom slag must contain no more than 2 wt\% unburned organic matter measured as Total Organic Carbon (TOC).
+    \item Volatile heavy metals (e.g., Zn, Pb, and Cd) must be recovered from filter ash where applicable. The remaining mineral residues must be chemically stabilized before placement in engineered Type E landfills (Annex 5).
+\end{enumerate}
 
-\item VVEA (\textit{Verordnung über die Vermeidung und Entsorgung von Abfällen}, SR 814.600, Art. 17): Establishes binding engineering standards for thermal treatment installations \parencite{VVEA2015}: (i) wastes containing > 1 wt\% organically bound halogens must be incinerated at a minimum temperature of 1100 \(^{\circ}\mathrm{C}\) with a gas residence time of at least 2 seconds to destroy dioxin/furan precursors; (ii) bottom slag must contain no more than 2 wt\% unburned organic matter measured as Total Organic Carbon (TOC); and (iii) volatile heavy metals (e.g., Zn, Pb, Cd) must be recovered from filter ash where applicable, with remaining mineral residues chemically stabilized before placement in engineered Type E landfills \parencite[Annex~5]{VVEA2015}.
-
-\end{itemize}
-
-\section{Case Study Application: Bonfol Chemical Landfill (DCSB)}
-
+\newpage
+\section{Case study application: Bonfol Chemical Landfill (DCSB)}
 \label{sec:waste-4}
 
-\subsection{Site History and Waste Inventory}
+This chapter traces the site history and waste inventory, explains the engineering
+controls used to contain groundwater and air contamination and to handle reactive waste,
+and reviews the reported operational performance.
 
+\subsection{Site history and waste inventory}
 \label{sec:waste-4.1}
 
-Between 1961 and 1976, the Bonfol clay pit—originally excavated for brick manufacturing—was used as an industrial landfill covering roughly 1.9 hectares to a depth of 8–12 meters. Approximately 114,000 tonnes of chemical production residues (distillation tars, filter cakes, off-spec agrochemicals, dyes, solvents, heavy-metal sludges, and laboratory chemicals) were deposited alongside roughly 150,000 tonnes of contaminated overburden and clay cover \parencite{Weber2008}. Detailed chemical assessments confirmed substantial inventories of persistent organochlorines, polychlorinated biphenyls (PCBs), and polychlorinated dibenzo-p-dioxins and furans (PCDD/Fs) \parencite{Forter2006}. Although an initial clay cap and leachate collection system were installed in the 1980s, long-term hydrogeological assessments showed that relying solely on passive barriers risked eventual containment failure over centuries. In 2000, the canton and industry agreed on complete excavation and thermal destruction \parencite{BCI2016}.
+Between 1961 and 1976, the Bonfol clay pit, originally excavated for brick manufacturing,
+was used as an industrial landfill covering roughly 1.9 hectares to a depth of 8--12 meters.
+Approximately 114'000 tonnes of chemical production residues (distillation tars, filter cakes,
+agrochemicals, dyes, solvents, and laboratory chemicals) were deposited alongside roughly
+150'000 tonnes of contaminated overburden and clay cover \parencite{Weber2008}.
 
-\begin{figure}[htbp]
+Detailed chemical assessments confirmed substantial inventories of persistent
+organochlorines, polychlorinated biphenyls (PCBs), and polychlorinated dibenzo-p-dioxins
+and furans (PCDD/Fs) \parencite{Forter2006}.
+
+Although an initial clay cap and leachate collection system were installed in the 1980s,
+long-term hydrogeological assessments showed that relying solely on passive barriers
+risked eventual containment failure over centuries. In 2000, the canton and industry
+agreed on complete excavation and thermal destruction \parencite{BCI2016}.
+
+\begin{figure}[H]
 \centering
-\includegraphics[width=.8\textwidth]{media/bonfol-historical.png}
-\caption[Historical Deposition of Chemical Waste Drums in the Unlined Bonfol Clay Pit (1961–1976)]{Historical deposition of metal chemical drums inside the unlined Bonfol clay pit (1961–1976). Subsequent corrosion and commingling of unmanifested residues created severe characterization uncertainty and reactive hazards during excavation \parencite{BCI2016}.}
+\includegraphics[width=.7\textwidth]{media/bonfol-historical.png}
+\caption[Historical deposition of metal chemical drums inside the unlined Bonfol clay pit]{Historical deposition of metal chemical drums inside the unlined Bonfol clay pit, some already showing signs of corrosion (1961--1976) \parencite{BCI2016}}
 \label{fig:waste-1}
 \end{figure}
 
-\subsection{Engineering Controls During Remediation}
-
+\subsection{Engineering controls during remediation}
 \label{sec:waste-4.2}
 
-To eliminate acute explosion, fire, and toxic vapor risks during excavation, three interdependent engineering controls were implemented \parencite{BCI2016}:
+To eliminate acute explosion, fire, and toxic vapor risks during excavation, three
+interdependent engineering controls were implemented \parencite{BCI2016}:
+\begingroup
+    \pgfmathsetlengthmacro{\controlunit}{(\linewidth-2pt)/16}
+    \tikzset{controlscheme/.style={
+        x=\controlunit, y=1cm,
+        font=\footnotesize\linespread{1}\selectfont,
+        panel/.style={draw=black!25, rounded corners=4pt, fill=black!1},
+        heading/.style={anchor=west, font=\small\bfseries},
+        water/.style={-{Latex[length=2mm]}, thick, draw=blue!70!black},
+        air/.style={-{Latex[length=2mm]}, thick, draw=teal!75!black},
+        material/.style={-{Latex[length=2mm]}, thick, draw=orange!70!black},
+        unit/.style={draw=teal!65!black, fill=white, rounded corners=2pt,
+            align=center, minimum height=1.1cm, inner sep=4pt},
+        note/.style={align=left, anchor=west}
+    }}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[controlscheme]
+        % 1. Hydraulic containment: conceptual section through the landfill.
+        \draw[panel] (0,0) rectangle (16,5);
+        \node[heading, text=blue!70!black] at (0.3,4.6)
+            {1\quad Inward hydraulic gradient containment};
+        \fill[brown!15] (0.4,0.75) rectangle (9.3,1.35);
+        \node at (4.85,1.02) {Clay base};
+        \fill[blue!8] (0.4,1.35) rectangle (2,2.7);
+        \fill[blue!8] (7.7,1.35) rectangle (9.3,2.7);
+        \fill[orange!15] (2.15,1.35) rectangle (7.55,2.25);
+        \node at (4.6,2.02) {Contaminated landfill};
+        \draw[black!50] (0.4,3.05) -- (9.3,3.05);
+        \fill[black!45] (2,1.12) rectangle (2.15,3.15);
+        \fill[black!45] (7.55,1.12) rectangle (7.7,3.15);
+        \node[align=center] at (4.85,3.45) {\scriptsize Low-permeability cutoff walls};
+        \draw[black!55] (3.1,3.4) -- (2.08,3.15);
+        \draw[black!55] (6.6,3.4) -- (7.62,3.15);
+        \draw[blue!70!black, thick] (0.4,2.7) -- (2,2.7);
+        \draw[blue!70!black, thick] (7.7,2.7) -- (9.3,2.7);
+        \draw[blue!70!black, dashed, thick] (2.15,1.65) -- (7.55,1.65);
+        \node[above=2pt, fill=white, inner sep=2pt] at (1.2,2.7) {$h_{\mathrm{out}}$};
+        \node[above=2pt] at (2.55,1.65) {$h_{\mathrm{in}}$};
+        \draw[water] (1.35,1.65) -- (1.65,0.5) -- (3.3,0.5) -- (3.65,1.5);
+        \draw[water] (8.35,1.65) -- (8.05,0.5) -- (6.4,0.5) -- (6.05,1.5);
+        \draw[blue!70!black, line width=2pt] (6.7,1.5) -- (6.7,2.95);
+        \draw[water] (6.7,2.4) -- (6.7,3.75) -- (9.1,3.75);
+        \node[above=2pt] at (8.15,3.75) {Extraction};
+        \node[note, text width=5.6cm] at (9.8,2.35) {
+            $h_{\mathrm{in}} < h_{\mathrm{out}},\quad h$ = hydraulic head [m]\\[5pt]
+            Active wells lower the internal hydraulic head.\\[5pt]
+            Seepage is directed inward, protecting the surrounding aquifer.};
+    \end{tikzpicture}
+\end{figure}
 
-\begin{enumerate}
+% A separate block allows a page break after panel 1; the shared caption follows panel 3.
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[controlscheme]
+        % 2. Air containment and the extracted-air treatment train.
+        \begin{scope}[yshift=-4.4cm]
+            \draw[panel] (0,0) rectangle (16,4.1);
+            \node[heading, text=teal!75!black] at (0.3,3.7)
+                {2\quad Airtight negative-pressure excavation hall};
+            \draw[thick, fill=teal!6] (0.8,1) -- (0.8,2.5) -- (2.6,3.05)
+                -- (4.4,2.5) -- (4.4,1) -- cycle;
+            \node[align=center] at (2.6,1.95)
+                {Sealed steel hall\\$15\,000\,\mathrm{m}^{2}$\\[3pt]
+                 $p_{\mathrm{inside}} < p_{\mathrm{outside}}$\\[3pt]
+                 $p$ = air pressure [Pa]};
+            \draw[air] (0.15,1.7) -- (0.95,1.7);
+            \node[align=center] at (2.6,0.5) {Inward air leakage limits\\VOC and odor escape};
+            \node[unit, text width=1.8cm] (dust) at (6.5,2) {Dust\\filters};
+            \node[unit, text width=1.8cm] (scrubber) at (9.5,2) {Wet\\scrubbers};
+            \node[unit, text width=2cm] (carbon) at (12.6,2) {Activated\\carbon};
+            \draw[air] (4.4,2) -- (dust.west);
+            \draw[air] (dust) -- (scrubber);
+            \draw[air] (scrubber) -- (carbon);
+            \node[align=center] (treatedair) at (14.9,2) {Treated\\air};
+            \draw[air, shorten >=3pt] (carbon.east) -- (treatedair.west);
+            \node[text=teal!75!black] at (9.5,0.65)
+                {Continuous air extraction and multi-stage filtration};
+        \end{scope}
 
-\item Inward Hydraulic Gradient Containment: Vertical low-permeability cutoff walls were installed around the pit perimeter, paired with active groundwater extraction wells inside the containment zone. By maintaining the internal hydraulic head below the external groundwater table, any seepage across the clay base flows \textit{inward} rather than outward, preventing contaminated leachate from entering the surrounding aquifer.
+        % 3. Remote handling and enclosed pretreatment.
+        \begin{scope}[yshift=-9.3cm]
+            \draw[panel] (0,-0.4) rectangle (16,4.6);
+            \node[heading, text=orange!70!black] at (0.3,4.2)
+                {3\quad Remote-controlled excavation and automated pretreatment};
+            \node[unit, draw=orange!70!black, text width=2.3cm]
+                (control) at (2.1,3.05) {Sealed\\control room};
+            \draw[black!65, thick] (5,3.6) -- (8,3.6);
+            \draw[black!65, line width=2pt] (6.1,3.6) -- (6.7,3.6);
+            \draw[black!65, thick] (6.4,3.6) -- (6.4,3.05);
+            \draw[black!65, thick] (6.4,3.05) -- (6.05,2.75) -- (6.3,2.55);
+            \draw[black!65, thick] (6.4,3.05) -- (6.75,2.75) -- (6.5,2.55);
+            \draw[-{Latex[length=2mm]}, dashed, black!65]
+                (control.east) -- (5.8,3.05);
+            \node[note, text width=5.8cm] at (9,3.15)
+                {Remote overhead grab crane};
+            \node[unit, draw=orange!70!black, text width=2.3cm]
+                (excavate) at (2.1,1.35) {Automated\\excavation};
+            \node[unit, draw=orange!70!black, text width=2.3cm]
+                (shred) at (6,1.35) {Shredding};
+            \node[unit, draw=orange!70!black, text width=2.3cm]
+                (blend) at (9.9,1.35) {Homogenization\\with absorbent binders};
+            \node[unit, draw=orange!70!black, text width=2.3cm]
+                (railcontainers) at (13.8,1.35) {Sealed rail containers\\VeVA manifest};
+            \draw[material] (excavate) -- (shred);
+            \draw[material] (shred) -- (blend);
+            \draw[material] (blend) -- (railcontainers);
+            \draw[orange!70!black, decorate, decoration={brace, mirror, amplitude=4pt}]
+                (4.6,0.6) -- (11.3,0.6);
+            \node[below=7pt, text=orange!70!black] at (7.95,0.6)
+                {Inert nitrogen atmosphere to suppress ignition};
+        \end{scope}
+    \end{tikzpicture}
+    \caption[Three complementary engineering controls for Bonfol remediation]{Three complementary engineering controls for Bonfol remediation: hydraulic containment, negative-pressure air containment, and remote material handling. Arrows show water, air, and waste movement in blue, turquoise, and orange, respectively.}
+    \label{fig:waste-engineering-controls}
+\end{figure}
+\endgroup
 
-\item Airtight Negative-Pressure Excavation Hall: A 15,000 m\textsuperscript{2} sealed steel enclosure was constructed over the entire landfill footprint. Maintained under constant negative air pressure, the hall prevented fugitive emissions of volatile organic compounds (VOCs) and odors. Extracted hall air was continuously treated via multi-stage filtration (dust filters, wet scrubbers, and activated carbon adsorption) before stack discharge.
-
-\item Remote-Controlled Excavation \& Automated Pretreatment: Following an operational incident in July 2010 caused by an unexpected exothermic reaction in an uncharacterized drum, excavation operations were upgraded to fully remote-controlled overhead grab cranes operated from sealed control rooms. Excavated material was shredded, homogenized with absorbent binders in an inertized nitrogen atmosphere to suppress ignition, and packed into sealed, VeVA-manifested rail containers.
-
-\end{enumerate}
-
-\subsection{Operational Performance}
-
+\subsection{Operations}
 \label{sec:waste-4.3}
 
-Between 2010 and 2016, the facility safely excavated, homogenized, and shipped over 195,000 tonnes of hazardous waste and heavily contaminated soil via dedicated rail sidings to licensed high-temperature hazardous waste incinerators in Switzerland, Germany, and France \parencite{BCI2016}. No off-site groundwater contamination occurred during excavation, demonstrating the reliability of active hydraulic and pneumatic containment.
-
-\begin{figure}[htbp]
+Between 2010 and 2016, the facility safely excavated, homogenized, and shipped over
+195'000 tonnes of hazardous waste and heavily contaminated soil via dedicated rail
+sidings to licensed high-temperature hazardous waste incinerators in Switzerland,
+Germany, and France \parencite{BCI2016}. No off-site groundwater contamination occurred
+during excavation, demonstrating the reliability of the active hydraulic containment system.
+\begin{figure}[H]
 \centering
 \includegraphics[width=.8\textwidth]{media/bonfol-aerial.png}
-\caption[Aerial Overview of the Airtight Negative-Pressure Excavation Hall and Rail Logistics at Bonfol (DCSB)]{Aerial view of the Bonfol (DCSB) remediation site showing the 15,000 m\textsuperscript{2} airtight negative-pressure steel excavation hall, exhaust gas treatment unit, and dedicated rail siding loaded with sealed hazardous waste transport containers \parencite{BCI2016}.}
+\caption[Aerial view of the Bonfol (DCSB) remediation site]{Aerial view of the Bonfol (DCSB) remediation site showing the airtight negative-pressure steel excavation hall and dedicated rail siding loaded with sealed hazardous waste transport containers.}
 \label{fig:waste-2}
 \end{figure}
 
-\section{Technical Approach and Quantitative Engineering Analysis}
-
+\newpage
+\section{Technical approach and quantitative engineering analysis}
 \label{sec:waste-5}
 
+This chapter follows the Bonfol waste from excavation to final disposal and
+describes the operating conditions for incineration and flue-gas cleaning.
+A Simulink model is used to examine how the auxiliary burner and lime dosing system
+respond to changes in the waste's heating value and chlorine content.
+
 \subsection{System Process-Flow Diagram (PFD)}
-
 \label{sec:waste-5.1}
+Figure~\ref{fig:bonfol-pfd} shows the process of solid and pasty waste from the landfill
+to the kiln. Then, the boiler recovers heat as steam, and the gas
+cleaning stages separate pollutants from the gas before discharge \parencite{Block2015}.
 
-The remediation and treatment train converts heterogeneous, reactive solid and pasty landfill waste into benign flue gases, recovered steam energy, and immobilized mineral residues \parencite{Block2015}:
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small, node distance=3.8mm,
+    stage/.style={draw=blue!55!black, fill=blue!4, rounded corners=2pt,
+        align=center, text width=.46\linewidth, inner sep=4pt},
+    outlet/.style={stage, draw=black!50, fill=black!3, text width=.34\linewidth},
+    flow/.style={-{Latex[length=2mm]}, thick, draw=blue!55!black}]
+    \node[stage] (pit) {Legacy pit\\Hydraulic cutoff and inward pumping};
+    \node[stage,below=of pit] (hall) {Remote grab crane in the negative-pressure hall};
+    \node[stage,below=of hall] (prep) {Shredding, blending, and homogenization under nitrogen};
+    \node[stage,below=of prep] (rail) {Sealed rail containers with VeVA manifest};
+    \node[stage,below=of rail] (kiln) {Rotary kiln incinerator\\1'050--1'250 \cel};
+    \node[stage,below=of kiln] (post) {Flue gas to post-combustion chamber\\At least 1'100 \cel for at least 2 s};
+    \node[stage,below=of post] (boiler) {Steam boiler and nitrogen oxide reduction\\Urea or ammonia (NH\textsubscript{3})};
+    \node[stage,below=of boiler] (esp) {Electrostatic precipitator (ESP)};
+    \node[stage,below=of esp] (wet) {Four-stage wet scrubber\\Quenching and removal of HCl and SO\textsubscript{2} with lime};
+    \node[stage,below=of wet] (carbon) {Activated carbon filter for dioxins and mercury};
+    \node[stage,below=of carbon] (stack) {Treated stack gas to atmosphere};
 
-\begin{quote}
-\small\ttfamily\raggedright
-[ Legacy Pit: Hydraulic Cutoff \& Inward Pumping ] \(\downarrow\) ( Remote Grab Crane in Negative-Pressure Hall ) [ Inertized Shredding, Blending \& Homogenization] \(\longrightarrow\) [ Exhaust Air: Activated Carbon / Scrubber] \(\downarrow\) (Sealed Rail Containers + VeVA Manifest) [ Rotary Kiln Incinerator: 1050--1250 \(^{\circ}\mathrm{C}\) ] \(\longrightarrow\) [ Bottom Slag ( <2\% TOC) \(\longrightarrow\) Type E Landfill] \(\downarrow\) ( Flue Gas) [ Post-Combustion Chamber: >=1100 \(^{\circ}\mathrm{C}\), t >= 2 s] \(\downarrow\) [ Steam Boiler (Energy Recovery) \& DeNOx ( Urea/NH3) ] \(\downarrow\) [ Electrostatic Precipitator (ESP) ] \(\longrightarrow\) [ Fly Ash (Heavy Metals) \(\longrightarrow\) Stabilization] \(\downarrow\) [ 4-Step Wet Scrubber: Quench + HCl/SO2 + Lime] \(\longrightarrow\) [ Filter Cake (Salts/Metals) \(\longrightarrow\) Stabilization] \(\downarrow\) [ Activated Carbon Dioxin/Hg Filter] \(\longrightarrow\) [ Clean Stack Gas to Atmosphere]
-\end{quote}
+    \foreach \a/\b in {pit/hall,hall/prep,prep/rail,rail/kiln,kiln/post,post/boiler,boiler/esp,esp/wet,wet/carbon,carbon/stack}
+        \draw[flow] (\a.south) -- (\b.north);
 
-\subsection{Key Design and Operating Parameters}
-
+    \node[outlet,right=8mm of hall] (air) {Hall exhaust air\\Scrubber and activated carbon};
+    \node[outlet,right=8mm of kiln] (slag) {Bottom slag with less than 2\% total organic carbon (TOC)\\Type E landfill};
+    \node[outlet,right=8mm of boiler] (steam) {Recovered steam};
+    \node[outlet,right=8mm of esp] (ash) {Fly ash containing heavy metals};
+    \node[outlet,right=8mm of wet] (cake) {Filter cake containing salts and metals};
+    \node[outlet,right=8mm of carbon] (stable) {Chemical stabilization};
+    \node[outlet,right=8mm of stack] (landfill) {Stabilized residues to Type E landfill};
+    \foreach \a/\b in {hall/air,kiln/slag,boiler/steam,esp/ash,wet/cake}
+        \draw[flow] (\a.east) -- (\b.west);
+    \draw[flow] (ash.east) -- ++(3mm,0) |- (stable.east);
+    \draw[flow] (cake.south) -- (stable.north);
+    \draw[flow] (stable.south) -- (landfill.north);
+\end{tikzpicture}
+\caption[Process flow for the Bonfol remediation.]{Process flow for the Bonfol remediation. Side branches show hall exhaust treatment, steam recovery, and the destinations of solid residues.}
+\label{fig:bonfol-pfd}
+\end{figure}
+\subsection{Key design and operating parameters}
 \label{sec:waste-5.2}
 
+The treatment system must destroy organic pollutants, clean the resulting gases,
+and contain the solid residues. The main design and operating parameters for
+these three tasks are described below.
+
+\subsubsection{Rotary kiln and post-combustion}
+The rotary kiln is an inclined, rotating drum with a diameter of 4 m. It operates at
+1'050--1'250 \cel and mixes the waste during combustion,
+allowing solid waste, sludge, and contaminated soil to be treated \parencite{Block2015}.
+The gases then enter a post-combustion chamber, where they remain at a temperature
+of at least 1'100 \cel for at least 2 seconds, with excess oxygen.
+
+Effective combustion depends on three conditions: a sufficiently high temperature,
+enough time for the reactions to occur, and good mixing between the gases and oxygen.
+
+The stated destruction and removal efficiency (DRE) for persistent chlorinated
+organic compounds is at least 99.9999\% \parencite{Oppelt1987,VVEA2015}.
+
+\subsubsection{Flue-gas cleaning}
+The gases leaving the combustion process contain different types of pollutants.
+Several treatment steps are therefore needed \parencite{Block2015}:
+\begin{enumerate}
+    \item Nitrogen oxide removal: urea or ammonia is added to convert nitrogen
+    oxides (NO\textsubscript{x}) into nitrogen and water.
+
+    \item Dust removal: an electrostatic precipitator uses electrical forces
+    to collect fine particles as fly ash. These particles can contain metals
+    such as lead, cadmium, and zinc.
+
+    \item Cooling and acid-gas removal: rapid cooling limits the formation of
+    new dioxins as the gases pass through the temperature range of
+    250--450 \cel. Wet scrubbers then remove acid gases, including hydrogen
+    chloride (HCl), hydrogen fluoride (HF), and sulfur dioxide
+    (SO\textsubscript{2}). Hydrated lime is used for neutralization.
+
+    \item Final filtration: activated carbon captures remaining pollutants,
+    particularly mercury and traces of organic compounds.
+\end{enumerate}
+
+\subsubsection{Containment of solid residues}
+
+Stabilized fly ash and filter cakes from gas cleaning require secure disposal.
+The Type E landfill barrier described here combines drainage with layers that
+restrict water movement. From top to bottom, the specified layers are
+\parencite{Tchobanoglous1993,VVEA2015}:
 \begin{itemize}
-
-\item Rotary Kiln \& Post-Combustion (\enquote{3 Ts}: Temperature, Time, Turbulence): The inclined rotary drum (diameter \(\approx\) 4 m) operates at 1050–1250 \(^{\circ}\mathrm{C}\), providing turbulent mixing for drums, pasty sludges, and contaminated soils \parencite{Block2015}. Gases enter the post-combustion chamber at \(\geq\) 1100 \(^{\circ}\mathrm{C}\) for \(\geq\) 2 s with excess oxygen to achieve Destruction and Removal Efficiency (DRE \(\geq\) 99.9999\%) for persistent organochlorines \parencite{Oppelt1987,VVEA2015}.
-
-\item Multi-Stage Air Pollution Control (APC): (1) \textit{DeNO\textsubscript{x} (SNCR/SCR)}: Urea or ammonia injection reduces NO\textsubscript{x} to N\textsubscript{2} and H\textsubscript{2}O; (2) \textit{Electrostatic Precipitator (ESP)}: Captures fine particulate matter and condensed metal oxides (Pb, Cd, Zn) as fly ash; (3) \textit{4-Step Wet Gas Washing}: Rapid quenching prevents \textit{de novo} dioxin reformation (250–450 \(^{\circ}\mathrm{C}\) window), followed by acid scrubbing (HCl, HF, SO\textsubscript{2}) and hydrated lime Ca(OH)\textsubscript{2} neutralization; and (4) \textit{Polishing Filter}: Activated carbon bed adsorbs trace mercury (Hg) and residual organic micropollutants \parencite{Block2015}.
-
-\item Secure Landfill Containment (VVEA Type E): Stabilized fly ash and scrubber filter cakes are landfilled above a composite barrier consisting of a 0.5 m leachate collection layer (k \(\geq\) 1 \(\times\) \(10^{-3}\) m/s), a \(\geq\) 2 mm HDPE geomembrane, and a \(\geq\) 5 m compacted mineral clay layer (k \(\leq\) 1 \(\times\) \(10^{-9}\) m/s) built in \(\leq\) 0.25 m lifts, governing long-term seepage under Darcy's Law \parencite{Tchobanoglous1993,VVEA2015}.
-
+    \item A 0.5 m drainage layer that collects leachate, with a hydraulic
+    conductivity of $k \geq 10^{-3}\,\mathrm{m/s}$.
+    \item A high-density polyethylene (HDPE) membrane at least 2 mm thick,
+    which forms a barrier beneath the drainage layer.
+    \item A compacted mineral clay layer at least 5 m thick, with
+    $k \leq 10^{-9}\,\mathrm{m/s}$. The clay is placed and compacted in
+    successive layers no thicker than 0.25 m.
 \end{itemize}
 
-\begin{figure}[htbp]
+Hydraulic conductivity, $k$, describes how easily water can pass through a
+material. A high value helps the drainage layer collect leachate, while a low
+value limits seepage through the clay. These properties determine water movement
+through the barrier according to Darcy's law.
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=.8\textwidth]{media/rotary-kiln.png}
-\caption[Industrial Rotary Kiln Reactor for High-Temperature Hazardous Waste Incineration]{Industrial rotary kiln incinerator operating at 1050–1250 \(^{\circ}\mathrm{C}\) for the thermal destruction of heterogeneous solid, pasty, and drummed chemical residues prior to post-combustion and multi-stage flue-gas scrubbing \parencite{Block2015}.}
+\caption[Rotary kiln for hazardous waste incineration]{Rotary kiln used to incinerate hazardous waste at 1'050--1'250 \cel. The resulting gases undergo further combustion and cleaning \parencite{Block2015}.}
 \label{fig:waste-3}
 \end{figure}
 
-\subsection{Quantitative Engineering Analysis: Flue-Gas Acid Neutralization \& Residue Mass Balance}
+\subsection{Acid-gas neutralization and residue mass balance}
 
 \label{sec:waste-5.3}
 
-Because Bonfol waste contains substantial chlorinated solvents and agrochemical residues \parencite{Forter2006}, incineration generates concentrated hydrochloric acid (HCl) gas that must be neutralized in the wet scrubber. Below is an engineering mass balance for a representative 1,000 kg (1 t) homogenized hazardous waste batch sent to a rotary kiln:
+Bonfol waste contains substantial amounts of chlorinated solvents and agrochemical
+residues \parencite{Forter2006}. Their incineration produces concentrated hydrochloric
+acid (HCl) gas, which must be neutralized in the wet scrubber. The following mass
+balance considers a representative batch of 1'000 kg (1 t) of homogenized hazardous
+waste sent to a rotary kiln.
 
-\begin{enumerate}
+\subsubsection{Waste composition}
 
-\item \textbf{Feedstock Composition Basis (1,000 kg):}
+The calculation uses the following composition for the 1'000 kg batch:
 
 \begin{itemize}
 
-\item Combustible hydrocarbons \& water: 750 kg (75.0 wt\%)
+\item Combustible hydrocarbons and water: 750 kg (75.0 wt\%).
 
-\item Organically bound chlorine (Cl): 150 kg (15.0 wt\% — exceeding the 1 wt\% VVEA threshold requiring 1100 \(^{\circ}\mathrm{C}\) treatment)
+\item Organically bound chlorine (Cl): 150 kg (15.0 wt\%).\\
+    This exceeds the 1 wt\% VVEA threshold requiring treatment at 1'100 \cel.
 
-\item Non-combustible ash \& heavy-metal oxides: 100 kg (10.0 wt\%)
+\item Non-combustible ash and heavy-metal oxides: 100 kg (10.0 wt\%).
 
 \end{itemize}
 
-\item \textbf{Stoichiometric HCl Generation:} During complete thermal oxidation, organically bound chlorine converts quantitatively to gaseous HCl (molar masses: \(M_{\mathrm{Cl}}\) = 35.45 g/mol, \(M_{\mathrm{HCl}}\) = 36.46 g/mol):
+\subsubsection{HCl generation}
+
+During complete thermal oxidation, all organically bound chlorine is converted
+into gaseous HCl. Using the molar masses $M_{\text{Cl}}$ = 35.45 g/mol
+and $M_{\text{HCl}}$ = 36.46 g/mol, the resulting HCl mass is calculated from
+the chlorine mass, $m_{\text{Cl}}$:
 
 \capeq{
-m_{\mathrm{HCl}}=150\,\text{kg Cl}\times(36.46\,\text{g/mol}\,/\,35.45\,\text{g/mol})=154.27\,\text{kg HCl}
+m_{\text{HCl}} = m_{\text{Cl}}\frac{M_{\text{HCl}}}{M_{\text{Cl}}} = \text{150 kg Cl}\times\frac{\text{36.46 g/mol}}{\text{35.45 g/mol}} = \text{154.27 kg HCl}
 }{eq:hcl-generation}{Stoichiometric HCl generation}
 
-\item \textbf{Hydrated Lime Ca(OH)\textsubscript{2} Scrubbing Demand:} In the neutralization scrubber stage, HCl reacts with hydrated lime slurry (\(M_{\mathrm{Ca(OH)_2}}\) = 74.09 g/mol, \(M_{\mathrm{CaCl_2}}\) = 110.98 g/mol) \parencite{Block2015}:
+\subsubsection{Hydrated lime demand}
+
+In the wet scrubber, HCl reacts with a slurry of hydrated lime,
+Ca(OH)\textsubscript{2}, to form calcium chloride and water. The molar masses used
+are $M_{\text{Ca(OH)\textsubscript{2}}}$ = 74.09 g/mol and
+$M_{\text{CaCl\textsubscript{2}}}$ = 110.98 g/mol \parencite{Block2015}:
 
 \capeq{
-2\,\mathrm{HCl}+\mathrm{Ca(OH)_2}\to\mathrm{CaCl_2}+2\,\mathrm{H_2O}
+\text{2 HCl} + \text{Ca(OH)\textsubscript{2}} \longrightarrow \text{CaCl\textsubscript{2}} + \text{2 H\textsubscript{2}O}
 }{eq:hcl-neutralization}{Neutralization of HCl with hydrated lime}
 
-The theoretical stoichiometric mass of pure Ca(OH)\textsubscript{2} required is 156.75 kg. Applying a realistic industrial stoichiometric excess ratio of \(\lambda\) = 1.30 (to ensure > 99.9\% acid-gas capture under fluctuating waste loads; \parencite{LaGrega2010}):
+The theoretical requirement is 156.75 kg of pure Ca(OH)\textsubscript{2}. An excess
+ratio of $\lambda$ = 1.30 is applied, meaning that 30\% more lime is supplied than
+the reaction requires. This industrial excess is used to ensure acid-gas capture
+above 99.9\% when the waste load varies \parencite{LaGrega2010}. The resulting
+lime demand is calculated using the molar masses and the reaction coefficients
+$\nu$. In the reaction above, $\nu_{\text{Ca(OH)\textsubscript{2}}}$ = 1 and
+$\nu_{\text{HCl}}$ = 2, giving a coefficient ratio of 0.5:
 
 \capeq{
-\begin{aligned}
-m_{\mathrm{Ca(OH)_2,actual}} &=(154.27\,\text{kg}\,/\,36.46\,\text{g/mol})\\
-&\quad{}\times 0.5\times 74.09\,\text{g/mol}\times 1.30\\
-&=203.78\,\text{kg Ca(OH)\textsubscript{2}}
-\end{aligned}
+m_{\text{Ca(OH)\textsubscript{2},actual}} = \frac{m_{\text{HCl}}}{M_{\text{HCl}}}\frac{\nu_{\text{Ca(OH)\textsubscript{2}}}}{\nu_{\text{HCl}}}M_{\text{Ca(OH)\textsubscript{2}}}\lambda = \frac{\text{154.27 kg}}{\text{36.46 g/mol}}\times\text{0.5}\times\text{74.09 g/mol}\times\text{1.30} = \text{203.78 kg Ca(OH)\textsubscript{2}}
 }{eq:lime-demand}{Hydrated lime demand with stoichiometric excess}
 
-\item \textbf{Solid Residue Generation \& Stabilization Balance:}
+\subsubsection{Solid residues and stabilization}
 
-\begin{itemize}
+The 100 kg of non-combustible ash and heavy-metal oxides are assumed to produce
+80 kg of bottom slag and 20 kg of fly ash collected by the electrostatic
+precipitator (ESP).
 
-\item Bottom Slag \& Fly Ash: From the 100 kg inert/metal input (assuming 80 kg bottom slag and 20 kg ESP fly ash).
+The scrubber produces 234.81 kg of CaCl\textsubscript{2} and leaves 47.03 kg of
+unreacted excess Ca(OH)\textsubscript{2}. Together, these make 281.84 kg of dry
+solids, equivalent to approximately 402.6 kg of dewatered filter cake at
+30 wt\% moisture.
 
-\item Dry Scrubber Reaction Salts (Filter Cake): Formed from CaCl\textsubscript{2} (234.81 kg) plus unreacted excess Ca(OH)\textsubscript{2} (47.03 kg), totaling 281.84 kg of dry solids (or \(\approx\) 402.6 kg dewatered filter cake at 30 wt\% moisture).
-
-\item Cementitious Stabilization (Fly Ash + Filter Cake): Mixing the 20 kg heavy-metal fly ash and 281.84 kg dry scrubber salts (301.84 kg hazardous APC residue) with a standard 20 wt\% hydraulic Portland cement binder addition (+60.37 kg; \parencite{LaGrega2010}) yields 362.21 kg of stabilized monolith for Type E landfilling.
-
-\end{itemize}
-
-\end{enumerate}
+For stabilization, the 20 kg of fly ash containing heavy metals are combined with
+the 281.84 kg of dry scrubber salts. This gives 301.84 kg of hazardous air pollution
+control (APC) residue. Adding 20 wt\% hydraulic Portland cement binder
+(60.37 kg) produces 362.21 kg of stabilized solid material for Type E landfilling
+\parencite{LaGrega2010}.
 
 \begin{table}[htbp]
 \centering
@@ -314,112 +674,159 @@ m_{\mathrm{Ca(OH)_2,actual}} &=(154.27\,\text{kg}\,/\,36.46\,\text{g/mol})\\
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Stream / Parameter} & \textbf{Mass (kg / t waste)} & \textbf{Destination / Engineering Control} \\
+\textbf{Stream} & \makecell[l]{\textbf{Mass}\\\textbf{(kg / t waste)}} & \textbf{Treatment or destination} \\
 \midrule
-Input: Chlorinated hazardous waste & 1,000.0 & Fed to rotary kiln at 1050--1250 \(^{\circ}\mathrm{C}\) \\
-Reagent: Hydrated lime (\(\lambda = 1.30\)) & 203.8 & Wet scrubber acid-gas neutralization \\
-Reagent: Cementitious binder (20\%) & 60.4 & Immobilizes heavy metals \& soluble salts \\
-Output 1: Bottom slag (< 2\% TOC) & 80.0 & Type E landfill (inertized mineral fraction) \\
-Output 2: Stabilized APC filter cake & 362.2 & Type E secure landfill (encapsulated) \\
-Output 3: Clean flue gas (CO\textsubscript{2}, H\textsubscript{2}O, N\textsubscript{2}) & 822.0 (net) & Discharged after ESP, wet scrubber \& carbon filter \\
+Input: chlorinated hazardous waste & 1'000.0 & Rotary kiln at 1'050--1'250 \cel \\
+Reagent: hydrated lime (\(\lambda\) = 1.30) & 203.8 & Wet scrubber acid-gas neutralization \\
+Reagent: cement binder (20\%) & 60.4 & Immobilizes heavy metals and soluble salts \\
+Output 1: bottom slag (< 2\% TOC) & 80.0 & Type E landfill (inertized mineral fraction) \\
+Output 2: stabilized APC filter cake & 362.2 & Type E secure landfill (encapsulated) \\
+Output 3: clean flue gas (CO\textsubscript{2}, H\textsubscript{2}O, N\textsubscript{2}) & 822.0 (net) & Released after ESP, wet scrubber, and carbon filter \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Engineering Takeaway: While thermal treatment destroys 100\% of the organic hazard (750 kg hydrocarbons and 150 kg organochlorines) and reduces raw waste volume by \textasciitilde{}85\%, neutralizing high chlorine loads generates 362.2 kg of stabilized APC residue per tonne of waste—demonstrating why high-tech incineration still depends on secure Type E landfills.
+Thermal treatment destroys 100\% of the organic hazard, represented here by
+750 kg of hydrocarbons and 150 kg of organochlorines, and reduces the original
+waste volume by approximately 85\%. However, neutralizing the high chlorine load
+produces 362.2 kg of stabilized APC residue per tonne of waste. Secure Type E
+landfills therefore remain necessary after incineration.
 
-\subsection{Dynamic Process Simulation (MATLAB / Simulink)}
-
+\subsection{Dynamic process simulation (MATLAB/Simulink)}
 \label{sec:waste-5.4}
 
-To verify operational compliance under heterogeneous excavation batches, a dynamic lumped-parameter thermal and flue-gas control model of the rotary kiln and post-combustion chamber was implemented in MATLAB/Simulink over a 60-minute (3,600 s) batch cycle:
+A dynamic model of the rotary kiln and post-combustion chamber was implemented in
+MATLAB/Simulink to check compliance when the waste composition changes.
+
+The model uses lumped parameters to describe the thermal response and flue-gas control
+over a 1-hour batch cycle. The constant waste feed rate is the mass fed,
+$\Delta m_{\text{waste}}$, divided by the corresponding time interval, $\Delta t$:
 
 \capeq{
-\dot{m}_{\mathrm{waste}} = 1.0\,\mathrm{kg/s} = 3.6\,\mathrm{t/h}
+\dot{m}_{\text{waste}} = \frac{\Delta m_{\text{waste}}}{\Delta t} = \text{1.0 kg/s} \cdot \text{3'600 s/h} \cdot \text{10\textsuperscript{−3} t/kg} = \text{3.6 t/h}
 }{eq:waste-feed-rate}{Waste feed mass-flow conversion}
 
-\begin{itemize}
+\subsubsection{Temperature and burner control}
 
-\item Thermal Energy Balance \& Anti-Windup PI Burner Control: The chamber temperature \(T(t)\) is governed by \refeq{eq:thermal-balance}, regulated at a setpoint of \(T_{\mathrm{set}}\) = 1150 \(^{\circ}\mathrm{C}\) (50 K margin above the VVEA Art. 17 minimum). When the waste Lower Heating Value drops abruptly at t = 10 min from 18 MJ/kg (organic solvents) to 9 MJ/kg (wet contaminated clay/sludge), the anti-windup PI-controlled auxiliary natural gas burner ramps up immediately to compensate, limiting the transient temperature dip and keeping \(T(t)\) safely above the 1100 \(^{\circ}\mathrm{C}\) legal floor.
+The chamber temperature, $T(t)$, follows the energy balance in
+\refeq{eq:thermal-balance}. It is controlled at a setpoint of
+$T_{\text{set}}$ = 1'150 \cel, providing a margin of 50 K above the minimum
+specified in VVEA Art. 17.
+
+At $t$ = 10 min, the waste's lower heating value drops from 18 MJ/kg, representing
+organic solvents, to 9 MJ/kg, representing wet contaminated clay or sludge.
+A proportional-integral (PI) controller with anti-windup increases the auxiliary
+natural gas burner output immediately to compensate. This limits the temporary
+temperature drop and keeps $T(t)$ safely above the legal minimum of 1'100 \cel.
 
 \capeq{
-\begin{aligned}
-C_{\mathrm{th}}\,\frac{dT}{dt}
-&= \dot{m}_{\mathrm{waste}}\cdot\mathrm{LHV}_{\mathrm{waste}}(t)
- + \dot{m}_{\mathrm{fuel}}(t)\cdot\mathrm{LHV}_{\mathrm{CH}_4}\\
-&\quad{}-\dot{m}_{\mathrm{flue}}\cdot c_{p,\mathrm{flue}}\cdot(T-T_{\mathrm{amb}})
- - \dot{Q}_{\mathrm{wall}}
-\end{aligned}
+m c_p\frac{dT}{dt} = \dot{m}_{\text{waste}}\text{LHV}_{\text{waste}}(t) + \dot{m}_{\text{fuel}}(t)\text{LHV}_{\text{CH\textsubscript{4}}} - \dot{m}_{\text{flue}}c_{p,\text{flue}}(T-T_{\text{amb}}) - \dot{Q}_{\text{wall}}
 }{eq:thermal-balance}{Thermal energy balance of the combustion chamber}
 
-\item Scrubber Stoichiometric Dosing Response: When the feed chlorine mass fraction steps at t = 20 min from 5 wt\% to 15 wt\% Cl, HCl generation rises from 185.1 kg/h to 555.4 kg/h (154.27 kg/t). Accounting for a 5 s flue-gas transport delay through the boiler and ESP and a 3 s valve lag, the hydrated lime dosing controller scales slurry injection to 733.6 kg/h (203.78 kg/t waste at \(\lambda\) = 1.30), dynamically confirming the steady-state mass balance in Section 5.3.
+\subsubsection{Lime dosing control}
 
-\end{itemize}
+At $t$ = 20 min, the chlorine content of the waste increases from 5 wt\% to
+15 wt\%. HCl generation consequently rises from 185.1 kg/h to 555.4 kg/h,
+equivalent to 154.27 kg/t of waste.
 
-\begin{figure}[htbp]
+The model accounts for a 5 s delay as the flue gas passes through the boiler and
+ESP, followed by a 3 s valve response delay. The lime dosing controller increases
+slurry injection to 733.6 kg/h. This corresponds to 203.78 kg/t of waste at
+$\lambda$ = 1.30 and confirms the steady-state mass balance in
+Section~\ref{sec:waste-5.3}.
+
+\subsubsection{MATLAB/Simulink simulation}
+\begin{figure}[H]
 \centering
-\fbox{\begin{minipage}{.93\linewidth}
-\centering\small
-[Placeholder for Exported MATLAB / Simulink Figures]\par
-Insert \textit{Figure 4: Simulink Control Architecture (Bonfol\_Kiln\_Simulation.slx) \& 3-Panel Dynamic Temperature, PI Burner, and Lime Dosing Plot} exported from MATLAB.
-\end{minipage}}
-\refstepcounter{figure}
-\label{fig:waste-4}
-\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}{Simulink Control Architecture (Bonfol\_Kiln\_Simulation.slx) \& Dynamic Process Response}}
+\includegraphics[width=\linewidth]{media/Bonfol_Kiln_Simulink.pdf}
+\caption{Simulink model of the combustion chamber, auxiliary burner control, and lime dosing system.}
+\label{fig:waste-simulink-model}
+\end{figure}
+
+\subsubsection{Simulation results}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.8\linewidth]{media/Simulation.png}
+\caption{Simulated chamber temperature, auxiliary fuel flow, HCl generation, and lime dosing over a 1-hour batch cycle.}
+\label{fig:waste-simulation-results}
 \end{figure}
 
 \section{Evaluation}
-
 \label{sec:waste-6}
 
-\subsection{Environmental Performance and Effectiveness}
+This chapter evaluates the Bonfol remediation in terms of environmental effectiveness,
+its main advantages and limitations, and its sustainability, including options for
+improving the treatment of residues.
 
+\subsection{Environmental performance and effectiveness}
 \label{sec:waste-6.1}
 
-The Bonfol remediation permanently eliminated a severe long-term groundwater contamination source by removing 114,000 tonnes of toxic chemical waste rather than relying on perpetual active pumping \parencite{Weber2008,BCI2016}. High-temperature rotary kiln incineration ensured > 99.9999\% destruction and removal efficiency (DRE) for persistent chlorinated organics \parencite{Oppelt1987}, while multi-stage wet scrubbing and activated carbon filtration prevented secondary air pollution \parencite{Block2015}.
+The Bonfol remediation permanently eliminated a severe long-term groundwater contamination
+source by removing 114'000 tonnes of toxic chemical waste rather than relying on
+perpetual active pumping \parencite{Weber2008,BCI2016}. High-temperature rotary kiln
+incineration ensured > 99.9999\% destruction and removal efficiency (DRE) for persistent
+chlorinated organics \parencite{Oppelt1987}, while multi-stage wet scrubbing and
+activated carbon filtration prevented secondary air pollution \parencite{Block2015}.
 
-\subsection{Advantages and Limitations}
-
+\subsection{Advantages and limitations}
 \label{sec:waste-6.2}
 
+\paragraph{Advantages}
 \begin{itemize}
-
-\item Advantages: Complete elimination of future intergenerational liability at the site; full regulatory traceability under VeVA; high worker and community protection via negative-pressure remote excavation.
-
-\item Limitations: Extremely high capital and operational cost (exceeding CHF 350–380 million; \parencite{BCI2016}); substantial carbon footprint from excavation, rail transport, and auxiliary fuel consumption; generation of heavy-metal-bearing APC residues that cannot be destroyed and require permanent secure landfilling.
-
+    \item Complete elimination of future intergenerational liability at the site.
+\item Full regulatory traceability under VeVA.
+    \item High worker and community protection via negative-pressure remote excavation.
 \end{itemize}
 
-\subsection{Sustainability and Opportunities for Improvement}
+\paragraph{Limitations}
+\begin{itemize}
+    \item Extremely high capital and operational cost (exceeding CHF 350--380 million \parencite{BCI2016}).
+    \item Substantial carbon footprint from excavation, rail transport, and auxiliary fuel consumption.
+    \item Generation of heavy-metal-bearing APC residues that cannot be destroyed and require permanent secure landfilling.
+\end{itemize}
 
+\subsection{Sustainability and opportunities for improvement}
 \label{sec:waste-6.3}
 
-From a circular economy perspective, legacy chemical mixtures are too contaminated for direct material recycling, making thermal destruction with steam-boiler energy recovery the best available technique. However, modern Swiss facilities increasingly integrate acid fly-ash washing (FLUWA) prior to stabilization \parencite{VVEA2015}. By leaching heavy metals (Zn, Pb, Cd, Cu) from ESP fly ash using acidic scrubber water and recovering pure metals via electrowinning or hydroxide precipitation, future projects can reduce the toxicity and volume of landfilled APC residues while recovering secondary raw materials \parencite{Block2015}.
+From a circular economy perspective, legacy chemical mixtures are too contaminated for
+direct material recycling, making thermal destruction with steam-boiler energy recovery
+the best available technique. However, modern Swiss facilities increasingly integrate
+acid fly-ash washing (FLUWA) prior to stabilization \parencite{VVEA2015}. By leaching
+heavy metals (Zn, Pb, Cd, Cu) from ESP fly ash using acidic scrubber water and
+recovering pure metals via electrowinning or hydroxide precipitation, future projects
+can reduce the toxicity and volume of landfilled APC residues while recovering secondary
+raw materials \parencite{Block2015}.
 
+\newpage
 \section{Conclusions}
-
 \label{sec:waste-7}
 
-\begin{enumerate}
+The Bonfol case demonstrates that unlined disposal of chemically reactive waste creates
+multi-decade environmental liabilities. Source-level tracking under VeVA and strict
+pretreatment requirements under VVEA help prevent new legacy sites. Prevention also
+avoids the substantial costs associated with remediation. When uncharacterized
+hazardous waste must be removed, physical, hydraulic, and pneumatic barriers are
+needed to control risks, adding to project complexity.
 
-\item Systemic Prevention Over Remediation: The Bonfol case demonstrates that unlined disposal of chemically reactive waste creates multi-decade environmental liabilities. Modern source-level tracking (VeVA) and strict pretreatment mandates (VVEA) are essential to prevent new legacy sites.
+From the Simulink model and simulation, it was calculated that, for a representative
+15 wt\% chlorinated hazardous waste stream, complete thermal destruction requires 203.8 kg
+of Ca(OH)\textsubscript{2} per tonne (at $\lambda$ = 1.30), and produces 362.2 kg of
+cement-stabilized APC residue alongside 80.0 kg of bottom slag.
 
-\item Layered Risk Controls: Remediating uncharacterized hazardous waste requires redundant physical, hydraulic, and pneumatic barriers—specifically inward hydraulic gradients and negative-pressure remote excavation—to contain acute reaction and emission risks.
-
-\item Quantitative Mass-Balance \& Control Insight: For a representative 15 wt\% chlorinated hazardous waste stream, complete thermal destruction requires 203.8 kg of Ca(OH)\textsubscript{2} per tonne (at \(\lambda\) = 1.30) and produces 362.2 kg of cement-stabilized APC residue alongside 80.0 kg of bottom slag, while closed-loop PI burner control maintains chamber temperatures above the 1100 \(^{\circ}\mathrm{C}\) legal limit during wet-sludge feed transitions. Even with state-of-the-art thermal destruction, secure engineered landfills (Type E) remain an indispensable final sink for immobilized inorganic residues.
-
-\end{enumerate}
+The closed-loop PI burner control maintains chamber temperature
+above the 1'100 \cel legal limit during wet-sludge feed transitions. Even with state-of-the-art
+thermal destruction, secure engineered landfills (Type E) remain an indispensable final
+sink for immobilized inorganic residues.
 
 \clearpage
-
 \printbibliography[heading=bibnumbered,title={References}]
 
 \clearpage
-
 \listoffigures
 
 \listoftables
 
 \listofmyequations
+
 
 \end{document}

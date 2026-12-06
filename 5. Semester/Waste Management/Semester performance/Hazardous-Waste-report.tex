@@ -42,6 +42,7 @@
 \end{minipage}
 \newpage
 \tableofcontents
+\thispagestyle{fancy}
 \clearpage
 
 
@@ -666,7 +667,7 @@ control (APC) residue. Adding 20 wt\% hydraulic Portland cement binder
 (60.37 kg) produces 362.21 kg of stabilized solid material for Type E landfilling
 \parencite{LaGrega2010}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Mass balance and destinations of treatment streams per tonne of hazardous waste}
 \label{tab:waste-mass-balance}
@@ -739,7 +740,7 @@ Section~\ref{sec:waste-5.3}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{media/Bonfol_Kiln_Simulink.pdf}
-\caption{Simulink model of the combustion chamber, auxiliary burner control, and lime dosing system.}
+\caption[Simulink model of the Bonfol case study]{Simulink model of the combustion chamber, auxiliary burner control, and lime dosing system.}
 \label{fig:waste-simulink-model}
 \end{figure}
 
@@ -747,7 +748,7 @@ Section~\ref{sec:waste-5.3}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.8\linewidth]{media/Simulation.png}
-\caption{Simulated chamber temperature, auxiliary fuel flow, HCl generation, and lime dosing over a 1-hour batch cycle.}
+\caption[Simulation results of the Bonfol case study]{Simulated chamber temperature, auxiliary fuel flow, HCl generation, and lime dosing over a 1-hour batch cycle.}
 \label{fig:waste-simulation-results}
 \end{figure}
 
@@ -819,14 +820,30 @@ thermal destruction, secure engineered landfills (Type E) remain an indispensabl
 sink for immobilized inorganic residues.
 
 \clearpage
+\appendix
 \printbibliography[heading=bibnumbered,title={References}]
 
 \clearpage
+\section{Lists of Figures, Tables and Equations}
+\begingroup
+% Keep the appendix section mark and use fancy on every list's opening page.
+\tocloftpagestyle{fancy}
+\renewcommand{\cftmarklof}{}
+\renewcommand{\cftmarklot}{}
+\renewcommand{\cftmarkloe}{}
 \listoffigures
 
 \listoftables
 
 \listofmyequations
+\clearpage
+\endgroup
 
+\section{Declarations on the use of AI tools}
+\begin{itemize}
+    \item ``\textit{OpenAI Codex GPT-6 Astra}'' was used to support the preparation of this report, including the organization of the document, formatting, and to enhance the vocabulary.\\
+        {\color{darkgray!95}{\textit{All original sentences originate from our own ideas and were refined with the support of this tool}}}\\
+        \url{https://chatgpt.com/}
+\end{itemize}
 
 \end{document}

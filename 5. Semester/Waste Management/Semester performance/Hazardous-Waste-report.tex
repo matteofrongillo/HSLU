@@ -105,7 +105,7 @@ on-site containment to final residue disposal, and identifies the activities exc
 from the assessment. It also introduces the key stakeholders and their roles in
 financing, regulating, executing, and overseeing the remediation.
 
-\subsection{Project Objective and research questions}
+\subsection{Project objective and research questions}
 \label{sec:waste-2.1}
 
 The primary objective of this report is to evaluate the engineering, regulatory, and
@@ -286,11 +286,11 @@ Where specialized domestic incineration capacity is insufficient for peak excava
 volumes, exports from Bonfol to licensed German or French high-temperature kilns require
 prior informed consent under Basel and Swiss law.
 
-\subsubsection{VeVA (Verordnung über den Verkehr mit Abfällen, SR 814.610)}
+\subsubsection[VeVA (SR 814.610)]{VeVA (Verordnung über den Verkehr mit Abfällen, SR 814.610)}
 The VeVA mandates end-to-end tracking through consignment notes, ensuring hazardous
 waste moves exclusively from authorized senders to licensed treatment facilities \parencite{VeVA2005}.
 
-\subsubsection{VVEA (Verordnung über die Vermeidung und Entsorgung von Abfällen, SR 814.600, Art. 17)}
+\subsubsection[VVEA (SR 814.600, Art. 17)]{VVEA (Verordnung über die Vermeidung und Entsorgung von Abfällen, SR 814.600, Art. 17)}
 Establishes binding standards for thermal treatment installations \parencite{VVEA2015}:
 \begin{enumerate}[label=(\roman*)]
     \item Waste containing more than 1 wt\% organically bound halogens must be incinerated at a minimum temperature of 1'100 \cel with a gas residence time of at least 2 seconds to destroy dioxin precursors.
@@ -751,6 +751,24 @@ Section~\ref{sec:waste-5.3}.
 \caption[Simulation results of the Bonfol case study]{Simulated chamber temperature, auxiliary fuel flow, HCl generation, and lime dosing over a 1-hour batch cycle.}
 \label{fig:waste-simulation-results}
 \end{figure}
+
+\subsubsection{Discussion of the simulation results}
+
+Figure~\ref{fig:waste-simulation-results} shows that the heating-value drop at
+$t$ = 10 min briefly lowers the chamber temperature to approximately 1'140 \cel,
+still about 40 K above the indicated minimum. The PI controller restores the
+1'150 \cel\ setpoint, while the auxiliary fuel flow settles near 650 kg/h.
+Maintaining the temperature therefore requires sustained additional fuel input.
+
+After the chlorine increase at $t$ = 20 min, lime dosing rises to approximately
+733.6 kg/h, consistent with the steady-state mass balance. This value represents
+Ca(OH)\textsubscript{2} demand. The total slurry flow also depends on its water
+content.
+
+The results show that these type of incineration plants can
+comfortably keep the temperature above the legally mandated treshold,
+despite the heavy heterogenity of the waste that is being treated,
+as was the case for the batches extracted at Bonfol.
 
 \section{Evaluation}
 \label{sec:waste-6}

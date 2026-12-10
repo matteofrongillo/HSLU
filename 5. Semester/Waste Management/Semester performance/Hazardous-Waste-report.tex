@@ -90,11 +90,8 @@ This report examines the \textit{Bonfol Chemical Landfill Remediation}
 (Décharge Industrielle de Bonfol, DCSB) in the canton of Jura, Switzerland. Operated
 between 1961 and 1976 by the Basel chemical industry consortium (bci Betriebs-AG), the
 site received approximately 114'000 tonnes of mixed industrial chemical waste deposited
-into a former clay pit \parencite{Weber2008}. Following decades of groundwater
-monitoring and regulatory negotiations, Bonfol became one of Europe's largest total-excavation
-remediation projects, requiring airtight negative-pressure containment, automated remote
-handling, regulated rail transport, high-temperature rotary kiln incineration, and
-secure disposal of stabilized residues \parencite{BCI2016}.
+into a former clay pit \parencite{Weber2008}. The remediation combined enclosed excavation, rail transport and off-site
+hazardous-waste incineration \parencite{FOENBonfol2025}.
 
 \newpage
 \section{Objectives and system boundaries}
@@ -267,10 +264,9 @@ While current regulations require industrial waste generators to declare the
 chemical composition before shipment, legacy sites such as Bonfol present
 significant characterization uncertainty.
 
-The exact contents of the thousands of corroded steel drums excavated from the
-pit remain unknown. During remediation, the physical properties of the waste,
-including its calorific value, halogen content, viscosity, and moisture, therefore
-varied substantially over short distances \parencite{Forter2006}.
+Historical investigations indicate that contaminants were unevenly distributed
+within the waste. Forter identified the potential for local hotspots of dioxins,
+furans and PCBs from production residues \parencite{Forter2006}.
 
 \subsection{Regulatory framework (Swiss and international context)}
 \label{sec:waste-3.2}
@@ -314,152 +310,51 @@ Approximately 114'000 tonnes of chemical production residues (distillation tars,
 agrochemicals, dyes, solvents, and laboratory chemicals) were deposited alongside roughly
 150'000 tonnes of contaminated overburden and clay cover \parencite{Weber2008}.
 
-Detailed chemical assessments confirmed substantial inventories of persistent
+Historical investigations indicated substantial inventories of persistent
 organochlorines, polychlorinated biphenyls (PCBs), and polychlorinated dibenzo-p-dioxins
 and furans (PCDD/Fs) \parencite{Forter2006}.
 
-Although an initial clay cap and leachate collection system were installed in the 1980s,
-long-term hydrogeological assessments showed that relying solely on passive barriers
-risked eventual containment failure over centuries. In 2000, the canton and industry
-agreed on complete excavation and thermal destruction \parencite{BCI2016}.
+After closure, drainage and water treatment were introduced to protect groundwater.
+In 2000, the canton and industry agreed on remediation \parencite{FOENBonfol2025}.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=.7\textwidth]{media/bonfol-historical.png}
-\caption[Historical deposition of metal chemical drums inside the unlined Bonfol clay pit]{Historical deposition of metal chemical drums inside the unlined Bonfol clay pit, some already showing signs of corrosion (1961--1976) \parencite{BCI2016}}
-\label{fig:waste-1}
-\end{figure}
+% Historical photo omitted pending verification of its original source.
+% Retained image file: media/bonfol-historical.png.
 
 \subsection{Engineering controls during remediation}
 \label{sec:waste-4.2}
 
-To eliminate acute explosion, fire, and toxic vapor risks during excavation, three
-interdependent engineering controls were implemented \parencite{BCI2016}:
-\begingroup
-    \pgfmathsetlengthmacro{\controlunit}{(\linewidth-2pt)/16}
-    \tikzset{controlscheme/.style={
-        x=\controlunit, y=1cm,
-        font=\footnotesize\linespread{1}\selectfont,
-        panel/.style={draw=black!25, rounded corners=4pt, fill=black!1},
-        heading/.style={anchor=west, font=\small\bfseries},
-        water/.style={-{Latex[length=2mm]}, thick, draw=blue!70!black},
-        air/.style={-{Latex[length=2mm]}, thick, draw=teal!75!black},
-        material/.style={-{Latex[length=2mm]}, thick, draw=orange!70!black},
-        unit/.style={draw=teal!65!black, fill=white, rounded corners=2pt,
-            align=center, minimum height=1.1cm, inner sep=4pt},
-        note/.style={align=left, anchor=west}
-    }}
+The documented controls addressed water collection, enclosure and remote handling.
+Figure~\ref{fig:waste-engineering-controls} summarizes their main functions
+\parencite{Kurc2014,BCIFacts}.
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[controlscheme]
-        % 1. Hydraulic containment: conceptual section through the landfill.
-        \draw[panel] (0,0) rectangle (16,5);
-        \node[heading, text=blue!70!black] at (0.3,4.6)
-            {1\quad Inward hydraulic gradient containment};
-        \fill[brown!15] (0.4,0.75) rectangle (9.3,1.35);
-        \node at (4.85,1.02) {Clay base};
-        \fill[blue!8] (0.4,1.35) rectangle (2,2.7);
-        \fill[blue!8] (7.7,1.35) rectangle (9.3,2.7);
-        \fill[orange!15] (2.15,1.35) rectangle (7.55,2.25);
-        \node at (4.6,2.02) {Contaminated landfill};
-        \draw[black!50] (0.4,3.05) -- (9.3,3.05);
-        \fill[black!45] (2,1.12) rectangle (2.15,3.15);
-        \fill[black!45] (7.55,1.12) rectangle (7.7,3.15);
-        \node[align=center] at (4.85,3.45) {\scriptsize Low-permeability cutoff walls};
-        \draw[black!55] (3.1,3.4) -- (2.08,3.15);
-        \draw[black!55] (6.6,3.4) -- (7.62,3.15);
-        \draw[blue!70!black, thick] (0.4,2.7) -- (2,2.7);
-        \draw[blue!70!black, thick] (7.7,2.7) -- (9.3,2.7);
-        \draw[blue!70!black, dashed, thick] (2.15,1.65) -- (7.55,1.65);
-        \node[above=2pt, fill=white, inner sep=2pt] at (1.2,2.7) {$h_{\mathrm{out}}$};
-        \node[above=2pt] at (2.55,1.65) {$h_{\mathrm{in}}$};
-        \draw[water] (1.35,1.65) -- (1.65,0.5) -- (3.3,0.5) -- (3.65,1.5);
-        \draw[water] (8.35,1.65) -- (8.05,0.5) -- (6.4,0.5) -- (6.05,1.5);
-        \draw[blue!70!black, line width=2pt] (6.7,1.5) -- (6.7,2.95);
-        \draw[water] (6.7,2.4) -- (6.7,3.75) -- (9.1,3.75);
-        \node[above=2pt] at (8.15,3.75) {Extraction};
-        \node[note, text width=5.6cm] at (9.8,2.35) {
-            $h_{\mathrm{in}} < h_{\mathrm{out}},\quad h$ = hydraulic head [m]\\[5pt]
-            Active wells lower the internal hydraulic head.\\[5pt]
-            Seepage is directed inward, protecting the surrounding aquifer.};
+    \begin{tikzpicture}[
+        box/.style={draw=teal!65!black, fill=teal!6, rounded corners=2pt,
+            text width=.88\linewidth, align=left, inner sep=9pt,
+            font=\small},
+        node distance=6mm]
+        \node[box] (water) {\textbf{1\quad Water collection and treatment}\\[4pt]
+            Landfill leachate and wastewater from remediation activities
+            were collected and treated on site.};
+        \node[box, below=of water] (air) {\textbf{2\quad Enclosed excavation}\\[4pt]
+            Excavation took place inside a ventilated hall.
+            Extracted hall air was treated.};
+        \node[box, below=of air] (handling) {\textbf{3\quad Remote material handling}\\[4pt]
+            A remotely controlled grapple excavated the waste.
+            Shredding and preparation preceded container loading and rail transport.};
     \end{tikzpicture}
-\end{figure}
-
-% A separate block allows a page break after panel 1; the shared caption follows panel 3.
-\begin{figure}[H]
-    \centering
-    \begin{tikzpicture}[controlscheme]
-        % 2. Air containment and the extracted-air treatment train.
-        \begin{scope}[yshift=-4.4cm]
-            \draw[panel] (0,0) rectangle (16,4.1);
-            \node[heading, text=teal!75!black] at (0.3,3.7)
-                {2\quad Airtight negative-pressure excavation hall};
-            \draw[thick, fill=teal!6] (0.8,1) -- (0.8,2.5) -- (2.6,3.05)
-                -- (4.4,2.5) -- (4.4,1) -- cycle;
-            \node[align=center] at (2.6,1.95)
-                {Sealed steel hall\\$15\,000\,\mathrm{m}^{2}$\\[3pt]
-                 $p_{\mathrm{inside}} < p_{\mathrm{outside}}$\\[3pt]
-                 $p$ = air pressure [Pa]};
-            \draw[air] (0.15,1.7) -- (0.95,1.7);
-            \node[align=center] at (2.6,0.5) {Inward air leakage limits\\VOC and odor escape};
-            \node[unit, text width=1.8cm] (dust) at (6.5,2) {Dust\\filters};
-            \node[unit, text width=1.8cm] (scrubber) at (9.5,2) {Wet\\scrubbers};
-            \node[unit, text width=2cm] (carbon) at (12.6,2) {Activated\\carbon};
-            \draw[air] (4.4,2) -- (dust.west);
-            \draw[air] (dust) -- (scrubber);
-            \draw[air] (scrubber) -- (carbon);
-            \node[align=center] (treatedair) at (14.9,2) {Treated\\air};
-            \draw[air, shorten >=3pt] (carbon.east) -- (treatedair.west);
-            \node[text=teal!75!black] at (9.5,0.65)
-                {Continuous air extraction and multi-stage filtration};
-        \end{scope}
-
-        % 3. Remote handling and enclosed pretreatment.
-        \begin{scope}[yshift=-9.3cm]
-            \draw[panel] (0,-0.4) rectangle (16,4.6);
-            \node[heading, text=orange!70!black] at (0.3,4.2)
-                {3\quad Remote-controlled excavation and automated pretreatment};
-            \node[unit, draw=orange!70!black, text width=2.3cm]
-                (control) at (2.1,3.05) {Sealed\\control room};
-            \draw[black!65, thick] (5,3.6) -- (8,3.6);
-            \draw[black!65, line width=2pt] (6.1,3.6) -- (6.7,3.6);
-            \draw[black!65, thick] (6.4,3.6) -- (6.4,3.05);
-            \draw[black!65, thick] (6.4,3.05) -- (6.05,2.75) -- (6.3,2.55);
-            \draw[black!65, thick] (6.4,3.05) -- (6.75,2.75) -- (6.5,2.55);
-            \draw[-{Latex[length=2mm]}, dashed, black!65]
-                (control.east) -- (5.8,3.05);
-            \node[note, text width=5.8cm] at (9,3.15)
-                {Remote overhead grab crane};
-            \node[unit, draw=orange!70!black, text width=2.3cm]
-                (excavate) at (2.1,1.35) {Automated\\excavation};
-            \node[unit, draw=orange!70!black, text width=2.3cm]
-                (shred) at (6,1.35) {Shredding};
-            \node[unit, draw=orange!70!black, text width=2.3cm]
-                (blend) at (9.9,1.35) {Homogenization\\with absorbent binders};
-            \node[unit, draw=orange!70!black, text width=2.3cm]
-                (railcontainers) at (13.8,1.35) {Sealed rail containers\\VeVA manifest};
-            \draw[material] (excavate) -- (shred);
-            \draw[material] (shred) -- (blend);
-            \draw[material] (blend) -- (railcontainers);
-            \draw[orange!70!black, decorate, decoration={brace, mirror, amplitude=4pt}]
-                (4.6,0.6) -- (11.3,0.6);
-            \node[below=7pt, text=orange!70!black] at (7.95,0.6)
-                {Inert nitrogen atmosphere to suppress ignition};
-        \end{scope}
-    \end{tikzpicture}
-    \caption[Three complementary engineering controls for Bonfol remediation]{Three complementary engineering controls for Bonfol remediation: hydraulic containment, negative-pressure air containment, and remote material handling. Arrows show water, air, and waste movement in blue, turquoise, and orange, respectively.}
+    \caption[Documented engineering controls for Bonfol remediation]{Documented engineering controls for Bonfol remediation. Author's schematic based on the public technical summary and project facts \parencite{Kurc2014,BCIFacts}.}
     \label{fig:waste-engineering-controls}
 \end{figure}
-\endgroup
 
 \subsection{Operations}
 \label{sec:waste-4.3}
 
-Between 2010 and 2016, the facility safely excavated, homogenized, and shipped over
-195'000 tonnes of hazardous waste and heavily contaminated soil via dedicated rail
-sidings to licensed high-temperature hazardous waste incinerators in Switzerland,
-Germany, and France \parencite{BCI2016}. No off-site groundwater contamination occurred
-during excavation, demonstrating the reliability of the active hydraulic containment system.
+Waste excavation ran from 2010 to 2016. BCI's project summary reports
+206'392 tonnes of excavated material disposed of in hazardous-waste furnaces,
+with rail shipments to Germany and Belgium \parencite{BCIFacts}.
+This figure describes that treatment stream, not the total of all excavated materials.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=.8\textwidth]{media/bonfol-aerial.png}
@@ -779,9 +674,10 @@ improving the treatment of residues.
 \subsection{Environmental performance and effectiveness}
 \label{sec:waste-6.1}
 
-The Bonfol remediation permanently eliminated a severe long-term groundwater contamination
-source by removing 114'000 tonnes of toxic chemical waste rather than relying on
-perpetual active pumping \parencite{Weber2008,BCI2016}. High-temperature rotary kiln
+Excavation removed the waste from the former landfill. However, additional
+remediation of contaminated sand lenses north of the site remained necessary;
+removal of the main waste body did not end all remedial obligations
+\parencite{FOENBonfol2025}. High-temperature rotary kiln
 incineration ensured > 99.9999\% destruction and removal efficiency (DRE) for persistent
 chlorinated organics \parencite{Oppelt1987}, while multi-stage wet scrubbing and
 activated carbon filtration prevented secondary air pollution \parencite{Block2015}.
@@ -791,14 +687,14 @@ activated carbon filtration prevented secondary air pollution \parencite{Block20
 
 \paragraph{Advantages}
 \begin{itemize}
-    \item Complete elimination of future intergenerational liability at the site.
+    \item Removal of the main waste body, reducing the long-term contamination burden.
 \item Full regulatory traceability under VeVA.
-    \item High worker and community protection via negative-pressure remote excavation.
+    \item Reduced direct worker exposure through enclosed, remote-controlled excavation \parencite{Kurc2014}.
 \end{itemize}
 
 \paragraph{Limitations}
 \begin{itemize}
-    \item Extremely high capital and operational cost (exceeding CHF 350--380 million \parencite{BCI2016}).
+    \item High project cost of approximately CHF 380 million \parencite{BCIFacts}.
     \item Substantial carbon footprint from excavation, rail transport, and auxiliary fuel consumption.
     \item Generation of heavy-metal-bearing APC residues that cannot be destroyed and require permanent secure landfilling.
 \end{itemize}

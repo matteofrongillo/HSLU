@@ -13,9 +13,72 @@
 
 
 % === GLOSSARY ===
+% Use the same red emphasis as the exam topics in the notes.
+\ExplSyntaxOn
+\clist_const:Nn \c_ce_exam_terms_clist {
+    act-utilitarianism, categorical-imperative, cc, cmd, code-of-ethics,
+    csr, distributive-justice, egoism, ethical-decision-making, ethics-of-duties,
+    moral-framing, moral-intensity, procedural-justice, rule-utilitarianism,
+    social-accounting, stakeholder-theory, utilitarianism, whistleblowing
+}
+\newcommand{\ceTerm}{%
+    \clist_if_in:NVTF \c_ce_exam_terms_clist \AcronymID
+        { \k{\textbf{\acrowrite{short}}} }
+        { \textbf{\acrowrite{short}} }
+}
+\newcommand{\ceInitial}{\tl_head:V \AcronymID}
+\ExplSyntaxOff
+
+% Each letter links back to the alphabet at the top of the glossary.
+\newcommand{\ceLetterHeading}[1]{%
+    \par\addvspace{.65\baselineskip}%
+    \noindent\hypertarget{ce-letter-#1}{%
+        \hyperlink{ce-index}{\large\bfseries\MakeUppercase{#1}}}%
+    \enspace\leaders\hrule height .45pt\hfill\kern0pt\par\nobreak
+}
+\newcommand{\ceEntry}{%
+    \par\noindent\begin{minipage}[t]{\linewidth}
+        \raggedright
+        \ceTerm\par
+        \acrowrite{list}\strut
+    \end{minipage}\par
+}
+\NewAcroTemplate[list]{ethicsglossary}{%
+    \acroheading
+    \acropreamble
+    \begingroup
+    \def\cePrevious{}%
+    \noindent\hypertarget{ce-index}{}%
+    \acronymsmap{%
+        \edef\ceCurrent{\ceInitial}%
+        \ifx\cePrevious\ceCurrent\else
+            \ifx\cePrevious\empty\else\hfill\fi
+            \hyperlink{ce-letter-\ceCurrent}{\textbf{\MakeUppercase{\ceCurrent}}}%
+            \let\cePrevious\ceCurrent
+        \fi
+    }\par
+    \setlength{\columnsep}{2em}%
+    \begin{multicols}{2}
+        \small\raggedcolumns
+        \setlength{\parskip}{0pt}%
+        \def\cePrevious{}%
+        \acronymsmapF{%
+            \edef\ceCurrent{\ceInitial}%
+            \ifx\cePrevious\ceCurrent
+                \par\addvspace{.45\baselineskip}%
+            \else
+                \ceLetterHeading{\ceCurrent}%
+                \let\cePrevious\ceCurrent
+            \fi
+            \ceEntry
+        }{\AcroRerun}%
+    \end{multicols}
+    \endgroup
+}
 \acsetup{
     list/display = all,
-    list/template = description,
+    list/sort = false, % glossary.tex is already alphabetized.
+    list/template = ethicsglossary,
 }
 \input{glossary.tex}
 
@@ -161,7 +224,7 @@ Westernization is the spread or adoption of Western cultural practices, values, 
 \subsubsection{Homogenisation}
 Homogenisation is the process by which cultures, products, or practices become more similar to one another.
 
-\subsection{Relevance of globalization for business ethics}
+\subsection{\k{Relevance of globalization for business ethics}}
 \subsubsection{Cultural issues}
 \begin{itemize}
     \item Corporations increasingly engage in overseas markets
@@ -331,7 +394,7 @@ The model does not address the problem when different layers are in conflict.
 \end{center}
 
 \newpage
-\subsubsection{Strategies of CSR -- Traditional vs. contemporary CSR}
+\subsubsection{\k{Strategies of CSR -- Traditional vs. contemporary CSR}}
 \begin{center}
     \begingroup
     \renewcommand{\arraystretch}{1.25}
@@ -551,7 +614,7 @@ Example of a utilitarian analysis:
 \end{itemize}
 
 \subsection{Refined theories}
-\subsubsection{Act utilitarianism}
+\subsubsection{\k{Act utilitarianism}}
 Looks at a single action and bases moral judgement on its consequences
 for everyone affected, choosing the action that produces the greatest net benefit.
 
@@ -562,7 +625,7 @@ patients and the extra income for workers outweigh the workers' fatigue and the
 additional costs, act utilitarianism supports the extra shift in this particular
 situation.
 
-\subsubsection{Rule utilitarianism}
+\subsubsection{\k{Rule utilitarianism}}
 Looks at general rules and judges actions by whether they follow rules whose
 widespread adoption would produce the greatest net benefit for society in the long run.
 
@@ -577,13 +640,13 @@ Ethics (theory) of duties is defined by a set of rationally derived moral rules.
 
 Categorical imperative constitutes a test whether an action is ethical:
 \begin{enumerate}[label=\textbf{Maxim \arabic*.}, leftmargin=*, labelindent=0pt, align=left]
-    \item \textbf{Consistency}\\
+    \item \k{\textbf{Consistency}}\\
     $\to$ An action is only right if the rule that guides certain behavior is followed by everyone\\
     Example: Do not make false promises to customers; if everyone did, promises would lose meaning.
-    \item \textbf{Human dignity}\\
+    \item \k{\textbf{Human dignity}}\\
     $\to$ An action is only right, when respect of humans as autonomous, rational actors is preserved\\
     Example: Give workers full information about risks so they can freely decide whether to accept a task.
-    \item \textbf{Universality}\\
+    \item \k{\textbf{Universality}}\\
     $\to$ Rules should be acceptable to everyone\\
     $\to$ Tries to overcome the risk of subjectivity\\
     Example: Use hiring criteria you could justify to every applicant, including those rejected.
@@ -849,7 +912,7 @@ Division of moral development in three levels (as people mature through childhoo
 An individual's adherence to a consistent set of moral principles, even when
 acting on those principles is difficult or involves personal costs.
 
-\textbf{Whistleblowing:} An intentional act by employees to expose
+\k{\textbf{Whistleblowing:}} An intentional act by employees to expose
 perceived ethical or legal violations by their organization, internally or externally.
 \begin{itemize}[label=$\to$]
     \item Can express personal integrity when employees act on their moral
@@ -864,8 +927,8 @@ perceived ethical or legal violations by their organization, internally or exter
 \subsubsection{Situational factors}
 \k{\textbf{Issue-related situational factors}}
 \begin{itemize}
-    \item Moral intensity $\to$ how important is the issue to the decision-maker (eg. magnitude of consequences, probability of effect, temporal immediacy)
-    \item Moral framing\\
+    \item \k{Moral intensity} $\to$ how important is the issue to the decision-maker (eg. magnitude of consequences, probability of effect, temporal immediacy)
+    \item \k{Moral framing}\\
     $\to$ How is the issue represented in organization (eg. importance to organization)\\
     $\to$ Can also occur after the decision has been made (how decisions are justified)
     \item Issue-related factors influence both:
@@ -944,7 +1007,7 @@ Codes combine shared basic principles with flexibility for local practices.
 Dialogue helps identify common standards, while cultural differences are accepted
 where they do not violate these principles.
 
-\subsection{Managing stakeholder relations / stakeholder management}
+\subsection{\k{Managing stakeholder relations / stakeholder management}}
 \noindent
 \begin{minipage}[t]{0.58\textwidth}
 \vspace{0pt}
@@ -967,13 +1030,131 @@ Stakeholder management is based on three key relationship attributes:
 \end{minipage}
 \par
 
+\newpage
+\subsection{\k{Social accounting}}
+Voluntary process assessing and communicating organizational activities
+and impacts on social, ethical, and environmental issues relevant to stakeholders.
+
+\begin{center}
+\definecolor{cyclepurple}{HTML}{9157AD}
+\begin{minipage}[c]{.48\linewidth}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    every node/.style={align=center, font=\sffamily\small},
+    matrix axis/.style={draw=cyclepurple, line width=5pt,
+        -{Triangle[length=3.5mm,width=5mm]}}
+]
+    \draw[cyclepurple, line width=1pt] (0,0) rectangle (7.2,7.2)
+        (3.6,0) -- (3.6,7.2) (0,3.6) -- (7.2,3.6);
+    \draw[matrix axis] (0,-.08) -- (0,7.75);
+    \draw[matrix axis] (-.08,0) -- (7.75,0);
+
+    \node at (-.8,6.75) {High};
+    \node[rotate=90] at (-0.8,3.6) {Importance to\\stakeholders};
+    \node at (-.8,.55) {Low};
+    \node at (.55,-.45) {Low};
+    \node at (3.6,-.65) {Impact on\\business success};
+    \node at (6.75,-.45) {High};
+
+    \node at (1.8,5.4) {High importance,\\low impact issues\\[3pt]$\star\star$};
+    \node at (5.4,5.4) {High importance,\\high impact issues\\[3pt]$\star\star\star$};
+    \node at (1.8,1.8) {Low importance,\\low impact issues\\[3pt]$\star$};
+    \node at (5.4,1.8) {Low importance,\\high impact issues\\[3pt]$\star\star$};
+\end{tikzpicture}%
+}
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    step label/.style={align=center, font=\sffamily\small, text=black!85},
+    cycle arrow/.style={fill=cyclepurple!65, draw=none}
+]
+    \def\cycleRadius{4.35cm}
+    % Clockwise reporting cycle
+    \node[step label] at (67.5:\cycleRadius)   {Determine\\aims and\\strategy};
+    \node[step label] at (22.5:\cycleRadius)   {Conduct\\materiality\\assessment};
+    \node[step label] at (-22.5:\cycleRadius)  {Select\\performance\\indicators};
+    \node[step label] at (-67.5:\cycleRadius)  {Collect and\\analyse data};
+    \node[step label] at (-112.5:\cycleRadius) {Prepare\\report};
+    \node[step label] at (-157.5:\cycleRadius) {Provide\\verification\\and\\assurance};
+    \node[step label] at (157.5:\cycleRadius)  {Publish\\report};
+    \node[step label] at (112.5:\cycleRadius)  {Evaluate\\effectiveness};
+
+    % Each shaft and tip form one continuous filled path.
+    \pgfmathsetlengthmacro{\outerArcRadius}{\cycleRadius+1mm}
+    \pgfmathsetlengthmacro{\innerArcRadius}{\cycleRadius-1mm}
+    \foreach \cycleAngle in {0,45,...,315} {
+        \path[cycle arrow, rotate=\cycleAngle]
+            (6:\outerArcRadius)
+            arc[start angle=6, end angle=-2, radius=\outerArcRadius]
+            -- (-2:{\cycleRadius+2.1mm})
+            -- (-6:\cycleRadius)
+            -- (-2:{\cycleRadius-2.1mm})
+            -- (-2:\innerArcRadius)
+            arc[start angle=-2, end angle=6, radius=\innerArcRadius]
+            -- cycle;
+    }
+
+    % Four arrows connect the central dialogue to the reporting cycle.
+    \filldraw[fill=cyclepurple, draw=cyclepurple!75!black, line join=round]
+        (-1.35,.80) -- (-.30,.80) -- (-.30,1.02) -- (-.72,1.02)
+        -- (0,1.72) -- (.72,1.02) -- (.30,1.02) -- (.30,.80)
+        -- (1.35,.80) -- (1.35,.30) -- (2.02,.30) -- (2.02,.72)
+        -- (2.72,0) -- (2.02,-.72) -- (2.02,-.30) -- (1.35,-.30)
+        -- (1.35,-.80) -- (.30,-.80) -- (.30,-1.02) -- (.72,-1.02)
+        -- (0,-1.72) -- (-.72,-1.02) -- (-.30,-1.02) -- (-.30,-.80)
+        -- (-1.35,-.80) -- (-1.35,-.30) -- (-2.02,-.30) -- (-2.02,-.72)
+        -- (-2.72,0) -- (-2.02,.72) -- (-2.02,.30) -- (-1.35,.30) -- cycle;
+    \node[align=center, text=white, font=\sffamily\bfseries]
+        at (0,0) {Stakeholder\\dialogue};
+\end{tikzpicture}%
+}
+\end{minipage}
+\end{center}
+
+\subsubsection{General framework for social accounting}
+\begin{itemize}
+    \item Determine aims and strategy
+    \item Conduct material assessment\\$\to$ Which information needs to be acquired? Which issues should be prioritized?
+    \item Select performance indicators
+    \item Collecting and analysing data with respect to indicators\\$\to$ Stakeholder survey, operational data from individual business units, social audits etc.
+    \item Report preparation
+    \item Verification/assurance of data and analysis $\to$ Third-party auditor
+    \item Report publication (communication strategy)
+    \item Evaluate effectiveness (performance indicators)
+\end{itemize}
 
 
+\subsubsection{Why do organizations engage in social accounting?}
+\begin{itemize}
+    \item Respond to internal pressure and demands from competitors, industry associations, governments and shareholders.
+    \item Identify social, ethical and environmental impacts and risks.
+    \item Improve stakeholder management through dialogue. Stakeholder feedback can guide management decisions and improve the organization's reputation.
+    \item Increase transparency by explaining the organization's role in society and its impact. Strengthen accountability by making clear who is responsible for the consequences of decisions.
+\end{itemize}
 
+Social accounting can be costly. Organizations may be reluctant to disclose sensitive or confidential data. Where reporting standards are unclear or absent, organizations can selectively report results, limiting transparency and accountability.
 
+\newpage
+\subsubsection{\k{What makes good social accounting?}}
+\begin{itemize}
+    \item \textbf{Inclusivity} requires two-way communication so that the assessment reflects the views of all key stakeholders.
+    \item \textbf{Comparability} requires consistent indicators to measure and compare social performance.
+    \item \textbf{Completeness} means assessing all areas of the organization's activities.
+    \item \textbf{Integration} means making social accounting part of management systems and policies.
+    \item \textbf{Disclosure} makes results available to all stakeholders.
+    \item \textbf{External verification} involves an independent body checking the results.
+    \item \textbf{Continuous improvement} means using the findings to improve performance over time.
+\end{itemize}
 
+\subsection{\k{How can organizations manage business ethics?}}
+\begin{itemize}
+    \item \textbf{Compliance orientation} assumes that competitive pressure can encourage misconduct. Organizations explain legal requirements to employees and seek to prevent, detect and punish violations. The risk of getting caught acts as a deterrent.
+    \item \textbf{Values orientation} defines shared organizational values. Employees use their own judgement to apply these values in daily decisions.
+    \item \textbf{External orientation} treats what external stakeholders expect and consider acceptable as the basis for ethical decisions.
+\end{itemize}
 
-
+Organizations can combine these approaches. In every case, senior managers set the ethical tone through their own conduct and encourage employees to act ethically.
 
 
 

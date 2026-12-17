@@ -1,5 +1,10 @@
 \documentclass{article}
 
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularray}
+\definecolor{ttx000000}{HTML}{000000}
+
 \usepackage{Mathematics}
 \usepackage{tabularray}
 \usepackage{tikz}
@@ -1156,6 +1161,78 @@ Social accounting can be costly. Organizations may be reluctant to disclose sens
 
 Organizations can combine these approaches. In every case, senior managers set the ethical tone through their own conduct and encourage employees to act ethically.
 
+
+
+\begingroup
+  \centering
+  \long\def\TabuTeXCell#1#2#3#4#5{%
+    \parbox[c]{#1}{\vspace*{#3}%
+      \setbox0=\vbox{\hsize=#1\relax #5}%
+      \ifdim\dimexpr\ht0+\dp0\relax<#2\relax
+        \vbox to #2{\unvbox0}%
+      \else\box0\fi
+      \vspace*{#4}}}
+  \begin{tblr}{
+colspec={Q[c,m,wd=25.00mm]Q[c,m,wd=25.00mm]Q[c,m,wd=50.00mm]Q[c,m,wd=50.00mm]}, colsep=0pt, rowsep=0pt,
+  cell{1}{3}={r=2,c=1}{},
+  cell{1}{4}={r=2,c=1}{},
+  cell{3}{1}={r=1,c=2}{},
+  cell{4}{1}={r=1,c=2}{},
+  cell{5}{1}={r=1,c=2}{},
+  hline{1}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  hline{1}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  hline{1}={1}{3}{solid,fg=ttx000000,wd=0.4pt},
+  hline{1}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  hline{2}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  hline{2}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  hline{2}={2}{2}{solid,fg=ttx000000,wd=0.4pt},
+  hline{3}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  hline{3}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  hline{3}={1}{3}{solid,fg=ttx000000,wd=0.4pt},
+  hline{3}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  hline{4}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  hline{4}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  hline{4}={1}{3}{solid,fg=ttx000000,wd=0.4pt},
+  hline{4}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  hline{5}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  hline{5}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  hline{5}={1}{3}{solid,fg=ttx000000,wd=0.4pt},
+  hline{5}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  hline{6}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  hline{6}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  hline{6}={1}{3}{solid,fg=ttx000000,wd=0.4pt},
+  hline{6}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  vline{1}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  vline{2}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  vline{3}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  vline{4}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  vline{5}={1}{1}{solid,fg=ttx000000,wd=0.4pt},
+  vline{1}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  vline{2}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  vline{3}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  vline{4}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  vline{5}={1}{2}{solid,fg=ttx000000,wd=0.4pt},
+  vline{1}={1}{3}{solid,fg=ttx000000,wd=0.4pt},
+  vline{3}={1}{3}{dotted,fg=ttx000000,wd=0.4pt},
+  vline{4}={1}{3}{solid,fg=ttx000000,wd=0.4pt},
+  vline{5}={1}{3}{solid,fg=ttx000000,wd=0.4pt},
+  vline{1}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  vline{3}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  vline{4}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  vline{5}={1}{4}{solid,fg=ttx000000,wd=0.4pt},
+  vline{1}={1}{5}{solid,fg=ttx000000,wd=0.4pt},
+  vline{3}={1}{5}{solid,fg=ttx000000,wd=0.4pt},
+  vline{4}={1}{5}{solid,fg=ttx000000,wd=0.4pt},
+  vline{5}={1}{5}{solid,fg=ttx000000,wd=0.4pt},
+  }
+    \hspace*{2.00mm}\TabuTeXCell{21.00mm}{1.50mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright {\bfseries Hello}\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} & \hspace*{2.00mm}\TabuTeXCell{21.00mm}{1.50mm}{1.50mm}{1.50mm}{\vskip 0pt plus 2fil {\raggedleft Gruezi\par}}\hspace*{2.00mm} & \hspace*{2.00mm}\TabuTeXCell{46.00mm}{6.00mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright {\bfseries \strut}\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} & \hspace*{2.00mm}\TabuTeXCell{46.00mm}{6.00mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright {\bfseries Ciaoooo}\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} \\
+    \hspace*{2.00mm}\TabuTeXCell{21.00mm}{1.50mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil \vspace*{0.0000019073486mm}{\raggedright \hspace*{4.37mm}Hi\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} & \hspace*{2.00mm}\TabuTeXCell{21.00mm}{1.50mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright Ciao\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} &  &  \\
+    \hspace*{2.00mm}\TabuTeXCell{46.00mm}{8.67mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \hspace*{12.69mm}\includegraphics[width=27.40mm,keepaspectratio]{\detokenize{media/CSR.png}}\par}\vspace*{0.0000019073486mm}\vskip 0pt plus 1fil }\hspace*{2.00mm} &  & \hspace*{2.00mm}\TabuTeXCell{46.00mm}{8.67mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \strut\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} & \hspace*{2.00mm}\TabuTeXCell{46.00mm}{8.67mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \strut\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} \\
+    \hspace*{2.00mm}\TabuTeXCell{46.00mm}{6.00mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \strut\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} &  & \hspace*{2.00mm}\TabuTeXCell{46.00mm}{6.00mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \strut\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} & \hspace*{2.00mm}\TabuTeXCell{46.00mm}{6.00mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \strut\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} \\
+    \hspace*{2.00mm}\TabuTeXCell{46.00mm}{6.00mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \strut\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} &  & \hspace*{2.00mm}\TabuTeXCell{46.00mm}{6.00mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \strut\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} & \hspace*{2.00mm}\TabuTeXCell{46.00mm}{6.00mm}{1.50mm}{1.50mm}{\vskip 0pt plus 1fil {\raggedright \strut\par}\vskip 0pt plus 1fil }\hspace*{2.00mm} \\
+  \end{tblr}
+\par
+\endgroup
 
 
 

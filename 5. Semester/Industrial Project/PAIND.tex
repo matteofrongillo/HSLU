@@ -1042,10 +1042,21 @@ To check the DCW heater and the cooling HEX individually,
 the balances in~\eqref{eq:balances-c} and~\eqref{eq:balances-h} were rearranged to find the energy each
 device had to supply or remove to explain the measured change in
 water temperature. Dividing this energy by the test duration gives
-the mean power required by the balance. The measured power was
+the mean net power required by the balance ($P_{\mathrm{net}}$):
+\begin{equation}
+    \label{eq:net-device-powers}
+\begin{aligned}
+  P_{\mathrm{heater,net}}
+  &= \frac{\Delta U_c-E_{\mathrm{amb},c}-E_{\mathrm{pumps},c}
+           +E_{\mathrm{evap}}}{\Delta t_{\mathrm{heating}}},\\[5pt]
+  P_{\mathrm{HEX,net}}
+  &= \frac{E_{\mathrm{amb},h}+E_{\mathrm{pumps},h}
+           +E_{\mathrm{cond}}-\Delta U_h}{\Delta t_{\mathrm{cooling}}}.
+\end{aligned}
+\end{equation}
+The real power ($P_{\mathrm{real}}$) was
 obtained from the flow and temperature difference across the device
-over the same interval. With $P_{\mathrm{real}}$ denoting the measured
-power and $P_{\mathrm{net}}$ the power required by the balance, the signed
+over the same interval using \eqref{eq:method-calorimetry}. The signed
 difference is
 \begin{equation}
     \label{eq:power-difference}
@@ -1399,7 +1410,7 @@ over the same 20 minutes. For all three tests, the heat transfer rates
 from \eqref{eq:method-calorimetry} were integrated over time as described
 in Appendix~\ref{app:checks} under \textit{Integration of the measured heat flows}.
 
-\subsubsection*{Heating the DCW circuit with the 400 W heater}
+\subsubsection{Heating the DCW circuit with the 400 W heater}
 
 Over loops 3 to 8 of the heating test, applying
 \eqref{eq:method-calorimetry} to the measured flow rate and temperature
@@ -1420,7 +1431,17 @@ The relative difference calculated using \eqref{eq:mismatch} was 1.4\%.
 Using the nominal heater power instead increased this difference to 2.9\%
 (Table~\ref{tab:dcw}).
 
-\subsubsection*{Heat extraction from the DHW circuit through the cooling HEX}
+Overall, these results show good data quality. The 1.4\% difference between
+the measured heat transfer and the stored energy change indicates that the
+flow rate and temperature sensors captured the heating process consistently.
+Using the measured heater power instead of the nominal 400 W halved the
+mismatch from 2.9\% to 1.4\%, which suggests that the measured 384 W reflects
+what the heater actually delivered, not a measurement error. The 5.9 Wh loss
+measured across the evaporator corresponds to about 5\% of the heater
+input and is therefore small, though not negligible for closing the balance
+at this accuracy.
+
+\subsubsection{Heat extraction from the DHW circuit through the cooling HEX}
 
 A separate test measured how much heat the HEX could remove from the DHW
 circuit with the cooling valve fully open and the heat pump and heaters
@@ -1460,7 +1481,21 @@ this drop corresponds to a change in stored energy of
 $\dm \Delta U_h=-1.13$ kWh. The loss exceeded the net heat
 extracted by 5.6\%, as calculated using \eqref{eq:mismatch}.
 
-\subsubsection*{Heat recovery from DCW for DHW heating}
+Compared with the DCW heater test, this energy balance agrees less closely
+(5.6\% vs.\ 1.4\%), but the data is still reliable enough to assess how much
+heat the HEX removes. Because 350 W at 7.5 L/min causes a temperature drop of
+only 0.7 K, even a small error in the temperature sensors noticeably affects
+the calculated cooling power. Together with the missing flow measurement on
+the cooling side, this makes it harder to double-check the exact HEX output.
+
+In the energy balance, the 7.8 Wh indicated at the condenser while the heat
+pump was off represents less than 1\% of the extracted energy and is
+negligible. In contrast, the 386.6 Wh from the circulation pumps (about 28\%
+of the heat removed) and the 84.4 Wh lost to the environment (about 6\%) are
+relevant and must be included. Likewise, the 46 W residual reading after
+valve closure is about 13\% of the active cooling power and cannot be ignored.
+
+\subsubsection{Heat recovery from DCW for DHW heating}
 
 Applying \eqref{eq:method-calorimetry} to the evaporator and condenser
 measurements over the 20-minute analysis interval gave an average
@@ -1482,28 +1517,40 @@ directly to the tank without recirculating through the condenser.
 \end{figure}
 \endgroup
 
+During the first minutes after start-up, the heating and cooling curves
+fluctuate strongly because the compressor does not immediately run at the
+full set power, and the expansion valve continuously adjusts to
+these changing conditions. After roughly 5 to 10 minutes, the compressor
+settles at the set power and the heat pump operates smoothly. The shaded
+20-minute interval (starting at 72'000 s) was therefore chosen to exclude
+this start-up phase, where conditions change rapidly, and to evaluate the
+heat pump during a steady phase where heat transfer changes only gradually.
+
 Although the compressor setting and flow rates remained nearly constant,
 the heat pump transferred less heat as the cold water cooled
 (Figure~\ref{fig:hp}). Cooling power fell by about 12.6 W/min and
-heating power by 11.5 W/min. To account for this decline, the energy
-transferred over the 20 minutes was calculated by integrating the
-measured power over time.
+heating power by 11.5 W/min. As the DCW temperature dropped, the
+evaporating temperature and pressure decreased while the condenser side
+stayed warm. At a lower evaporating pressure, the compressor moved less
+refrigerant mass, which reduced the heat transferred on both sides.
+Because the power declined continuously rather than staying constant,
+the total energy transferred over the 20 minutes was calculated by
+integrating the measured power over time using \eqref{eq:heat-integration}
+instead of using a single value.
 
 \pph{DCW cooling at the evaporator}
-
-At the start of the interval, water entered the evaporator at 20.19 \cel
-and left at 15.81 \cel, a drop of 4.38 K. By the end, the inlet and
-outlet temperatures had fallen to 13.90 \cel and 10.35 \cel. Even this
-smallest temperature drop of 3.55 K exceeded the 2 K assumed for sizing.
+At the start of the interval, water entered the evaporator at 20.2 \cel
+and left at 15.8 \cel, a drop of 4.4 K. By the end, the inlet and
+outlet temperatures had fallen to 13.9 \cel and 10.4 \cel. Even this
+smallest temperature drop of 3.6 K exceeded the 2 K assumed for sizing.
 At nearly the design flow rate, the larger temperature drop explains
 why the cooling power calculated using \eqref{eq:method-calorimetry}
-exceeded the 700 W selected for the evaporator based on \eqref{eq:evap-sizing}.
+exceeded the 700 W selected for the evaporator based on \eqref{eq:evap-sizing}
+(Figure~\ref{fig:evap-temp}). Over the same 20-minute interval, the mean
+DCW temperature calculated using \eqref{eq:mean-dcw} fell from 18.4 to
+12.5 \cel.
 
-With the DCW heater switched off and the compressor set to 75\%,
-the mean DCW temperature calculated using \eqref{eq:mean-dcw} fell
-from 18.4 to 12.5 \cel over the selected 20-minute interval.
-
-Using \eqref{eq:balances-c}, the temperature drop corresponds to a
+Using \eqref{eq:balances-c}, this drop in mean DCW temperature corresponds to a
 change in stored energy of $\dm \Delta U_c=-419.5$ Wh, while the
 measured heat flows indicate a larger net loss
 ($\dm E_{c,\mathrm{net}}=-452.3$ Wh). The relative difference
@@ -1516,21 +1563,79 @@ Setting the heater input to zero in \eqref{eq:balances-c} increased
 the calculated net loss to 461.4 Wh and the relative difference
 in \eqref{eq:mismatch} to 9.1\%.
 
+\begingroup
+\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+\centering
+\captionsetup{skip=4pt}
+\includegraphics[width=\linewidth]{media/paind-evap-temp.pdf}
+\caption[Evaporator temperatures and temperature drop]{Evaporator temperatures (top) and temperature drop (bottom). Shading marks the selected interval.}
+\label{fig:evap-temp}
+\end{figure}
+\endgroup
+
+The measured temperature drop did not match the 2 K design value because the
+heat pump extracted much more heat than the 700 W assumed for sizing. During
+the test, the evaporator flow stayed close to the design target (5.2 L/min
+vs.\ 5.0 L/min), while the warmer DCW and cooler DHW allowed the compressor
+at 75\% to remove about 1.5 kW. From \eqref{eq:method-calorimetry}, removing
+roughly twice the heat at nearly the same flow rate produces a temperature
+drop roughly twice as large. This difference is relevant in two ways: for the
+measurements, the larger drop reduces sensitivity to small sensor errors
+compared with the 0.7 K drop across the cooling HEX, and for operation, it shows
+that at these conditions the heat pump would need a lower compressor setting
+or a higher evaporator flow to stay close to the 2 K design value.
+
 \pph{DHW heating at the condenser}
+At the start of the interval, water entered the condenser at 24.0 \cel
+and left at 28.7 \cel, a rise of 4.7 K. By the end, the inlet and outlet
+temperatures had risen to 24.7 \cel and 28.8 \cel, reducing the temperature
+rise to 4.1 K. Over the same 20-minute interval, the mean DHW temperature
+calculated using \eqref{eq:mean-dhw} rose from 25.4 to 26.8 \cel
+(Figure~\ref{fig:cond-temp}).
 
-The condenser supplied 541.5 Wh to the DHW circuit. After accounting
-for pump heat, losses to the environment and heat extraction through the cooling HEX,
-the DHW balance in \eqref{eq:balances-h} gave a net heat input of $\dm E_{h,\mathrm{net}}=519.3$ Wh. Over the
-same interval, the mean DHW temperature calculated using
-\eqref{eq:mean-dhw} rose from 25.41 to 26.79 \cel. Calculated from the unrounded
-temperatures, the increase in stored energy was $\dm \Delta U_h=546.3$ Wh, which exceeded
-the net heat input by 5.21\% according to \eqref{eq:mismatch}.
+Applying \eqref{eq:method-calorimetry} and integrating over time with
+\eqref{eq:heat-integration}, the condenser supplied 541.5 Wh to the DHW
+circuit. After accounting for the circulation pumps ($+33.1$ Wh), losses to
+the environment ($-36.0$ Wh) and heat extraction through the cooling HEX
+($-19.3$ Wh), the DHW balance in \eqref{eq:balances-h} gave a net heat
+input of $\dm E_{h,\mathrm{net}}=519.3$ Wh. Calculated from the unrounded
+temperatures, the increase in stored energy was $\dm \Delta U_h=546.3$ Wh,
+which exceeded the net heat input by 5.2\% according to \eqref{eq:mismatch}.
 
-\pph{Comparison of the energy balances across tests}
+\begingroup
+\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+\centering
+\captionsetup{skip=4pt}
+\includegraphics[width=\linewidth]{media/paind-cond-temp.pdf}
+\caption[Condenser temperatures and temperature rise]{Condenser temperatures (top) and temperature rise (bottom). Shading marks the selected interval.}\label{fig:cond-temp}
+\end{figure}
+\endgroup
 
+As on the evaporator side, the temperature rise exceeded the 3 K design value
+throughout the interval. The condenser flow matched the design target at
+5.3 L/min, so the larger rise comes directly from the higher heating power of
+the heat pump, which delivered 1.6 kW instead of the 1.1 kW assumed for sizing
+and increased the temperature rise by about 45\% according to
+\eqref{eq:method-calorimetry}. Over the 20 minutes, the rise narrowed from
+4.7 K to 4.1 K because the inlet temperature slowly climbed as the storage
+tank warmed, while the outlet stayed near 29 \cel.
+
+The remaining terms are small compared with the condenser input: pump heat
+accounts for about 6\%, ambient losses for about 7\% and the cooling HEX for
+about 4\%. Although the pump gain and ambient loss largely cancel each other,
+all three terms are kept for a complete balance. The resulting 5.2\%
+difference is close to the 5.6\% found in the cooling HEX test, so the data
+is usable, though the agreement is weaker than in the DCW heater test (1.4\%).
+
+\subsubsection{Comparison of energy balances across tests}
+Table~\ref{tab:dhw-balance} summarizes the energy-balance terms for both
+DHW tests.
 \begin{table}[H]
 \centering
-\caption[State and process calculations for the DHW circuit.]{State and process calculations for the DHW circuit.}
+\caption[State and process calculations for the DHW circuit]{State and process calculations for the DHW circuit.}
+\label{tab:dhw-balance}
 \fontsize{9.5}{11.25}\selectfont
   \begin{tblr}{
     width=\linewidth,
@@ -1567,10 +1672,6 @@ flow and temperature difference across the heater using \eqref{eq:method-calorim
 \includegraphics[width=\linewidth]{media/paind-balance.pdf}
 \caption{DCW energy balance during heating and cooling.}
 \label{fig:balance}
-\par\medskip
-\includegraphics[width=\linewidth]{media/paind-dhw-balance.pdf}
-\caption{DHW energy balance during the heat pump test and the DHW cooling test.}
-\label{fig:dhw-balance}
 \end{figure}
 
 In Appendix~\ref{app:checks},
@@ -1595,76 +1696,45 @@ The raw results show the sensitivity to the probe offset. The smaller
 residuals support using the correction for the comparison, although
 they cannot establish which probe was accurate.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{media/paind-dhw-balance.pdf}
+\caption{DHW energy balance during the heat pump test and the DHW cooling test.}
+\label{fig:dhw-balance}
+\end{figure}
+
 In Figure~\ref{fig:dhw-balance}, the short fluctuations in the stored
-energy curve can arise as layers of water at different temperatures
-move past the probes during transient operation. A local change
-immediately affects the estimated mean temperature, whereas the
+energy curve are very likely due to temperature stratification in the
+boiler, which is not yet known. As layers of water at different
+temperatures move past the probes during transient operation, a local
+change immediately affects the estimated mean temperature, whereas the
 process curve accumulates heat transfer over time.
 
 In both tests, the temperature readings suggested a larger change in
 stored energy than the measured heat flows could explain. One possible
-reason is the way the mean DHW temperature was calculated. All six probes contribute equally to the mean in \eqref{eq:mean-dhw}. The two immersed temperature probes (TI\_50 and TI\_51) measure the water temperature
-at only two heights in the 290 L DHW storage tank. Without a vertical temperature profile, it
-is unclear how well these readings represent the change in energy
-stored in the tank.
+reason is the way the mean DHW temperature was calculated. All six probes
+contribute equally to the mean in \eqref{eq:mean-dhw}. The two immersed
+temperature probes (TI\_50 and TI\_51) measure the water temperature
+at only two heights in the 290 L DHW storage tank. Without a vertical
+temperature profile, it is unclear how well these readings represent the
+change in energy stored in the tank.
 
-If warmer water collected at the top of the boiler and cooler water
-remained below, the two probes may have missed changes elsewhere in the
-tank. Because the storage tank holds such a large share of the water in the DHW
-circuit, even a small error in its mean temperature change can
-noticeably affect the calculated energy balance. The available
-measurements cannot establish how much of the difference was due to
-stratification, flow measurement errors or temperature sensor offsets.
-
-\pph{Comparison of calculated and measured heating and cooling powers}
-
-The rise in DCW temperature during heating and the fall in DHW
-temperature during cooling provide a check on the measured output
-of each device. Rearranging \eqref{eq:balances-c} and~\eqref{eq:balances-h} gives the
-expressions in \eqref{eq:net-device-powers} for the mean powers
-required to produce these temperature changes.
-\begin{equation}
-    \label{eq:net-device-powers}
-\begin{aligned}
-  P_{\mathrm{heater,net}}
-  &= \frac{\Delta U_c-E_{\mathrm{amb},c}-E_{\mathrm{pumps},c}
-           +E_{\mathrm{evap}}}{\Delta t_{\mathrm{heating}}},\\[5pt]
-  P_{\mathrm{HEX,net}}
-  &= \frac{E_{\mathrm{amb},h}+E_{\mathrm{pumps},h}
-           +E_{\mathrm{cond}}-\Delta U_h}{\Delta t_{\mathrm{cooling}}}.
-\end{aligned}
-\end{equation}
-The heater had to supply approximately 123.3 Wh over 1'140.9 s,
-while the cooling HEX had to remove 1.42014 kWh over 14'000 s.
-Table~\ref{tab:component-powers} compares the mean powers calculated
-using \eqref{eq:net-device-powers} with the measured mean powers
-obtained from \eqref{eq:method-calorimetry}. The signed percentage
-differences were calculated using \eqref{eq:power-difference}.
-
-\begin{table}[H]
-\centering
-\caption{Calculated and measured mean powers over the same test intervals.}
-\label{tab:component-powers}
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Component & $P_{\mathrm{net}}$ (W) & $P_{\mathrm{real}}$ (W) & $\delta_P$ \\
-\midrule
-400 W heater & 389 & 384 & $\dm -1.31\%$ \\
-Cooling HEX & 365 & 350 & $\dm -4.18\%$ \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-The measured power was about 5 W below the calculated value for the
-heater and 15 W below it for the HEX. The percentage differences use the
-calculated power of each device as the reference, whereas the earlier
-comparisons used the net heat transfer for the entire circuit.
+If hot water collected at the top of the boiler and cooler water
+remained at the bottom, the two probes may not have captured the
+temperature changes at other heights in the tank. Because the storage
+tank holds such a large share of the water in the DHW circuit, even a
+small error in its mean temperature change can noticeably affect the
+calculated energy balance. The available measurements cannot establish
+how much of the difference was due to stratification, flow measurement
+errors or temperature sensor offsets.
 
 Table~\ref{tab:dcw} compares both circuits over the same intervals
 used for the state and process calculations. The percentages were calculated
 using \eqref{eq:mismatch} with unrounded energies. A dash indicates a circuit outside the comparison.
-The two HP rows differ only in the assumed DCW heater input.
+The two HP rows differ only in the assumed DCW heater input. Although the
+heater was switched off during the test, the sensors still recorded 9.1 Wh
+entering the water, so both the measured value and zero are shown to see
+how much this small reading affects the balance.
 \begin{table}[H]
 \centering
 \caption{State and process energies by circuit and choice of heater input.}
@@ -1690,6 +1760,57 @@ The two HP rows differ only in the assumed DCW heater input.
     HP & Zero & -419.5 & -461.4 & 9.07\% & 546.3 & 519.3 & 5.21\% \\
   \end{tblr}
 \end{table}
+
+\subsubsection{Comparison of net and real powers}
+
+In this comparison, the net power ($P_{\mathrm{net}}$) is the mean power
+required by the circuit's energy balance to explain the measured temperature
+change, while the real power ($P_{\mathrm{real}}$) is the mean power
+determined directly from the flow rate and temperature difference across
+the device.
+
+The rise in DCW temperature during heating and the fall in DHW
+temperature during cooling provide a check on the real power
+of each device using \eqref{eq:net-device-powers}.
+The heater had to supply approximately 123.3 Wh over 1'140.9 s,
+while the cooling HEX had to remove 1.4 kWh over 14'000 s.
+Table~\ref{tab:component-powers} compares the mean net powers
+($P_{\mathrm{net}}$) from \eqref{eq:net-device-powers} with the mean real
+powers ($P_{\mathrm{real}}$) obtained from \eqref{eq:method-calorimetry}.
+The signed percentage differences were calculated using \eqref{eq:power-difference}.
+
+\begin{table}[H]
+\centering
+\caption{Net and real mean powers over the same test intervals.}
+\label{tab:component-powers}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Component & $P_{\mathrm{net}}$ (W) & $P_{\mathrm{real}}$ (W) & $\delta_P$ \\
+\midrule
+400 W heater & 389 & 384 & $\dm -1.31\%$ \\
+Cooling HEX & 365 & 350 & $\dm -4.18\%$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:component-powers} shows close agreement for both devices.
+For the DCW heater, the real power was 5 W below the net power
+($\delta_P=-1.31\%$), and for the cooling HEX it was 15 W below it
+($\delta_P=-4.18\%$). These percentages are slightly smaller than the mismatches in
+Table~\ref{tab:dcw} (1.40\% and 5.57\%). Whereas Table~\ref{tab:dcw}
+evaluates the entire circuit and therefore divides by the net heat
+transfer of the whole circuit, Table~\ref{tab:component-powers} evaluates
+each device on its own, so the difference is divided by that device's net
+power (which is larger than the circuit's net energy change divided by the
+test duration, especially on the DHW side where pump heat offsets part of
+the HEX cooling).
+
+Overall, both differences are small enough to trust the measured device
+outputs. The closer result for the heater confirms that its measurements
+are reliable, while the larger gap for the cooling HEX is consistent with
+its small temperature drop (0.7 K) and the missing flow measurement on the
+cooling side.
 
 \subsection{COP and EER}
 The heat pump's electrical input was estimated from the difference
@@ -2446,11 +2567,12 @@ The measured heat transfer rates were integrated over the recorded time
 stamps, with interpolation at the interval boundaries. For a duration
 $\dm \Delta t=t_2-t_1$ in seconds, the energy in joules and mean power
 in watts are
-\[
+\begin{equation}
+\label{eq:heat-integration}
  E_j=\int_{t_1}^{t_2}\dot Q_j(t)\,dt,\qquad
  \overline{\dot Q}_j=\frac{E_j}{\Delta t},\qquad
  E_{\mathrm{pumps},i}=\dot Q_{\mathrm{pumps},i}\Delta t.
-\]
+\end{equation}
 Here $\dm j$ denotes the heater, evaporator, condenser or the cooling network HEX.
 For each circuit, heat exchange with the environment is positive when the water
 gains heat.

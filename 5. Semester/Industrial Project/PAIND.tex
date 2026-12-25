@@ -166,10 +166,10 @@ development. The laboratory rig at the \acl{CCTES} (\acs{CCTES}) of the
 of an eight-apartment building.
 
 Thermal characterization of the rig showed how much heat each circuit
-exchanges with the evnironment and how much heat the circulation pumps
-add to the water. The thermal conductance $\dm kA$ was 9.025 W/K for
-\acl{DCW} (\acs{DCW}) and 21.383 W/K for \acl{DHW} (\acs{DHW}).
-The pumps supplied 25 W to the DCW circuit and 100 W to the DHW
+exchanges with the environment and how much heat the circulation pumps
+add to the water. The thermal conductance $\dm kA$ was 9.0 W/K for
+\acl{DCW} (\acs{DCW}) and 21.4 W/K for \acl{DHW} (\acs{DHW}).
+The pumps supplied 24.8 W to the DCW circuit and 99.4 W to the DHW
 circuit.
 
 At a mean laboratory temperature of 21.2 \cel, these results give
@@ -185,6 +185,14 @@ W. These outputs were 1.3\% and 4.2\% below the powers calculated from
 the respective energy balances at the measured water temperatures.
 Because these temperatures differed from the design conditions, the
 tests do not directly verify the additional loads of 184 W and 47 W.
+
+During the 20-minute heat pump test, the evaporator extracted 486.9 Wh
+from the DCW circuit (1.5 kW average) and the condenser supplied 541.5 Wh
+to the DHW circuit (1.6 kW average), with the condenser outlet near 29 \cel.
+At the 11.5 K temperature difference during the test, the estimated COP
+was 9.9 and the EER was 8.9. The mean heating quality grade was 0.38
+(climbing to 0.43), slightly below the 0.45 design assumption, which
+extrapolates to a COP of about 2.8 at 60 \cel.
 
 Across the four energy balances, the change in stored energy differed
 from the net heat transferred by 1.4\% to 7.2\%. Two probes could not
@@ -707,7 +715,7 @@ to cool the water.
 
 The heat pump's quality grade is the ratio of the heating \acs{COP}
 to the Carnot COP. The assumed quality grade of 0.45 gives a design
-heating COP of 2.82. At 700 W of cooling power, the estimated
+heating COP of 2.8. At 700 W of cooling power, the estimated
 electrical input is 384 W, giving a condenser heat output of
 approximately 1.1 kW.
 The design calculation uses the Carnot COP from
@@ -1214,7 +1222,7 @@ the dashed lines show the mean estimates over the selected interval.
 \end{figure}
 
 Dividing the difference between the highest and lowest estimates by
-these averages gave a relative range of 0.96\% for DCW and 0.69\% for DHW.
+these averages gave a relative range of 1.0\% for DCW and 0.7\% for DHW.
 The estimates therefore changed by less than 1\% as the final 12 hours
 of measurements were added to the fit.
 
@@ -1680,7 +1688,7 @@ and without the TI\_10 correction. Table~\ref{tab:start-check} lists
 the later start times and compares the original and revised calculations.
 
 Using the measured heater input, the two calculations differed by
-1.40\% during heating and 7.24\% during the heat pump test. As shown in
+1.4\% during heating and 7.2\% during the heat pump test. As shown in
 Figure~\ref{fig:balance}, the gap widened
 during the heat pump test because the measured heat flows indicated a
 greater energy loss than the drop in water temperature suggested.
@@ -1690,8 +1698,8 @@ measured heat flows leave unexplained. A persistent temperature offset
 affects the integrated heat transfer throughout a test, even when it
 cancels in the change between the initial and final temperatures.
 With the raw evaporator inlet reading, the DCW mismatch reached
-25.90\% during heating and 12.02\% during heat pump operation.
-Subtracting 0.2 K reduced these values to 1.40\% and 7.24\%.
+25.9\% during heating and 12.0\% during heat pump operation.
+Subtracting 0.2 K reduced these values to 1.4\% and 7.2\%.
 The raw results show the sensitivity to the probe offset. The smaller
 residuals support using the correction for the comparison, although
 they cannot establish which probe was accurate.
@@ -1796,9 +1804,9 @@ Cooling HEX & 365 & 350 & $\dm -4.18\%$ \\
 
 Table~\ref{tab:component-powers} shows close agreement for both devices.
 For the DCW heater, the real power was 5 W below the net power
-($\delta_P=-1.31\%$), and for the cooling HEX it was 15 W below it
-($\delta_P=-4.18\%$). These percentages are slightly smaller than the mismatches in
-Table~\ref{tab:dcw} (1.40\% and 5.57\%). Whereas Table~\ref{tab:dcw}
+($\delta_P=-1.3\%$), and for the cooling HEX it was 15 W below it
+($\delta_P=-4.2\%$). These percentages are slightly smaller than the mismatches in
+Table~\ref{tab:dcw} (1.4\% and 5.6\%). Whereas Table~\ref{tab:dcw}
 evaluates the entire circuit and therefore divides by the net heat
 transfer of the whole circuit, Table~\ref{tab:component-powers} evaluates
 each device on its own, so the difference is divided by that device's net
@@ -1816,17 +1824,69 @@ cooling side.
 The heat pump's electrical input was estimated from the difference
 between the heat delivered to the DHW circuit and the heat extracted
 from the DCW circuit~\eqref{eq:hp-input}. Over 20 minutes, this
-difference was $\dm 541.5-486.9=54.6$ Wh, equivalent to an
-average electrical power of 164 W.
+difference was $\dm 541.5-486.9=54.6$ Wh, which corresponds to an
+average electrical power of 164 W using \eqref{eq:hp-power}.
 
-Using the energies in \eqref{eq:hp-ratios} and~\eqref{eq:hp-eer} gives a
-heating COP of 9.93 and a cooling EER of 8.93 W/W.
+Using these energies in \eqref{eq:hp-ratios} and~\eqref{eq:hp-eer} gives a
+heating COP of 9.9 and a cooling EER of 8.9 W/W.
 
-The mean condenser and evaporator water temperatures were 299.57 K
-and 288.09 K. For this 11.48 K temperature difference, the Carnot
-COP was 26.09 and the Carnot EER was 25.09. Using the unrounded
-values in \eqref{eq:eta-cop} and~\eqref{eq:eta-eer} gives
-a heating quality grade of 0.380 and a cooling quality grade of 0.356.
+\begin{figure}[H]
+\centering
+\definecolor{hpInk}{HTML}{213447}
+\definecolor{hpBlue}{HTML}{006899}
+\definecolor{hpRed}{HTML}{D63C1C}
+\definecolor{hpGrid}{HTML}{C6D4DC}
+\definecolor{hpShade}{HTML}{E6F2EE}
+\begin{tikzpicture}
+\pgfplotsset{hpplot/.style={
+  width=0.87\linewidth,scale only axis,
+  xmin=0,xmax=20,xtick={0,2,...,20},
+  axis lines*=left,axis line style={hpInk,line width=0.45pt},
+  tick align=outside,tick style={hpInk,line width=0.4pt},major tick length=2pt,
+  ymajorgrids=true,xmajorgrids=false,
+  major grid style={hpGrid,line width=0.45pt,dash pattern=on 1pt off 2pt},
+  tick label style={font=\fontspec{Noto Sans}\footnotesize,text=hpInk,/pgf/number format/assume math mode=true},
+  label style={font=\fontspec{Noto Sans}\footnotesize,text=hpInk},
+  legend style={draw=none,fill=none,font=\fontspec{Noto Sans}\footnotesize,
+    text=hpInk,at={(0.5,1.03)},anchor=south,column sep=8pt},
+  legend cell align=left}}
+\begin{axis}[hpplot,height=30mm,anchor=south west,at={(0,0)},ylabel={Water temp. [°C]},ymin=10,ymax=29,ytick={10,15,20,25},xticklabels={},legend columns=2]
+\addplot[draw=none,fill=hpShade,forget plot] coordinates {
+  (0,26.371)(1,26.372)(3,26.360)(5,26.345)(7,26.337)(9,26.352)(11,26.373)(13,26.412)(15,26.464)(17,26.542)(19,26.652)(20,26.687)
+  (20,12.187)(19,12.369)(17,12.907)(15,13.451)(13,14.017)(11,14.588)(9,15.185)(7,15.788)(5,16.391)(3,17.017)(1,17.662)(0,17.913)
+} -- cycle;
+\addplot[hpRed,line width=1.2pt,mark=*,mark size=1.35pt,mark indices={2,3,4,5,6,7,8,9,10,11}] coordinates {(0,26.371)(1,26.372)(3,26.360)(5,26.345)(7,26.337)(9,26.352)(11,26.373)(13,26.412)(15,26.464)(17,26.542)(19,26.652)(20,26.687)};
+\addplot[hpBlue,line width=1.2pt,mark=*,mark size=1.35pt,mark indices={2,3,4,5,6,7,8,9,10,11}] coordinates {(0,17.913)(1,17.662)(3,17.017)(5,16.391)(7,15.788)(9,15.185)(11,14.588)(13,14.017)(15,13.451)(17,12.907)(19,12.369)(20,12.187)};
+\node[font=\fontspec{Noto Sans}\footnotesize,text=hpInk,anchor=west] at (axis cs:0.8,21.8) {8.7 K};
+\node[font=\fontspec{Noto Sans}\footnotesize,text=hpInk,anchor=east] at (axis cs:19.2,19.4) {14.3 K};
+\legend{Condenser,Evaporator}
+\end{axis}
+\begin{axis}[hpplot,height=30mm,anchor=south west,at={(0,-4.2cm)},ylabel={Carnot [W/W]},ymin=18,ymax=36,ytick={20,25,30,35},xticklabels={},legend columns=2]
+\addplot[hpRed,line width=1.1pt,dashed,mark=*,mark size=1.35pt,mark options={solid},mark indices={2,3,4,5,6,7,8,9,10,11}] coordinates {(0,35.416)(1,34.391)(3,32.058)(5,30.085)(7,28.390)(9,26.818)(11,25.417)(13,24.168)(15,23.024)(17,21.981)(19,20.990)(20,20.678)};
+\addplot[hpBlue,line width=1.1pt,dashed,mark=*,mark size=1.35pt,mark options={solid},mark indices={2,3,4,5,6,7,8,9,10,11}] coordinates {(0,34.416)(1,33.391)(3,31.058)(5,29.085)(7,27.390)(9,25.818)(11,24.417)(13,23.168)(15,22.024)(17,20.981)(19,19.990)(20,19.678)};
+\legend{Carnot COP,Carnot EER}
+\end{axis}
+\begin{axis}[hpplot,height=34mm,anchor=south west,at={(0,-8.8cm)},ylabel={COP and EER [W/W]},xlabel={Elapsed time [min]},ymin=7,ymax=12,ytick={7,8,9,10,11,12},legend columns=2]
+\addplot[hpRed,line width=1.2pt,mark=*,mark size=1.35pt,mark indices={2,3,4,5,6,7,8,9,10,11}] coordinates {(0,11.363)(1,11.340)(3,11.077)(5,10.784)(7,10.181)(9,9.736)(11,9.726)(13,9.161)(15,9.482)(17,9.179)(19,8.912)(20,8.532)};
+\addplot[hpBlue,line width=1.2pt,mark=*,mark size=1.35pt,mark indices={2,3,4,5,6,7,8,9,10,11}] coordinates {(0,10.363)(1,10.340)(3,10.077)(5,9.784)(7,9.181)(9,8.736)(11,8.726)(13,8.161)(15,8.482)(17,8.179)(19,7.912)(20,7.532)};
+\legend{COP,EER}
+\end{axis}
+\end{tikzpicture}
+\caption[Heat pump temperatures, Carnot limits and COP/EER]{Mean water temperatures with the widening temperature difference (top), Carnot COP and EER (middle), and estimated COP and EER (bottom). Each point marks the midpoint of a two-minute interval.}
+\label{fig:hp-performance}
+\end{figure}
+
+As the evaporator water cooled, the temperature difference between
+the two exchangers increased and the estimated COP fell from 11.3
+to 8.9 (Figure~\ref{fig:hp-performance}). 
+
+The mean water temperatures during the test were 26.4 \cel at
+the condenser and 14.9 \cel at the evaporator, giving a
+temperature difference of 11.5 K. For these conditions,
+\eqref{eq:carnot-cop} and~\eqref{eq:carnot-eer} give a Carnot COP of 26.1
+and a Carnot EER of 25.1. Using the unrounded values in \eqref{eq:eta-cop}
+and~\eqref{eq:eta-eer} gives a heating quality grade of 0.38 and a
+cooling quality grade of 0.36.
 
 \begin{figure}[H]
 \centering
@@ -1835,66 +1895,78 @@ a heating quality grade of 0.380 and a cooling quality grade of 0.356.
 \definecolor{hpRed}{HTML}{D63C1C}
 \definecolor{hpGrid}{HTML}{C6D4DC}
 \begin{tikzpicture}
-\pgfplotsset{hpplot/.style={
-  width=0.87\linewidth,height=35mm,scale only axis,
+\begin{axis}[
+  width=0.87\linewidth,height=40mm,scale only axis,
   xmin=0,xmax=20,xtick={0,2,...,20},
+  ymin=0.28,ymax=0.48,ytick={0.30,0.35,0.40,0.45},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
   axis lines*=left,axis line style={hpInk,line width=0.45pt},
   tick align=outside,tick style={hpInk,line width=0.4pt},major tick length=2pt,
   ymajorgrids=true,xmajorgrids=false,
   major grid style={hpGrid,line width=0.45pt,dash pattern=on 1pt off 2pt},
   tick label style={font=\fontspec{Noto Sans}\footnotesize,text=hpInk,/pgf/number format/assume math mode=true},
   label style={font=\fontspec{Noto Sans}\footnotesize,text=hpInk},
-  legend style={draw=none,fill=white,font=\fontspec{Noto Sans}\footnotesize,
-    text=hpInk,at={(0.5,1.02)},anchor=south,column sep=4pt},
-  legend columns=2,legend cell align=left}}
-\begin{axis}[hpplot,anchor=south west,at={(0,0)},ylabel={Water temperature [°C]},ymin=10,ymax=29,ytick={10,15,20,25},xticklabels={}]
-\addplot[hpRed,line width=1.2pt,mark=*,mark size=1.35pt] coordinates {(1,26.37)(3,26.36)(5,26.35)(7,26.34)(9,26.35)(11,26.37)(13,26.41)(15,26.46)(17,26.54)(19,26.65)};
-\addplot[hpBlue,line width=1.2pt,mark=*,mark size=1.35pt] coordinates {(1,17.66)(3,17.02)(5,16.39)(7,15.79)(9,15.18)(11,14.59)(13,14.02)(15,13.45)(17,12.91)(19,12.37)};
-\legend{Condenser,Evaporator}
-\end{axis}
-\begin{axis}[hpplot,at={(0,-5.2cm)},anchor=south west,ylabel={COP and EER [W/W]},xlabel={Elapsed time [min]},ymin=7,ymax=12,ytick={7,8,...,12}]
-\addplot[hpRed,line width=1.2pt,mark=*,mark size=1.35pt] coordinates {(1,11.34)(3,11.08)(5,10.78)(7,10.18)(9,9.74)(11,9.73)(13,9.16)(15,9.48)(17,9.18)(19,8.91)};
-\addplot[hpBlue,line width=1.2pt,mark=*,mark size=1.35pt] coordinates {(1,10.34)(3,10.08)(5,9.78)(7,9.18)(9,8.74)(11,8.73)(13,8.16)(15,8.48)(17,8.18)(19,7.91)};
-\legend{COP,EER}
+  legend style={draw=none,fill=none,font=\fontspec{Noto Sans}\footnotesize,
+    text=hpInk,at={(0.5,1.03)},anchor=south,column sep=8pt},
+  legend columns=3,legend cell align=left,
+  ylabel={Quality grade [-]},xlabel={Elapsed time [min]}]
+\addplot[hpRed,line width=1.2pt,mark=*,mark size=1.35pt,mark indices={2,3,4,5,6,7,8,9,10,11}] coordinates {(0,0.321)(1,0.330)(3,0.346)(5,0.358)(7,0.359)(9,0.363)(11,0.383)(13,0.379)(15,0.412)(17,0.418)(19,0.425)(20,0.413)};
+\addplot[hpBlue,line width=1.2pt,mark=*,mark size=1.35pt,mark indices={2,3,4,5,6,7,8,9,10,11}] coordinates {(0,0.301)(1,0.310)(3,0.324)(5,0.336)(7,0.335)(9,0.338)(11,0.357)(13,0.352)(15,0.385)(17,0.390)(19,0.396)(20,0.383)};
+\addplot[hpInk,line width=0.9pt,dashed,domain=0:20,samples=2] {0.45};
+\legend{$\eta_{\mathrm{COP}}$,$\eta_{\mathrm{EER}}$,Design (0.45)}
 \end{axis}
 \end{tikzpicture}
-\caption{Mean water temperatures and estimated heat pump performance for successive two-minute intervals. Each point marks the midpoint of its interval.}
-\label{fig:hp-performance}
+\caption[Heat pump quality grades]{COP and EER quality grades compared with the 0.45 design assumption.}
+\label{fig:hp-quality}
 \end{figure}
 
-As the evaporator water cooled, the temperature difference between
-the two exchangers increased and the estimated COP fell from 11.34
-to 8.91 (Figure~\ref{fig:hp-performance}). The heating quality grade was
-about 0.07 below the value of 0.45 assumed for sizing.
-The comparison uses water temperatures and an indirect estimate
-of electrical input. With the raw inlet reading, the estimated COP
-rose to 17.96. This sensitivity limits the conclusions that can be
-drawn about the heat pump's efficiency.
+Judging the efficiency with the quality grade, the heating value of 0.38
+was about 0.07 below the 0.45 assumed for sizing in \eqref{eq:design-cop}.
+As Figure~\ref{fig:hp-quality} shows, however, the heating quality grade
+rose steadily from 0.33 to 0.43 over the interval as the test progressed.
+Because this calculation relies on water temperatures and an indirect
+estimate of electrical input, the result is sensitive to sensor errors.
 
 With the three-way valve set to 0\%, the water returned to the tank
 at about 29 \cel after a single pass through the condenser. To supply
-water at 60 \cel at the same evaporator temperature, the heat pump
-would have to operate across a much larger temperature difference.
-This generally reduces the COP and can also affect heating capacity.
-The estimated COP of 9.93 and the measured heating power of 1.624 kW
-therefore cannot be compared directly with the design values of
-2.82 and 1.1 kW, respectively.
+DHW at 60 \cel at the same evaporator temperature of 14.9 \cel, the
+temperature difference would rise to about 45.1 K. According to
+\eqref{eq:carnot-cop}, this reduces the Carnot COP to about 7.4. Assuming
+the same heating quality grade of 0.38 in \eqref{eq:eta-cop} gives an
+estimated COP of about 2.8 at 60 \cel. Higher temperature lifts can also
+reduce the heating capacity. Because the test ran at much lower condenser
+temperatures, the measured COP of 9.9 and heating power of 1.6 kW cannot
+be compared directly with the design values of 2.8 and 1.1 kW.
+
+Overall, the heat pump's performance is close to the design expectations.
+Although the mean quality grade of 0.38 is slightly below the 0.45 design
+assumption, it climbed to 0.43 by the end of the test and corresponds to
+a COP close to the design value at 60 \cel. Direct electrical metering is
+still needed to confirm this result.
 
 \subsubsection*{Implications for prototype operation}
-The calculated COP exceeds the EER by exactly one because the difference
-between the heating and cooling energies was used as the electrical
-input. This relationship follows directly from the calculation and
-provides no independent check on efficiency. An electricity meter would
-allow the measured input to be compared with the estimate. Any
-discrepancy could then be investigated for heat losses or changes in the
-energy stored within the heat pump.
+For prototype operation, the most practical limit is how long the heat pump
+can keep cooling the DCW circuit. Every watt removed from the cold water
+must be delivered to the DHW side, yet in Table~\ref{tab:dhw-balance} the
+condenser supplied 541.5 Wh while the cooling HEX removed only 19.3 Wh
+(less than 4\%). As a result, almost all of the heat supplied by the
+condenser simply warmed the storage tank. Once the boiler approaches its 60 \cel target, it can store little
+additional heat. On the laboratory rig, continued DCW cooling then
+depends on hot-water draw-offs or removing more heat through the cooling
+HEX. In the reference building, however, there is no cooling network HEX,
+so if hot-water demand is low, continued cooling would require another
+way to release heat. Using thinner DHW insulation could be a solution,
+although this would need to remain within the applicable insulation requirements.
 
-The duration of DCW cooling also depends on how much heat the DHW
-circuit can absorb. During the test, the condenser supplied 541.5 Wh
-while the cooling network HEX removed only 19.3 Wh, so most of the recovered heat warmed
-the water. As the boiler approaches its target temperature, less heat
-can be stored and continued cooling increasingly depends on hot-water
-use or another means of removing heat.
+A second implication concerns how performance is monitored. Because the
+electrical input was estimated from the energy difference in
+\eqref{eq:hp-input}, the COP in \eqref{eq:hp-ratios} is automatically
+exactly one unit higher than the EER in \eqref{eq:hp-eer}. That fixed gap
+comes purely from the formula and therefore gives no independent check on
+whether the heat pump is actually efficient. Installing a direct
+electricity meter on the rig would allow the real electrical input to be
+compared with the estimate, making it possible to separate real efficiency
+changes from heat losses or energy stored inside the heat pump.
 
 \section{Conclusions}
 \label{sec:conclusions}
@@ -1905,50 +1977,61 @@ showed where the energy balances need further verification, particularly
 whether the six DHW probes capture the change in temperature of the
 entire water volume.
 
-\subsection{Thermal characterization}
-At the design water temperatures of 4 \cel for DCW and 60 \cel for DHW,
-the model predicts that the cold water gains about 181 W and the hot
-water loses about 730 W through heat exchange with the environment and the
-contribution of the pumps. To reproduce the reference building's loads,
-the DCW heater must supply an additional 184 W and the cooling network HEX must
-extract a further 47 W.
+\subsection*{Thermal characterization}
+The thermal conductances were $kA_c=9.0$ W/K for the DCW circuit and
+$kA_h=21.4$ W/K for the DHW circuit, with estimated pump heat inputs
+of 25 W and 100 W, respectively. At the design water temperatures of
+4 \cel for DCW and 60 \cel for DHW, the model predicts that the cold
+water gains about 181 W and the hot water loses about 730 W from heat
+exchanged with the surroundings and heat added by the pumps.
+To reproduce the reference building's loads, the DCW heater must supply
+an additional 184 W and the cooling network HEX must extract a further 47 W.
 
-\subsection{State change vs. process}
+\subsection*{State change vs. process}
 Under the measured test conditions, the DCW heater supplied 384 W,
-1.31\% below the 389 W required by the energy balance. The HEX removed 350 W, 4.18\% below the calculated 365 W.
+1.3\% below the 389 W required by the energy balance. The HEX removed 350 W, 4.2\% below the calculated 365 W.
 The water temperatures during these tests differed from the design
 temperatures, so the tests do not directly verify the additional
 loads of 184 W and 47 W.
 
 The closest agreement between the change in stored energy and the net
 heat transferred was observed during DCW heating. The two calculations
-differed by 1.6 Wh (1.40\%) during heating and 32.8 Wh (7.24\%)
-during cooling. For DHW, the differences were 27.1 Wh (5.21\%)
-during the heat pump test and 59.4 Wh (5.57\%) during cooling. The
-measurement uncertainty of these differences remains undetermined.
+differed by 1.6 Wh (1.4\%) during heating and 32.8 Wh (7.2\%)
+during cooling. For DHW, the differences were 27.1 Wh (5.2\%)
+during the heat pump test and 59.4 Wh (5.6\%) during cooling. The
+measurement uncertainty of these differences remains undetermined, though
+likely contributors include sensor-offset sensitivity (TI\_10) on the DCW
+side, boiler stratification on the DHW side and the missing flow
+measurement on the cooling network side of the HEX.
 
-\subsection{Heat pump performance}
-The heat pump delivered 541.5 Wh to the DHW circuit in 20 minutes with
-the condenser outlet near 29 \cel. Further measurements are needed to
-establish how much of this heat was stored, how much electricity the
-heat pump consumed and whether it can sustain cooling at a DHW supply
-temperature of 60 \cel.
+\subsection*{Heat pump performance}
+Over the 20-minute interval, the heat pump extracted 486.9 Wh from the DCW
+circuit (1.5 kW average) and delivered 541.5 Wh to the DHW circuit (1.6 kW
+average), with the condenser outlet near 29 \cel. At the 11.5 K
+temperature difference between condenser (26.4 \cel) and evaporator
+(14.9 \cel), the estimated COP was 9.9 and the EER was 8.9. The mean
+heating quality grade was 0.38 (rising to 0.43 by the end of the test),
+slightly below the 0.45 design assumption, which extrapolates to a COP of
+about 2.8 at 60 \cel. Further measurements with direct electrical metering
+are needed to confirm these values, determine how much heat was stored in
+the boiler and verify whether the heat pump can sustain cooling at a DHW
+supply temperature of 60 \cel.
 
 \section{Recommendations and outlook}
 \label{sec:recommendations}
 
-\subsection{DHW circulation and condenser return}
+\subsection*{DHW circulation and condenser return}
 The DHW circulation circuit should draw water from the top of the DHW storage tank
 so that it draws from the warmest layer when the tank is stratified.
 Water leaving the condenser should return to the tank through the connection
 currently used by the DHW expansion vessel. The expansion vessel should
 then be connected at the top of the tank.
 
-\subsection{Thermal characterization of the boiler}
+\subsection*{Thermal characterization of the boiler}
 During the heat pump test, the readings at positions 3 and 4
-(TI\_50 and TI\_51) rose from 23.94 to 26.39 \cel and from 23.96
-to 26.23 \cel, respectively. During cooling, they fell from 24.68
-to 21.76 \cel and from 24.87 to 21.98 \cel. Additional probes at
+(TI\_50 and TI\_51) rose from 23.9 to 26.4 \cel and from 24.0
+to 26.2 \cel, respectively. During cooling, they fell from 24.7
+to 21.8 \cel and from 24.9 to 22.0 \cel. Additional probes at
 the very bottom and top of the boiler would measure the temperatures
 at both ends. The temperature distribution between them would
 still depend on stratification.
@@ -1959,7 +2042,7 @@ using its water volume and temperature change. Summing these values
 would give an estimate for the entire boiler that could be compared
 with the current DHW energy balance.
 
-\subsection{DHW expansion vessel}
+\subsection*{DHW expansion vessel}
 The pressure in the DHW circuit rose as the water temperature increased.
 Based on the sizing calculation for approximately 350 L of water in
 the DHW circuit, the existing 8 L IMI Pneumatex Aquapresso expansion
@@ -1967,7 +2050,7 @@ vessel should be replaced with one of at least 11 L suitable for a
 3 bar system. The pressure should then be checked over a complete
 heating cycle to verify that it remains within the intended range.
 
-\subsection{Temperature difference across the evaporator}
+\subsection*{Temperature difference across the evaporator}
 With the heat pump off, the evaporator inlet probe (TI\_10)
 consistently read 0.2 K higher than the outlet probe (TI\_00), even
 after the inlet probe was replaced.
@@ -1979,7 +2062,7 @@ the installation position. The results would show whether the
 inlet temperature (TI\_10) correction described in
 Section~\ref{sec:state-process-calculations} is justified.
 
-\subsection{Further tests}
+\subsection*{Further tests}
 \begin{itemize}
     \item Once the hydraulic changes and sensor checks are complete,
           repeat the energy balances using verified flow measurements

@@ -159,11 +159,35 @@
 \markboth{}{}
 
 \clearpage
+\markboth{Abstract}{}
+\FrontMatterHeading{Abstract}
+
+This project investigated how a heat pump can cool \acl{DCW} (\acs{DCW})
+and use the extracted heat to warm \acl{DHW} (\acs{DHW}). The tests
+were carried out on a laboratory rig representing an eight-apartment
+reference building.
+
+Thermal characterization of the rig gave an estimated heat gain of
+181 W in the DCW circuit at 4 \cel and a heat loss of 730 W in the
+DHW circuit at 60 \cel. To reproduce the
+reference building's thermal loads, the DCW heater must supply an
+additional 184 W and the cooling network heat exchanger must extract
+a further 47 W from the DHW circuit.
+
+During the 20-minute heat pump test, the average cooling power was
+1.5 kW in the DCW circuit and the average heating power was 1.6 kW in
+the DHW circuit. The water leaving the condenser was about 29 \cel.
+The test did not establish whether the heat pump can maintain DCW
+cooling as the water in the DHW storage tank approaches 60 \cel.
+
+\clearpage
 \markboth{Executive summary}{}
 \FrontMatterHeading{Executive summary}
 
-R. Nussbaum AG commissioned this project to support prototype
-development. The laboratory rig at the \acl{CCTES} (\acs{CCTES}) of the
+R. Nussbaum AG commissioned this project to assess whether a heat pump
+can cool circulating cold water and use the extracted heat to warm
+water in the hot-water circuit. The rig at the
+\acl{CCTES} (\acs{CCTES}) of the
 \acl{HSLU} (\acs{HSLU}) represents the water volumes and thermal loads
 of an eight-apartment building.
 
@@ -191,10 +215,12 @@ tests do not directly verify the additional loads of 184 W and 47 W.
 During the 20-minute heat pump test, the evaporator extracted 486.9 Wh
 from the DCW circuit (1.5 kW average) and the condenser supplied 541.5 Wh
 to the DHW circuit (1.6 kW average), with the condenser outlet near 29 \cel.
-At the 11.5 K temperature difference during the test, the estimated COP
-was 9.9 and the EER was 8.9. The mean heating quality grade was 0.38
-(climbing to 0.43), slightly below the 0.45 design assumption, which
-extrapolates to a COP of about 2.8 at 60 \cel.
+At a temperature lift of 11.5 K, the estimated \acl{COP} (\acs{COP})
+was 9.9 and the estimated \acl{EER} (\acs{EER}) was 8.9.
+The estimated heating quality grade averaged 0.38 and reached 0.43
+by the end of the test, below the design assumption of 0.45.
+Holding the grade at 0.38 and the evaporator temperature at 14.9 \cel
+gives an estimated COP of about 2.8 at 60 \cel.
 
 Across the four energy balances, the change in stored energy differed
 from the net heat transferred by 1.4\% to 7.2\%. Two probes could not
@@ -246,7 +272,7 @@ prototype.
 \subsection*{Background}
 Incoming fresh water can exceed 20 \cel during
 summer~\autocite{degenKunz2025Energie,eichelbergerPaganini2026Hydraulische}.
-Within buildings, \acs{DCW} can absorb additional heat from
+Within buildings, \acl{DCW} (\acs{DCW}) can absorb additional heat from
 warm surroundings and neighboring hot-water pipes. Elevated water
 temperatures can favor bacterial growth, particularly during prolonged
 stagnation.
@@ -259,9 +285,9 @@ circulating DCW throughout the building's distribution network while
 the heat pump actively cools the water.
 
 This project investigates active DCW cooling using a circulation system
-and a heat pump to support hygienic conditions. It also evaluates the
-recovery and storage of the extracted heat for \acs{DHW}
-production, potentially reducing the external energy required for water
+and a heat pump to support hygienic conditions. It also examines whether the
+extracted heat can be used for \acl{DHW} (\acs{DHW}) production and
+stored in the DHW tank to reduce the external energy needed for water
 heating.
 
 The industrial partner, R. Nussbaum AG, intends to develop a product
@@ -271,7 +297,7 @@ design.
 
 \subsection*{Problem description}
 The project is commissioned by R. Nussbaum AG and carried out at the
-\acs{CCTES} at \acs{HSLU}. It builds on
+\acl{CCTES} (\acs{CCTES}) of the \acl{HSLU} (\acs{HSLU}). It builds on
 the 2026 bachelor's thesis by Eichelberger and Paganini, which addressed
 the hydraulic integration of a heat pump into domestic cold- and
 hot-water systems~\autocite{eichelbergerPaganini2026Hydraulische}.
@@ -292,13 +318,13 @@ addresses four research questions:
 \begin{enumerate}
     \item What are the rates of heat gain in the DCW circuit and heat loss in the DHW circuit of the laboratory rig, in watts, under the measured test conditions?
     \item How much additional DCW heating power and DHW cooling power, in watts, does the laboratory rig need to reproduce the reference building's thermal loads?
-    \item By what percentage do the measured outputs of the DCW heater and the cooling network HEX differ from the power required by the energy balance at the same operating conditions?
+    \item By what percentage do the measured outputs of the DCW heater and the cooling network \acl{HEX} (\acs{HEX}) differ from the power required by the energy balance at the same operating conditions?
     \item For each process, what is the difference in Wh between the change in stored energy of each subsystem and the net heat transferred to it, and what is the measurement uncertainty of that difference?
 \end{enumerate}
 
 \subsection*{Overall aim and objectives}
 \label{subsec:objectives}
-The aim is to evaluate active DCW cooling with heat recovery as a basis
+The aim is to evaluate DCW cooling and DHW heating with a heat pump as a basis
 for prototype development by R. Nussbaum AG.
 \begin{enumerate}
     \item Complete and commission the rig, including insulation, heat-pump installation, sensor connections, technical drawings and control using \acl{LabVIEW} (\acs{LabVIEW}).
@@ -332,7 +358,7 @@ demand was simulated.
      Env.: 20.88 $\rightarrow$ 20.90 \\
      Heater inlet: 22.95 $\rightarrow$ 24.62 \\
      Heater outlet: 23.27 $\rightarrow$ 24.93} \\
-    HP test & Heat extracted by the Evap. and heat delivered by the Cond. & Water flow rate and inlet and outlet temperatures at each of the two heat exchangers & {DCW: 18.42 $\rightarrow$ 12.45 \\
+    Heat pump test & Heat extracted by the Evap. and heat delivered by the Cond. & Water flow rate and inlet and outlet temperatures at each of the two heat exchangers & {DCW: 18.42 $\rightarrow$ 12.45 \\
      DHW: 25.41 $\rightarrow$ 26.79 \\
      Env.: 21.05 $\rightarrow$ 21.05 \\
      Evap. inlet: 20.19 $\rightarrow$ 13.90 \\
@@ -349,7 +375,7 @@ demand was simulated.
 
 \subsection*{Structure of the report}
 Section~\ref{sec:literature-review} reviews previous studies on
-cold-water cooling and heat recovery. Section~\ref{sec:methodology}
+DCW cooling and DHW heating. Section~\ref{sec:methodology}
 describes the laboratory rig, the tests and the energy balance
 calculations. Section~\ref{sec:results} presents the heating and cooling
 requirements and compares the changes in stored energy with the net heat
@@ -381,8 +407,8 @@ which cools water to 15 \cel and regulates the circulation to achieve a
 return temperature of 20 \cel~\autocite{kemperColdWaterCirculation}.
 Besides temperature control, it is, however, necessary to replace the
 water regularly. While KEMPER focuses on controlling the temperature of
-the circulating cold water, this project also aims to recover the heat
-extracted from the DCW circuit and use it to support DHW production.
+the circulating cold water, this project also aims to use the heat
+extracted from the DCW circuit for DHW production.
 
 \subsection*{Heat-pump integration into cold- and hot-water systems}
 The heat extracted from DCW can be delivered to \acs{DHW}
@@ -467,11 +493,17 @@ system under representative thermal loads and water demand. Therefore
 this
 project addresses this gap by characterizing the new laboratory rig and
 comparing its
-behavior with the revised eight-apartment reference case. To represent
-loads of buildings,
-it is necessary to separate ambient heat exchange from pump heat to
-calculate the
-additional heating and cooling required. Tests with and without tapping
+behavior with the revised eight-apartment reference case.
+
+Evaluating the thermal performance of the laboratory rig requires
+distinguishing heat exchange with the environment from the heat
+supplied by the circulation pumps. This distinction allows the
+additional thermal loads required to reproduce the reference building
+to be determined. Furthermore, comparing changes in stored energy with
+the net heat transferred provides a means of assessing the consistency
+of the experimental measurements.
+
+Tests with and without tapping
 and with limited
 DHW heat demand can then be used to evaluate achievable temperatures
 and operating
@@ -480,8 +512,28 @@ limits.
 \clearpage
 \section{Methodology}
 \label{sec:methodology}
-This chapter describes the design of the laboratory rig, the tests and
-the energy balance calculations. Figure~\ref{fig:rig-pid} shows the DCW
+Figure~\ref{fig:research-flow} shows how the reference building and
+the laboratory tests inform the energy balances.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[x=0.25\linewidth,
+        stepbox/.style={draw=black!65,rounded corners=1mm,
+        text width=0.19\linewidth,align=center,font=\footnotesize,
+        inner xsep=2pt,minimum height=10mm}]
+        \node[stepbox] (loads) at (0,0) {Calculate\\building loads};
+        \node[stepbox] (rig) at (1,0) {Commission\\the rig};
+        \node[stepbox] (tests) at (2,0) {Characterize\\both circuits};
+        \node[stepbox] (balance) at (3,0) {Evaluate test\\energy balances};
+        \draw[->] (loads) -- (rig);
+        \draw[->] (rig) -- (tests);
+        \draw[->] (tests) -- (balance);
+    \end{tikzpicture}
+    \caption{Research sequence from building loads to experimental energy balances.}
+    \label{fig:research-flow}
+\end{figure}
+
+Figure~\ref{fig:rig-pid} shows the DCW
 and DHW circuits in the \acl{PID} (\acs{PID}). Table~\ref{tab:rig-labels}
 explains the component and instrument labels used in the diagram. Appendix~\ref{app:drawings}
 contains the complete drawing with its legend and equipment list.
@@ -512,6 +564,8 @@ balances.
 
 \subsection{Component and instrument labels}
 \label{sec:rig-labels}
+The labels identify each \acl{TI} (\acs{TI}), \acl{AI} (\acs{AI}),
+\acl{AO} (\acs{AO}) and \acl{DO} (\acs{DO}).
 \begin{table}[H]
 \centering
 \caption{Component and instrument labels used in the laboratory rig.}
@@ -783,7 +837,7 @@ shows the LabVIEW interface.
 
 A NI cDAQ-9184 chassis houses four modules:
 \begin{itemize}
-    \item Two NI 9216 modules in slots 1 and 2 receive signals from 13 Pt100 \acl{TI} (\acs{TI}) channels (Table~\ref{tab:method-temperature-channels}).
+    \item Two NI 9216 modules in slots 1 and 2 receive signals from 13 Pt100 \acs{TI} channels (Table~\ref{tab:method-temperature-channels}).
     % Instrumentierung_FS26 1.xlsx, Sheet1: row 8 lists NI 9205, but row 14
     % labels the analog input channels NI 9207. Verify the installed model.
     \item One analog input NI 9205 module in slot 3 records flow rates and refrigerant pressure.
@@ -1175,8 +1229,9 @@ delayed while the end time remained unchanged.
 In this chapter, the measured heat gains and losses of the test rig
 are compared with the calculated values for the reference building
 to determine how much additional heating and cooling the rig requires.
-The energy balances are then used to assess heat recovery from the DCW
-circuit and the electrical consumption of the heat pump.
+The energy balances are then used to estimate the heat extracted from
+the DCW circuit, the heat supplied to the DHW circuit and the electrical
+input of the heat pump.
 
 \subsection{Thermal characterization}
 As Figure~\ref{fig:circulation} shows, the two circuits approached
@@ -1504,7 +1559,7 @@ of the heat removed) and the 84.4 Wh lost to the environment (about 6\%) are
 relevant and must be included. Likewise, the 46 W residual reading after
 valve closure is about 13\% of the active cooling power and cannot be ignored.
 
-\subsubsection{Heat recovery from DCW for DHW heating}
+\subsubsection{Heat pump test}
 \label{sec:results-hp-recovery}
 
 Applying \eqref{eq:method-calorimetry} to the evaporator and condenser
@@ -1827,10 +1882,10 @@ The heat pump's electrical input was estimated from the difference
 between the heat delivered to the DHW circuit and the heat extracted
 from the DCW circuit~\eqref{eq:hp-input}. Over 20 minutes, this
 difference was $\dm 541.5-486.9=54.6$ Wh, which corresponds to an
-average electrical power of 164 W using \eqref{eq:hp-power}.
+estimated average electrical power of 164 W using \eqref{eq:hp-power}.
 
-Using these energies in \eqref{eq:hp-ratios} and~\eqref{eq:hp-eer} gives a
-heating COP of 9.9 and a cooling EER of 8.9 W/W.
+Using these energies in \eqref{eq:hp-ratios} and~\eqref{eq:hp-eer} gives an
+estimated heating COP of 9.9 and an estimated cooling EER of 8.9 W/W.
 
 \begin{figure}[H]
 \centering
@@ -1887,8 +1942,8 @@ the condenser and 14.9 \cel at the evaporator, giving a
 temperature difference of 11.5 K. For these conditions,
 \eqref{eq:carnot-cop} and~\eqref{eq:carnot-eer} give a Carnot COP of 26.1
 and a Carnot EER of 25.1. Using the unrounded values in \eqref{eq:eta-cop}
-and~\eqref{eq:eta-eer} gives a heating quality grade of 0.38 and a
-cooling quality grade of 0.36.
+and~\eqref{eq:eta-eer} gives estimated quality grades of 0.38 for heating and
+0.36 for cooling.
 
 \begin{figure}[H]
 \centering
@@ -1922,10 +1977,11 @@ cooling quality grade of 0.36.
 \label{fig:hp-quality}
 \end{figure}
 
-Judging the efficiency with the quality grade, the heating value of 0.38
-was about 0.07 below the 0.45 assumed for sizing in \eqref{eq:design-cop}.
-As Figure~\ref{fig:hp-quality} shows, however, the heating quality grade
-rose steadily from 0.33 to 0.43 over the interval as the test progressed.
+The estimated heating quality grade averaged 0.38, or 0.07 below
+the value of 0.45 assumed for sizing in \eqref{eq:design-cop}.
+It rose from 0.33 to 0.43 during the test (Figure~\ref{fig:hp-quality}).
+The final value was closer to the design assumption, but the 20-minute
+test did not establish whether the grade would stabilize at that level.
 Because this calculation relies on water temperatures and an indirect
 estimate of electrical input, the result is sensitive to sensor errors.
 
@@ -1935,16 +1991,18 @@ DHW at 60 \cel at the same evaporator temperature of 14.9 \cel, the
 temperature difference would rise to about 45.1 K. According to
 \eqref{eq:carnot-cop}, this reduces the Carnot COP to about 7.4. Assuming
 the same heating quality grade of 0.38 in \eqref{eq:eta-cop} gives an
-estimated COP of about 2.8 at 60 \cel. Higher temperature lifts can also
-reduce the heating capacity. Because the test ran at much lower condenser
-temperatures, the measured COP of 9.9 and heating power of 1.6 kW cannot
-be compared directly with the design values of 2.8 and 1.1 kW.
+estimated COP of about 2.8 at 60 \cel.
 
-Overall, the heat pump's performance is close to the design expectations.
-Although the mean quality grade of 0.38 is slightly below the 0.45 design
-assumption, it climbed to 0.43 by the end of the test and corresponds to
-a COP close to the design value at 60 \cel. Direct electrical metering is
-still needed to confirm this result.
+The estimated COP of 9.9 and the average heating power of 1.6 kW
+at the test temperatures cannot be compared directly with the design
+values of 2.8 and 1.1 kW. The design assumes a higher quality grade of 0.45 and
+a larger temperature lift of 52.5 K (56.5 \cel and 4 \cel,
+\eqref{eq:app-hp-cop-calc}). At this larger temperature difference, the
+Carnot COP falls from 7.4 to 6.28. Both calculations give a COP of
+about 2.8 because the design assumes that the heat pump achieves
+45\% of 6.28, while the estimate at 60 \cel uses 38\% of 7.4. The numerical
+agreement therefore does not verify the design point. Verification requires
+a test at the design temperatures with direct electrical metering.
 
 \subsubsection*{Implications for prototype operation}
 For prototype operation, the most practical limit is how long the heat pump
@@ -2011,10 +2069,11 @@ Over the 20-minute interval, the heat pump extracted 486.9 Wh from the DCW
 circuit (1.5 kW average) and delivered 541.5 Wh to the DHW circuit (1.6 kW
 average), with the condenser outlet near 29 \cel. At the 11.5 K
 temperature difference between condenser (26.4 \cel) and evaporator
-(14.9 \cel), the estimated COP was 9.9 and the EER was 8.9. The mean
-heating quality grade was 0.38 (rising to 0.43 by the end of the test),
-slightly below the 0.45 design assumption, which extrapolates to a COP of
-about 2.8 at 60 \cel. Further measurements with direct electrical metering
+(14.9 \cel), the estimated COP was 9.9 and the estimated EER was 8.9.
+The estimated heating quality grade averaged 0.38 and rose to 0.43
+by the end of the test, below the design assumption of 0.45.
+At an evaporator temperature of 14.9 \cel, extrapolating the mean
+grade of 0.38 to 60 \cel gives an estimated COP of about 2.8. Further measurements with direct electrical metering
 are needed to confirm these values, determine how much heat was stored in
 the boiler and verify whether the heat pump can sustain cooling at a DHW
 supply temperature of 60 \cel.
@@ -2250,7 +2309,7 @@ and~\eqref{eq:method-kvs}; branch layouts are shown in Appendix~\ref{app:drawing
 \end{table}
 
 \AppendixHeading{Insulation thickness}
-For the DN20 hot-water pipe, an insulation conductivity of
+For the hot-water pipe with a \acl{DN} (\acs{DN}) of 20, an insulation conductivity of
 $\lambda=0.036$ W/(m\,K) requires a minimum thickness of 50 mm
 (Table~\ref{tab:method-muken-insulation}); the DCW calculation assumes
 25 mm of insulation.
@@ -2393,6 +2452,8 @@ installed components by circuit.
 \end{table}
 
 \AppendixHeading{Flow and temperature measurements}
+The \acl{FI} (\acs{FI}) labels use \acs{EVAP} for the evaporator,
+\acs{COND} for the condenser and \acs{CIRC} for circulation.
 Table~\ref{tab:heat-transfer-channels} pairs each flow channel with the
 temperature difference used in \eqref{eq:method-calorimetry} (with
 TI\_10 adjusted by $-0.2$ K in the process tests).

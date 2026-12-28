@@ -98,6 +98,52 @@
 \setlength{\cfttabnumwidth}{3em}
 \begin{document}
 
+% -------------------- COVER --------------------
+% Both title pages reset the page counter. Start PDF page anchors with the front matter.
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\setlength{\parskip}{0pt}
+\raggedright\sffamily
+\newcommand{\AccessBox}[1]{%
+    \tikz[baseline={([yshift=-0.5ex]current bounding box.center)}]{%
+        \draw (0,0) rectangle (3.5mm,3.5mm);
+        #1%
+    }\hspace{1mm}%
+}
+
+\includegraphics[width=56mm]{media/hslu-logo.png}\par
+\vspace{5mm}
+\hfill\begin{minipage}{0.52\linewidth}
+    \raggedright\fontsize{9}{12}\selectfont
+    Coding of the Thesis\\
+    \AccessBox{\draw (0,0) -- (3.5mm,3.5mm) (0,3.5mm) -- (3.5mm,0);}%
+    Access only possible after consultation of the author\\
+    \AccessBox{}Confidential: Access not possible
+\end{minipage}\par
+
+\vspace{32mm}
+\bfseries
+{\fontsize{24}{29}\selectfont
+    \ReportType\par
+    \vspace{20mm}
+    \ThesisTitle\par
+}
+
+\vspace{24mm}
+\fontsize{10}{13}\selectfont
+\AuthorName\par
+
+\vspace{23mm}
+\SchoolName\par
+\DegreeName\par
+
+\vfill
+\ReportPlace\par
+\ReportDate\par
+\vspace*{18mm}
+\end{titlepage}
+
 % -------------------- TITLE PAGE --------------------
 \begin{titlepage}
 \thispagestyle{empty}
@@ -151,6 +197,8 @@
 \vspace{3mm}
 {\small\itshape \ReportPlace\hfill\mbox{\ReportDate}\par}
 \end{titlepage}
+
+\hypersetup{pageanchor=true}
 
 % -------------------- FRONT MATTER --------------------
 \pagenumbering{roman}

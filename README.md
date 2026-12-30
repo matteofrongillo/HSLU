@@ -84,7 +84,7 @@
 | :--- | :--- |
 | [Chemistry](./5.%20Semester/Chemistry) | [PinCH Analysis](./5.%20Semester/PinCH%20analysis) |
 | [Corporate Ethics](./5.%20Semester/Corporate%20Ethics) | [Thermo and Fluid Dynamics Simulation](./5.%20Semester/THFL%2BSIM) |
-| [Waste Management](./5.%20Semester/Waste%20Management) | |
+| [PAIND](./5.%20Semester/Industrial%20Project) | [Waste Management](./5.%20Semester/Waste%20Management) |
 
 **[Open the complete Semester 5 folder →](./5.%20Semester)**
 

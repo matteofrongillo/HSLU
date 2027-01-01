@@ -315,12 +315,13 @@ the cold-water system can be kept below a fixed temperature threshold.
 
 \subsection*{Research questions}
 To characterize the laboratory test rig efficiently, this study
-addresses four research questions:
+addresses five research questions:
 \begin{enumerate}
     \item What are the rates of heat gain in the DCW circuit and heat loss in the DHW circuit of the laboratory rig, in watts, under the measured test conditions?
     \item How much additional DCW heating power and DHW cooling power, in watts, does the laboratory rig need to reproduce the reference building's thermal loads?
     \item By what percentage do the measured outputs of the DCW heater and the cooling network \acl{HEX} (\acs{HEX}) differ from the power required by the energy balance at the same operating conditions?
     \item For each process, what is the difference in Wh between the change in stored energy of each subsystem and the net heat transferred to it, and what is the measurement uncertainty of that difference?
+    \item What are the estimated COP, EER and corresponding quality grades of the heat pump under the measured operating conditions?
 \end{enumerate}
 
 \subsection*{Overall aim and objectives}
@@ -332,6 +333,7 @@ for prototype development by R. Nussbaum AG.
     \item Characterize heat exchange with the surroundings and heat supplied by the pumps.
     \item Calculate the additional loads required to represent the reference building.
     \item Compare state and process calculations and identify which energy transfers can be verified independently.
+    \item Evaluate the heat pump performance by estimating the COP, EER and corresponding quality grades from the measured heat transfer rates.
 \end{enumerate}
 
 \subsection*{Experimental scope and test program}
@@ -557,13 +559,13 @@ balances.
 \begin{figure}[H]
     \centering
     \includegraphics[trim=17bp 45bp 378bp 242bp,clip,width=\linewidth]{media/261228_Nussbaum-setup.pdf}
-    \caption{Laboratory rig PI\&D showing the DCW and DHW circuits and their connection to the heat pump.}
+    \caption[Laboratory rig PI\&D with the DCW and DHW circuits and heat pump]{Laboratory rig PI\&D showing the DCW and DHW circuits and their connection to the heat pump.}
     \label{fig:rig-pid}
 \end{figure}
 
 \subsection{Component and instrument labels}
 \label{sec:rig-labels}
-The labels identify each \acl{TI} (\acs{TI}), \acl{AI} (\acs{AI}),
+The labels identify each \acl{TI} (\acs{TI}), analog input (\acs{AI}),
 \acl{AO} (\acs{AO}) and \acl{DO} (\acs{DO}).
 \begin{table}[H]
 \centering
@@ -853,7 +855,7 @@ to match the reference building's DCW heat gain and DHW heat loss.
 \begin{gather}
     P_{\mathrm{heater}}=\max\{0,\,kA_{b,c}(T_b-T_c)-kA_c(\overline T_{\mathrm{amb}}-T_c)-\dot Q_{\mathrm{pumps},c}\} \label{eq:heater-load} \\
     \dot Q_{\mathrm{HEX}}=\max\{0,\,kA_{b,h}(T_h-T_b)-kA_h(T_h-\overline T_{\mathrm{amb}})+\dot Q_{\mathrm{pumps},h}\} \label{eq:hex-load} \\
-    \dot m_{\mathrm{HEX}}=\frac{\dot Q_{\mathrm{HEX}}}{c_{p,\mathrm{cool}}\,\Delta T_{\mathrm{HEX}}} \label{eq:hex-mass-flow}
+    \dot m_{\mathrm{HEX}}=\frac{\dot Q_{\mathrm{HEX}}}{c_{p,\mathrm{cool}}\,\Delta T_{\mathrm{HEX,cool}}} \label{eq:hex-mass-flow}
 \end{gather}
 Here, $kA_{b,c}$ and $kA_{b,h}$ are the reference building thermal
 conductances, and the building ambient temperature $T_b$ is assumed to be 21 \cel
@@ -1031,7 +1033,9 @@ uses the current DHW temperature to determine how much heat the cooling HEX must
 
 Both calculations use the thermal conductances and pump heat inputs
 determined during thermal characterization. Equation~\eqref{eq:hex-mass-flow}
-gives the cooling water flow rate required by the HEX.
+gives the required cooling water mass flow rate, where
+$\Delta T_{\mathrm{HEX,cool}}$ is the temperature rise of the
+cooling water across the HEX.
 
 \subsubsection{State vs. process calculations}
 \label{sec:state-process-calculations}
@@ -1290,7 +1294,7 @@ supply heat to the water.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{media/paind-circulation.pdf}
-\caption{Mean DCW and DHW temperatures (top) and raw TI\_60 readings (bottom). The dotted lines mark the mean ambient temperature of 21.2 \cel.}
+\caption[Mean DCW and DHW temperatures and ambient temperature readings]{Mean DCW and DHW temperatures (top) and raw TI\_60 readings (bottom). The dotted lines mark the mean ambient temperature of 21.2 \cel.}
 \label{fig:circulation}
 \end{figure}
 
@@ -1343,7 +1347,7 @@ in~\eqref{eq:circulation-regression}.
 
 \begin{table}[H]
 \centering
-\caption{Thermal conductance estimates used for the stability check and the energy balances.}
+\caption[Thermal conductance estimates for stability checks and energy balances]{Thermal conductance estimates used for the stability check and the energy balances.}
 \label{tab:ka-comparison}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
@@ -1617,7 +1621,7 @@ directly to the tank without recirculating through the condenser.
 \centering
 \captionsetup{skip=4pt}
 \includegraphics[width=\linewidth]{media/paind-hp.pdf}
-\caption{Heating and cooling power. Shading marks the 20-minute analysis interval.}
+\caption[Heating and cooling power during the state and process HP test]{Heating and cooling power. Shading marks the 20-minute analysis interval.}
 \label{fig:hp}
 \end{figure}
 \endgroup
@@ -1804,7 +1808,7 @@ they cannot establish which probe was accurate.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{media/paind-dhw-balance.pdf}
-\caption{DHW energy balance during the state and process HP test and the DHW cooling test.}
+\caption[DHW energy balance during the state and process HP and cooling tests]{DHW energy balance during the state and process HP test and the DHW cooling test.}
 \label{fig:dhw-balance}
 \end{figure}
 
@@ -1930,7 +1934,7 @@ powers decreased slightly over the 10-minute interval.
 \centering
 \captionsetup{skip=4pt}
 \includegraphics[width=\linewidth]{media/paind-cop-hp.pdf}
-\caption{Heating and cooling power during the COP HP test. Shading marks the 10-minute analysis interval.}
+\caption[Heating and cooling power during the COP HP test]{Heating and cooling power during the COP HP test. Shading marks the 10-minute analysis interval.}
 \label{fig:cop-hp}
 \end{figure}
 \endgroup
@@ -1947,7 +1951,7 @@ the 2 K assumed for sizing.
 \centering
 \captionsetup{skip=4pt}
 \includegraphics[width=\linewidth]{media/paind-cop-evap-temp.pdf}
-\caption{Evaporator inlet and outlet temperatures and temperature drop during the COP HP test. Shading marks the interval from 900 to 1'500 s.}
+\caption[Evaporator temperatures and temperature drop during the COP HP test]{Evaporator inlet and outlet temperatures and temperature drop during the COP HP test. Shading marks the interval from 900 to 1'500 s.}
 \label{fig:cop-evap-temp}
 \end{figure}
 \endgroup
@@ -2021,7 +2025,7 @@ the 3 K assumed for sizing.
 \centering
 \captionsetup{skip=4pt}
 \includegraphics[width=\linewidth]{media/paind-cop-cond-temp.pdf}
-\caption{Condenser inlet and outlet temperatures and temperature rise during the COP HP test. Shading marks the interval from 900 to 1'500 s.}
+\caption[Condenser temperatures and temperature rise during the COP HP test]{Condenser inlet and outlet temperatures and temperature rise during the COP HP test. Shading marks the interval from 900 to 1'500 s.}
 \label{fig:cop-cond-temp}
 \end{figure}
 \endgroup
@@ -2923,13 +2927,14 @@ E_{\mathrm{heater,nom}} = \frac{400\times1\text{\textquotesingle}140.9}{3\text{\
 Linear fits to the power curves over 72'000--73'200 s gave the slopes of
 $-12.6$ W/min (evaporator) and $-11.5$ W/min (condenser) reported in
 Section~\ref{sec:results-hp-recovery}. For the cooling HEX at 350 W and
-7.5 L/min, rearranging \eqref{eq:method-calorimetry} gives the mean
-temperature drop in \eqref{eq:app-hex-dt} (0.7 K), while integrating over
+7.5 L/min, rearranging \eqref{eq:method-calorimetry} gives a mean
+DHW temperature drop $\Delta T_{\mathrm{HEX,DHW}}$ of 0.7 K
+\eqref{eq:app-hex-dt}, while integrating over
 16'000--71'320 s with the cooling valve closed gave the 46 W residual
 reading:
 \begin{equation}
 \label{eq:app-hex-dt}
-\Delta T_{\mathrm{HEX}}=\frac{\overline{\dot Q}_{\mathrm{HEX}}}{\rho c_p\overline{\dot V}_{\mathrm{CIRC}}}
+\Delta T_{\mathrm{HEX,DHW}}=\frac{\overline{\dot Q}_{\mathrm{HEX}}}{\rho c_p\overline{\dot V}_{\mathrm{CIRC}}}
 \simeq\frac{350}{984.8\times4\text{\textquotesingle}183.4\times(7.5/60\text{\textquotesingle}000)}
 \simeq 0.68\,\mathrm{K}.
 \end{equation}

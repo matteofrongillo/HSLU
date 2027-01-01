@@ -1,24 +1,27 @@
 \clearpage
 \markboth{Nomenclature}{}
 \FrontMatterHeading{Nomenclature}
-\vspace{1.5mm}
+\vspace{-2mm}
 \par\noindent
-{\fontsize{9.5}{11.25}\selectfont
+{\fontsize{9}{10.2}\selectfont
 \begin{tblr}{
   width=\linewidth,
-  colspec={Q[l,m,wd=26mm] Q[l,m,wd=22mm] X[l,m]},
-  colsep=1.5mm, rowsep=0.55mm,
-  hline{1,Z}={0.8pt}, hline{2}={0.4pt},
-  row{1}={font=\bfseries},
+  colspec={Q[l,m,wd=24mm] Q[l,m,wd=32mm] X[l,m]},
+  colsep=1.5mm, rowsep=0.23mm,
+  row{2,19,37}={belowsep=0.45mm},
+  row{19,37}={abovesep=1.1mm},
+  row{1}={font=\bfseries,abovesep=0pt,belowsep=1.8mm},
 }
 Symbol & Unit & Description \\
+\SetCell[c=3]{l}\textbf{Energy balances and heat pump performance} & & \\
 $\dot Q$ & [W] & Heat transfer rate \\
 $\dot Q_{\mathrm{pumps}}$ & [W] & Pump heat input to the water \\
 $\dot Q_{\mathrm{HEX}}$ & [W] & Heat extraction rate at the cooling network HEX \\
 $P_{\mathrm{heater}}$ & [W] & Heater power \\
-$P_{\mathrm{el}}$, $\widehat{P}_{\mathrm{el}}$ & [W] & Electrical power input (estimated when hatted) \\
-$P_{\mathrm{net}}$ & [W] & Net power from the circuit energy balance \\
-$P_{\mathrm{real}}$ & [W] & Real device power from direct measurements \\
+$P_{\mathrm{el}}$, $\widehat{P}_{\mathrm{el}}$ & [W] & Electrical power input and its estimated value, respectively \\
+$P_{\mathrm{net}}$ & [W] & Device power required by the circuit energy balance \\
+$P_{\mathrm{real}}$ & [W] & Device power from measured flow rate and temperature difference \\
+$\delta_P$ & [\%] & Relative deviation of measured power from the balance estimate \\
 $E_{\mathrm{amb}}$ & [J, Wh] & Energy exchanged with the surroundings \\
 $E_{\mathrm{net}}$ & [J, Wh] & Net heat transferred to a circuit \\
 $\Delta U$ & [J, Wh] & Change in stored internal thermal energy \\
@@ -27,22 +30,28 @@ $\widehat{\mathrm{EER}}$ & [W/W] & Estimated cooling energy efficiency ratio \\
 $\mathrm{COP}_{\mathrm{Carnot}}$ & [W/W] & Ideal Carnot coefficient of performance \\
 $\mathrm{EER}_{\mathrm{Carnot}}$ & [W/W] & Ideal Carnot energy efficiency ratio \\
 $\eta_{\mathrm{COP}}$, $\eta_{\mathrm{EER}}$ & [--] & Heating and cooling quality grades \\
+\SetCell[c=3]{l}\textbf{Thermal characterization and heat transfer} & & \\
 $c_p$ & [J/(kg\,K)] & Specific heat capacity of water at constant pressure \\
 $m$ & [kg] & Mass of water \\
 $m c_p$ & [J/K] & Heat capacity of the water in a circuit \\
 $kA$ & [W/K] & Thermal conductance between a circuit and its surroundings \\
-$kA_{b,c}$ & [W/K] & Effective DCW thermal conductance of the reference building \\
-$kA_{b,h}$ & [W/K] & Effective DHW thermal conductance of the reference building \\
-$R_{kA}$ & [\%] & Relative range of cumulative $kA$ estimates \\
-$\lambda_{\mathrm{ins}}$ & [W/(m\,K)] & Thermal conductivity of pipe insulation \\
-$T$ & [°C] & Water temperature \\
+$kA_{b,c}$, $kA_{b,h}$ & [W/K] & Reference building conductances for DCW and DHW, respectively \\
+$R_{kA}$ & [\%] & Relative range of cumulative thermal conductance estimates \\
+$R^2$ & [--] & Coefficient of determination of the linear regression \\
+$N$ & [--] & Number of cumulative fits used for the stability check \\
+$\lambda$ & [W/(m\,K)] & Thermal conductivity of pipe insulation \\
+$\dot q'$ & [W/m] & Heat transfer rate per unit pipe length \\
+$T$ & [°C, K] & Water temperature in °C or absolute temperature in K \\
 $\overline T_{\mathrm{amb}}$ & [°C] & Mean ambient temperature \\
 $T_\infty$ & [°C] & Equilibrium water temperature \\
 $\Delta T$ & [K] & Temperature difference \\
 $t$ & [s] & Time \\
+$\Delta t$ & [s] & Duration of the measurement interval \\
 $\tau$ & [s] & Thermal time constant \\
+\SetCell[c=3]{l}\textbf{Hydraulics and pipe geometry} & & \\
 $V$ & [m$^3$] & Water volume \\
-$\dot V$ & [m$^3$/s] & Volumetric flow rate \\
+$\dot V$ & [m$^3$/s, L/min, m$^3$/h] & Volumetric flow rate \\
+$\dot m$ & [kg/s] & Mass flow rate \\
 $Q_T$ & [L/s] & Connected (total) flow rate \\
 $Q_D$ & [L/s] & Probable peak (design) flow rate \\
 $f_s$ & [--] & Simultaneity factor \\
@@ -50,12 +59,15 @@ $n$ & [--] & Number of loading units \\
 $\rho$ & [kg/m$^3$] & Density of water \\
 $\mu$ & [Pa\,s] & Dynamic viscosity of water \\
 $v$ & [m/s] & Mean flow velocity \\
-$d_i$ & [m] & Internal pipe diameter \\
+$A$ & [m$^2$] & Internal pipe cross-sectional area \\
+$d_i$ & [m, mm] & Internal pipe diameter \\
+$r_{\mathrm{o}}$, $r_{\mathrm{ins}}$ & [m, mm] & Outer radii of the pipe and insulation, respectively \\
 $L$ & [m] & Pipe length \\
 $\varepsilon$ & [m] & Absolute pipe roughness \\
 $\mathrm{Re}$ & [--] & Reynolds number \\
 $f$ & [--] & Darcy friction factor \\
 $\zeta$ & [--] & Local loss coefficient \\
 $R$ & [Pa/m] & Frictional pressure loss per unit pipe length \\
-$\Delta p$ & [Pa] & Pressure loss \\
+$\Delta p$ & [Pa, mbar] & Pressure loss \\
+$K_{\mathrm{v}}$, $K_{\mathrm{vs}}$ & [m$^3$/h] & Valve flow coefficients at the operating position and at full opening \\
 \end{tblr}}

@@ -320,7 +320,7 @@ addresses five research questions:
     \item What are the rates of heat gain in the DCW circuit and heat loss in the DHW circuit of the laboratory rig, in watts, under the measured test conditions?
     \item How much additional DCW heating power and DHW cooling power, in watts, does the laboratory rig need to reproduce the reference building's thermal loads?
     \item By what percentage do the measured outputs of the DCW heater and the cooling network \acl{HEX} (\acs{HEX}) differ from the power required by the energy balance at the same operating conditions?
-    \item For each process, what is the difference in Wh between the change in stored energy of each subsystem and the net heat transferred to it, and what is the measurement uncertainty of that difference?
+    \item For each process, what are the absolute [Wh] and relative [\%] differences between the change in stored energy and the net heat transferred to each circuit?
     \item What are the estimated COP, EER and corresponding quality grades of the heat pump under the measured operating conditions?
 \end{enumerate}
 
@@ -438,7 +438,7 @@ on microbiological experiments with
 \textit{Pseudomonas aeruginosa}~\autocite[Chapter~6]{degenKunz2025Energie}.
 They recommended improving the rig’s representation of the reference building before
 conducting field tests. These results constitute the basis for the thermal
-characterization and the tests under variable water demand of the present project.
+characterization of the present rig. The tests analyzed here were conducted with both taps closed.
 
 \subsection*{Previous work by Eichelberger and Paganini}
 Eichelberger and Paganini looked at a reference building with eight
@@ -636,9 +636,9 @@ estimated daily demand from 1'552 to about
 1'242 L~\autocite[p.~11]{eichelbergerPaganini2026Hydraulische}.
 
 \subsubsection*{Design assumptions for the present project}
-This project adopted the same eight-apartment building. For the
-thermal calculations, a single mean ambient temperature of 21 \cel
-was assumed in both the service shafts and the basement. Direct heat
+This project adopted the same eight-apartment building. For consistency across the pipe heat gain and loss calculations,
+the same ambient temperature of 21 \cel was assumed in the service
+shafts and the basement. Direct heat
 transfer between pipes was neglected.
 
 The laboratory rig simulates two tapping points, with
@@ -758,8 +758,9 @@ rounded up to a design cooling capacity of 800 W. The extra heating and
 cooling needed depend on how much heat the rig gains from or loses to its
 surroundings and how much heat the pumps add to the water.
 
-For sizing, the evaporator was assumed to cool 50 kg of water by 5 K
-in one hour while also removing the 365 W of heat entering through
+A cooling time of one hour was selected as an engineering assumption
+for sizing the evaporator. During this hour, the evaporator must cool
+50 kg of water by 5 K while extracting the 365 W entering through
 the DCW pipes. Equation~\eqref{eq:evap-sizing} gives the required
 mean cooling power by adding the DCW heat gain to the power needed
 to cool the water.
@@ -770,8 +771,8 @@ to cool the water.
 \end{equation}
 
 The heat pump's quality grade is the ratio of the heating \acs{COP}
-to the Carnot COP. The assumed quality grade of 0.45 gives a design
-heating COP of 2.8. At 700 W of cooling power, the estimated
+to the Carnot COP. A quality grade of 0.45 was selected as an engineering
+assumption for preliminary sizing, giving a design heating COP of 2.8. At 700 W of cooling power, the estimated
 electrical input is 384 W, giving a condenser heat output of
 approximately 1.1 kW.
 The design calculation uses the Carnot COP from
@@ -849,9 +850,10 @@ A NI cDAQ-9184 chassis houses four modules:
 A Waveshare module switches the pumps, heat pump, heaters, and tap valves
 on and off.
 
-The controllers adjust the DCW heater power~\eqref{eq:heater-load}
-and the cooling valve opening~\eqref{eq:hex-mass-flow}
-to match the reference building's DCW heat gain and DHW heat loss.
+To simulate the thermal loads of the reference building, the controllers
+adjust the DCW heater power and the cooling network valve opening.
+Equations~\eqref{eq:heater-load} and~\eqref{eq:hex-load} give the target
+heating and cooling powers, respectively.
 \begin{gather}
     P_{\mathrm{heater}}=\max\{0,\,kA_{b,c}(T_b-T_c)-kA_c(\overline T_{\mathrm{amb}}-T_c)-\dot Q_{\mathrm{pumps},c}\} \label{eq:heater-load} \\
     \dot Q_{\mathrm{HEX}}=\max\{0,\,kA_{b,h}(T_h-T_b)-kA_h(T_h-\overline T_{\mathrm{amb}})+\dot Q_{\mathrm{pumps},h}\} \label{eq:hex-load} \\
@@ -860,8 +862,8 @@ to match the reference building's DCW heat gain and DHW heat loss.
 Here, $kA_{b,c}$ and $kA_{b,h}$ are the reference building thermal
 conductances, and the building ambient temperature $T_b$ is assumed to be 21 \cel
 (Appendix~\ref{app:technical}, \hyperlink{app-building-loads}{Additional heating and cooling requirements}).
-Equation~\eqref{eq:hex-load} gives the cooling power required to
-reproduce the reference building's DHW heat loss.
+Equation~\eqref{eq:hex-mass-flow} converts the target cooling power
+into the required cooling network mass flow rate.
 
 \subsection{Experimental campaign}
 \label{sec:measurement-procedure}
@@ -1134,17 +1136,16 @@ difference is
 Both heating and cooling powers are expressed as positive magnitudes.
 
 \pph{400 W heater}
-The file \texttt{20261207\_state-and-process-2.txt} contains both the
-heater test and the state and process HP test. During the heater test, the heat pump
-was off. The DCW circuit was assumed to contain 55 L of water.
-Based on the measured flow rate, the time required for the water to
-complete one loop through the DCW circuit was calculated to be 3.2 minutes
-on average. It was then decided to circulate the water 10 times, for a
-total of about 32 minutes. The heater actually ran for about 37 minutes. The first two loops were excluded to allow the heating power
-to stabilize, and the last two planned loops were excluded to leave a
-margin before the heater was switched off. The measurement interval
-used for the energy balance covered loops 3 through 8, providing a total
-of 19 minutes of useful data.
+During the heater test, the heat pump
+was off. The DCW distribution loop contained 56.2 L of water,
+while the total volume including the evaporator branch was 60.1 L
+(Appendix~\ref{app:checks}, Table~\ref{tab:capacity-volumes}).
+At a mean distribution flow of 17.35 L/min, one circulation of the
+distribution volume took about 3.2 minutes. The heater ran for about
+37 minutes. The analysis began 6.3 minutes after switch-on to allow
+the heating power to stabilize and ended about 12 minutes before
+switch-off. The selected 19-minute interval therefore covered
+approximately six circulations of the distribution volume.
 
 \pph{Cooling HEX}
 During the DHW cooling test, the heat pump and heaters were off.
@@ -1291,12 +1292,16 @@ are 24.0 \cel for DCW and 25.9 \cel for DHW. Both temperatures exceed
 the mean ambient temperature because the circulation pumps continuously
 supply heat to the water.
 
+\begingroup
+\setlength{\intextsep}{5pt}
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{media/paind-circulation.pdf}
+\captionsetup{skip=4pt}
+\includegraphics[width=\linewidth,trim=0 15bp 0 6bp,clip]{media/paind-circulation.pdf}
 \caption[Mean DCW and DHW temperatures and ambient temperature readings]{Mean DCW and DHW temperatures (top) and raw TI\_60 readings (bottom). The dotted lines mark the mean ambient temperature of 21.2 \cel.}
 \label{fig:circulation}
 \end{figure}
+\endgroup
 
 Figure~\ref{fig:ka} shows how the estimates of $kA$ changed as more
 measurements became available. The plotted $kA$ values are calculated
@@ -1315,7 +1320,8 @@ the dashed lines show the mean estimates over the selected interval.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{media/paind-ka.pdf}
+\captionsetup{skip=4pt}
+\includegraphics[width=\linewidth,trim=0 20bp 0 0,clip]{media/paind-ka.pdf}
 \caption[Estimated thermal conductance of the DCW and DHW circuits]{Estimated thermal conductance over time (left) and a closer look at the final 12 hours (right). The dashed lines show the mean values used to calculate the relative range of each estimate.}
 \label{fig:ka}
 \end{figure}
@@ -1461,7 +1467,7 @@ gives the following functions:
 \begin{aligned}
 P_{\mathrm{heater}}(T_c)
   &= \max\{0,\,21.447(21-T_c)-9.025(21.24-T_c)-24.78\},\\
-P_{\mathrm{heater, max}}(4\ ^\circ\text{C})
+P_{\mathrm{heater}}(4\ ^\circ\text{C})
   &\approx 365-156-25 = 184\,\mathrm{W}.
 \end{aligned}
 \end{equation}
@@ -1475,12 +1481,16 @@ heat to reproduce the building's heat loss of 777 W.
 \begin{aligned}
 \dot Q_{\mathrm{HEX}}(T_h)
   &= \max\{0,\,19.918(T_h-21)-21.383(T_h-21.24)+99.40\},\\
-\dot Q_{\mathrm{HEX,max}}(60\ ^\circ\text{C})
+\dot Q_{\mathrm{HEX}}(60\ ^\circ\text{C})
   &\approx 777-829+99 = 47\,\mathrm{W}.
 \end{aligned}
 \end{equation}
+
 For an assumed 5 K rise in cooling water temperature, the required
 flow on the cooling network side of the HEX is about 0.14 L/min.
+With $kA_h$ held constant, a pump heat input of 70 W instead of 99.4 W
+would reduce the estimated additional cooling requirement from 47 W
+to about 18 W.
 \endgroup
 
 Table~\ref{tab:design-heat-balance} summarizes these heat balances at
@@ -1520,7 +1530,7 @@ in Appendix~\ref{app:checks} under \textit{Water properties and integration of h
 
 \subsubsection{Heating the DCW circuit with the 400 W heater}
 
-Over loops 3 to 8 of the heating test, applying
+Over the selected 19 minutes of the heating test, applying
 \eqref{eq:method-calorimetry} to the measured flow rate and temperature
 rise across the heater gave a mean heating power of 384 W.
 The water therefore received 121.7 Wh from the heater, 4.0\% less
@@ -1539,12 +1549,8 @@ The relative difference calculated using \eqref{eq:mismatch} was 1.4\%.
 Using the nominal heater power instead increased this difference to 2.9\%
 (Table~\ref{tab:dcw}).
 
-Overall, these results show good data quality. The 1.4\% difference between
-the measured heat transfer and the stored energy change indicates that the
-flow rate and temperature sensors captured the heating process consistently.
-Using the measured heater power instead of the nominal 400 W halved the
-mismatch from 2.9\% to 1.4\%, which suggests that the measured 384 W reflects
-what the heater actually delivered, not a measurement error. The 5.9 Wh loss
+The balance therefore uses the measured 384 W to represent the heat
+supplied to the water under the test conditions. The 5.9 Wh loss
 measured across the evaporator corresponds to about 5\% of the heater
 input and is therefore small, though not negligible for closing the balance
 at this accuracy.
@@ -1590,8 +1596,7 @@ $\dm \Delta U_h=-1.13$ kWh. The loss exceeded the net heat
 extracted by 5.6\%, as calculated using \eqref{eq:mismatch}.
 
 Compared with the DCW heater test, this energy balance agrees less closely
-(5.6\% vs.\ 1.4\%), but the data is still reliable enough to assess how much
-heat the HEX removes. Because 350 W at 7.5 L/min causes a temperature drop of
+(5.6\% vs.\ 1.4\%). Because 350 W at 7.5 L/min causes a temperature drop of
 only 0.7 K, even a small error in the temperature sensors noticeably affects
 the calculated cooling power. Together with the missing flow measurement on
 the cooling side, this makes it harder to double-check the exact HEX output.
@@ -1706,7 +1711,7 @@ calculated using \eqref{eq:mean-dhw} rose from 25.4 to 26.8 \cel
 Applying \eqref{eq:method-calorimetry} and integrating over time with
 \eqref{eq:heat-integration}, the condenser supplied 541.5 Wh to the DHW
 circuit. After accounting for the circulation pumps ($+33.1$ Wh), losses to
-the environment ($-36.0$ Wh) and heat extraction through the cooling HEX
+the environment ($-36.0$ Wh) and the measured transfer across the cooling HEX
 ($-19.3$ Wh), the DHW balance in \eqref{eq:balances-h} gave a net heat
 input of $\dm E_{h,\mathrm{net}}=519.3$ Wh. Calculated from the unrounded
 temperatures, the increase in stored energy was $\dm \Delta U_h=546.3$ Wh,
@@ -1731,25 +1736,31 @@ and increased the temperature rise by about 45\% according to
 4.7 K to 4.1 K because the inlet temperature slowly climbed as the storage
 tank warmed, while the outlet stayed near 29 \cel.
 
-The remaining terms are small compared with the condenser input: pump heat
-accounts for about 6\%, ambient losses for about 7\% and the cooling HEX for
-about 4\%. Although the pump gain and ambient loss largely cancel each other,
-all three terms are kept for a complete balance. The resulting 5.2\%
-difference is close to the 5.6\% found in the cooling HEX test, so the data
-is usable, though the agreement is weaker than in the DCW heater test (1.4\%).
+The pump heat input and environmental loss largely cancel each other.
+The fitted $kA_h$ already includes passive heat losses from the exposed
+surfaces of the cooling HEX, so no separate HEX conductance was used.
+The balance retains the 19.3 Wh indicated by the DHW flow and temperature
+drop across the HEX. With the cooling valve closed, the measurements
+cannot establish how much of this reading overlaps with the environmental
+loss already included in the balance. The resulting 5.2\%
+difference is close to the 5.6\% found in the cooling HEX test
+and exceeds the mismatch in the DCW heater test (1.4\%).
 
 \subsubsection{Comparison of energy balances across tests}
 Table~\ref{tab:dhw-balance} summarizes the energy-balance terms for both
 DHW tests.
+\begingroup
+\setlength{\intextsep}{5pt}
 \begin{table}[H]
 \centering
+\captionsetup{skip=4pt}
 \caption[State and process calculations for the DHW circuit]{State and process calculations for the DHW circuit.}
 \label{tab:dhw-balance}
 \fontsize{9.5}{11.25}\selectfont
   \begin{tblr}{
     width=\linewidth,
     colspec={X[l,m] Q[c,m,wd=30mm] Q[c,m,wd=36mm]},
-    colsep=1.25mm, rowsep=2.3mm,
+    colsep=1.25mm, rowsep=1.9mm,
     hline{1,9}={0.8pt}, hline{2}={0.4pt},
     hline{3-5,7-8}={dotted,0.4pt},
     hline{6}={1}{-}{solid,0.4pt},
@@ -1765,7 +1776,9 @@ DHW tests.
     Relative difference & 5.21\% & 5.57\% \\
   \end{tblr}
 \end{table}
+\endgroup
 
+\newpage
 Figures~\ref{fig:balance} and~\ref{fig:dhw-balance} show the change in stored energy
 and net heat transfer over time for the DCW and DHW energy balances in \eqref{eq:balances-c}
 and~\eqref{eq:balances-h}, respectively.
@@ -1915,11 +1928,14 @@ power (which is larger than the circuit's net energy change divided by the
 test duration, especially on the DHW side where pump heat offsets part of
 the HEX cooling).
 
-Overall, both differences are small enough to trust the measured device
-outputs. The closer result for the heater confirms that its measurements
-are reliable, while the larger gap for the cooling HEX is consistent with
-its small temperature drop (0.7 K) and the missing flow measurement on the
-cooling side.
+The measured powers were used in both circuit balances because they
+represent the operating conditions during each test. The DHW cooled
+by only 0.7 K as it passed through the HEX. At the measured flow rate,
+an error of just 0.03 K in this temperature drop would change the
+calculated cooling power by about 15 W, enough to explain the larger
+mismatch. Since the cooling water flow rate was not measured, the heat
+gained by the cooling water could not be compared with the heat
+extracted from the DHW.
 
 \subsection{COP and EER}
 \subsubsection*{COP HP test}
@@ -2251,8 +2267,7 @@ transferred during DCW heating, when the two values differed by
 In the DHW circuit, the difference was 27.1 Wh (5.2\%) during the
 state and process HP test and 59.4 Wh (5.6\%) during cooling.
 
-Although the measurement uncertainty of these differences remains
-undetermined, the DCW balance is sensitive to the offset in TI\_10,
+The DCW mismatch is sensitive to the offset in TI\_10,
 while stratification in the DHW tank may affect the estimated change
 in stored energy. In addition, the lack of a flow measurement on the
 cooling network side of the HEX prevented an independent check of
@@ -2285,31 +2300,52 @@ external cooling when the tank is hot and hot-water demand is low.
 \subsection*{DHW circulation and condenser return}
 The DHW circulation circuit should draw water from the top of the DHW storage tank
 so that it draws from the warmest layer when the tank is stratified.
-Water leaving the condenser should return to the tank through the connection
-currently used by the DHW expansion vessel. The expansion vessel should
-then be connected at the top of the tank.
+Water leaving the condenser should return halfway up the tank through
+the connection currently used by the DHW expansion vessel. The expansion
+vessel should then be connected at the top of the tank.
+
+If the returning water is warmer than the water at mid-height, it will
+tend to rise. Heat could then spread from the middle of the tank upwards,
+forming a hot upper layer while the water below remains cooler.
+Limiting mixing at the inlet could help maintain a distinct thermocline,
+the transition zone between the hot and cool layers. The return flow
+could be varied during testing to see how it affects the position and
+thickness of this zone.
 
 \subsection*{Thermal characterization of the boiler}
 During the state and process HP test, the readings at positions 3 and 4
 (TI\_50 and TI\_51) rose from 23.9 to 26.4 \cel and from 24.0
 to 26.2 \cel, respectively. During cooling, they fell from 24.7
-to 21.8 \cel and from 24.9 to 22.0 \cel. Additional probes at
-the very bottom and top of the boiler would measure the temperatures
-at both ends. The temperature distribution between them would
-still depend on stratification.
-Measuring the water temperature at several heights
-during heating and cooling would show how stratification develops.
-The change in stored energy could then be calculated for each layer
-using its water volume and temperature change. Summing these values
-would give an estimate for the entire boiler that could be compared
-with the current DHW energy balance.
+to 21.8 \cel and from 24.9 to 22.0 \cel. The small differences between
+these two readings alone do not show whether a hotter layer formed
+above the probes or cooler water remained below them.
+
+Adding temperature probes at the highest and lowest points inside the
+tank would make it easier to characterize the boiler. Together with
+TI\_50 and TI\_51, these probes would give a temperature profile at
+four heights. The steepest temperature gradient would indicate the
+approximate location of the thermocline and help track its movement
+during heating and cooling.
+
+Two additional probes should measure the temperature of the water
+drawn from the top of the tank for DHW circulation and of the fresh
+water entering at the bottom. When the tank is stratified, the upper
+outlet draws from the warmest layer. During a draw-off, the inlet
+probe would measure the temperature of the incoming fresh water,
+which is typically the coolest water entering the tank.
+
+Using the four internal probes, the change in stored energy could be
+calculated for each layer using its water volume and temperature
+change. Summing these values would give an estimate for the entire
+boiler that could be compared with the energy balance.
 
 \subsection*{DHW expansion vessel}
 The pressure in the DHW circuit rose as the water temperature increased.
-Based on the sizing calculation for approximately 350 L of water in
-the DHW circuit, the existing 8 L IMI Pneumatex Aquapresso expansion
-vessel should be replaced with one of at least 11 L suitable for a
-3 bar system. The pressure should then be checked over a complete
+For a 3 bar safety valve setting, the calculated expansion
+volume of 6.205 L and pressure factor of 1.762 give a nominal vessel
+volume of 10.93 L. Based on this calculation, the existing 8 L IMI
+Pneumatex Aquapresso should be replaced with a vessel of at least
+11 L. The pressure should then be checked over a complete
 heating cycle to verify that it remains within the intended range.
 
 \subsection*{Temperature difference across the evaporator}
@@ -3078,7 +3114,7 @@ exact start time.
   }
     Quantity & Later start & Original result & Revised result \\
     DCW cooling mismatch & 72'300 s & 7.2\% & 7.1\% \\
-    DCW heating mismatch & Start of loop 4 & 1.4\% & 1.8\% \\
+    DCW heating mismatch & 3.2 min later & 1.4\% & 1.8\% \\
     Mean power of the cooling HEX & 2'000 s & 350 W & 347 W \\
   \end{tblr}
 \end{table}

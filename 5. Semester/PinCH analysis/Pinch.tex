@@ -12,6 +12,7 @@
 \usepackage{lastpage}
 \usepackage{url}
 \usepackage{graphicx}
+\usepackage{trimclip}
 \usepackage{geometry}
 \usepackage{enumitem}
 \usepackage{parskip}
@@ -38,7 +39,6 @@
 \usepackage{colortbl}
 \usepackage[column=O]{cellspace}
 \usepackage{tcolorbox}
-\usepackage{siunitx}
 
 \usetikzlibrary{arrows, arrows.meta}
 \usetikzlibrary{decorations.pathreplacing}
@@ -65,8 +65,8 @@
     left=0.5cm,
     right=0.5cm,
     top=1.5cm, 
-    bottom=0.5cm,
-    footskip=0cm
+    bottom=0.2cm,
+    footskip=4mm
 }
 
 \setlist{nosep, leftmargin=*}
@@ -84,18 +84,29 @@
 \fancyhf{}
 \rhead{\small \vspace*{.1cm}Energy Optimization with Pinch Analysis Cheatsheet}
 \lhead{\small \vspace*{.1cm}Matteo Frongillo}
-\cfoot{\small \vspace*{.4cm}\thepage/\pageref*{LastPage}}
+\cfoot{\small \thepage/\pageref*{LastPage}}
 \renewcommand{\headrulewidth}{0pt}
 \setlength{\headsep}{4pt}
 
 % Discard the space above part headings at the top of a column.
 \titleclass{\part}{straight}
+\renewcommand{\thepart}{\arabic{part}}
 \titlespacing*{\part}{0pt}{6pt}{1pt}
 \titlespacing*{\section}{0pt}{6pt}{1pt}
 \titlespacing*{\subsection}{0pt}{6pt}{1pt}
 \titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
 
-\titleformat{\part}{\large\bfseries\color{black}}{\thepart.}{0.4em}{}
+% Measure the number and title together in the current column.
+\newsavebox{\partheadingbox}
+\newcommand{\fitpartheading}[1]{%
+  \sbox{\partheadingbox}{\thepart.\hspace{0.4em}#1}%
+  \ifdim\wd\partheadingbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\partheadingbox}}%
+  \else
+    \usebox{\partheadingbox}%
+  \fi
+}
+\titleformat{\part}[block]{\large\bfseries\color{black}}{}{0pt}{\fitpartheading}
 \titleformat{\section}{\bfseries\color{red!80}}{}{0em}{}
 \titleformat{\subsection}{\small\bfseries\color[HTML]{007AFF}}{}{0em}{}
 \titleformat{\subsubsection}{\small\bfseries\color[HTML]{007355}}{}{0em}{}
@@ -138,10 +149,10 @@
 
 % ============= NEW COMMANDS =============
 
-\newcommand{\figbox}[1]{ 
-  \begin{center}
-    \fbox{\begin{varwidth}{\textwidth} #1 \end{varwidth}} 
-  \end{center}       
+\newcommand{\figbox}[1]{%
+  \par\noindent\makebox[\linewidth][c]{%
+    \fbox{\begin{varwidth}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}#1\end{varwidth}}}%
+  \par
 }
 
 \newcommand{\wrapfill}{
@@ -235,53 +246,111 @@
 \newcommand{\dsum}[2]{\displaystyle \sum_{#1}^{#2}}
 \newcommand{\dx}[2]{\dfrac{{\mathrm{d}}^{#1}{#2}}{\mathrm{d}x^{#1}}}
 \newcommand{\der}[2]{\dfrac{{\mathrm{d}}{#1}}{\mathrm{d}{#2}}}
-\newcommand{\cel}{$^\circ$C}
-\newcommand{\todo}{{\color{red}TODO}}
+\newcommand{\cel}{\ensuremath{^\circ\mathrm{C}}}
+% The companion Workbook.pdf has its own A4 page numbers and bookmarks.
+% Keep the reference beside the heading only when both fit the current column.
+\newlength{\workedwidth}
+\newcommand{\worksheetref}[2]{%
+  \textcolor{headertxt}{\bfseries W#1\,\(\rightarrow\)\,W#2}}
+\newcommand{\worked}[3]{%
+  \settowidth{\workedwidth}{\bfseries #1\quad\worksheetref{#2}{#3}}%
+  \ifdim\workedwidth>\linewidth
+    \section{#1}\noindent\worksheetref{#2}{#3}\par
+  \else
+    \section[#1]{#1\hfill\mbox{\worksheetref{#2}{#3}}}%
+  \fi
+}
+\newcommand{\columnplot}[2][1]{%
+  \par\noindent\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{media/#2}}\par
+}
+% Top and bottom panels meet in the blank band between the two drawings.
+% The fractions refer to the scaled image height, independent of its DPI.
+\newcommand{\panelplot}[3]{%
+  \par\noindent\clipbox{0pt {#2\height} 0pt #3\height}{%
+    \includegraphics[width=\linewidth]{media/#1}}\par
+}
+% Each page contains one cropped worksheet figure or table.
+\newcommand{\resultplot}[2]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[page=#1,width=\linewidth,height=.78\textheight,keepaspectratio]{media/ExerciseResults.pdf}\par
+  {\footnotesize\color{headertxt}#2\par}\end{minipage}\par
+}
+\newcommand{\courseplot}[2]{\par\noindent
+  \begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{media/#1.pdf}\par
+  {\footnotesize\color{headertxt}#2\par}\end{minipage}\par}
+
 
 \DeclareMathOperator{\rot}{rot}
 
-\AtBeginDocument{%
-  \ifdefined\originalto
-  \else
-    \let\originalto\to
-    \DeclareRobustCommand{\to}{\ensuremath{\originalto\ }}%
-  \fi
-}
+
 
 % ============= DOCUMENT CONTENT =============
 
 \begin{document}
 \pdftitle{PinchAnalysis}
-\vspace*{-.5cm}
+\vspace*{-2mm}
 \setlength{\columnsep}{0.5cm}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\multicolsep}{2pt}
+\setlength{\jot}{2pt}
 
 \begin{multicols*}{3}
 \raggedcolumns
-\part{Fundamentals of Energy and Processes}
+\part{Introduction}
+\section{Process integration}
+\defs Pinch Analysis determines how much heating and cooling a process needs after heat recovery (HR), and at which temperatures the utilities are needed.
+\begin{enumerate}
+  \item Define the system boundary, operating hours and product requirements. Balance mass and energy for the existing plant.
+  \item Extract the process streams. Set energy and cost targets before choosing equipment.
+  \item Design the heat exchanger network (HEN). Compare the design with the targets and the existing plant.
+\end{enumerate}
+\subsection{Reading the diagrams}
+\textcolor{red}{Hot streams} release heat. \textcolor{blue}{Cold streams} absorb heat. The names describe the required change, even when the cold stream is at a higher temperature.
+\begin{itemize}
+ \item Composite curves (CCs) give HR, hot utility (HU), cold utility (CU) and the pinch temperatures.
+ \item The Grand Composite Curve (GCC) gives the net heat flow available or required at each shifted temperature.
+ \item A HEN specifies the matches, duties and intermediate temperatures needed to realise the targets.
+\end{itemize}
+\part{Fundamentals of Energy and Process Engineering}
+\section{System boundary}
+\begin{enumerate}
+ \item Draw the boundary first. Label material flows, heat, shaft power, electrical power and losses crossing it. Internal recirculation cancels.
+ \item For a non-reacting component multiply each flow by its mass fraction $\omega_i$. A humidity ratio instead refers to kg of water per kg of dry air.
+ \item Neglecting changes in kinetic and potential energy, use the lecture balances
+ \begin{align*}
+ \frac{dm}{dt}&=\sum_\text{in}\dot m-\sum_\text{out}\dot m,\\
+ \frac{d(m\omega_i)}{dt}&=\sum_\text{in}\dot m\omega_i-\sum_\text{out}\dot m\omega_i,\displaybreak[1]\\
+ \frac{dE}{dt}&=\sum_\text{in}\dot m h-\sum_\text{out}\dot m h\\
+ &\quad+\sum P_\text{in}-\sum P_\text{out}\\
+ &\quad+\sum\dot Q_\text{in}-\sum\dot Q_\text{out}.
+ \end{align*}
+ \item At steady state the accumulation terms vanish. A boiling tank can have constant temperature while its mass decreases.
+\end{enumerate}
+\subsection{Exergy loss}
+The hot stream loses the energy the cold stream gains in an insulated HEX. The ability to produce work decreases because heat passes through a finite temperature difference. Avoid using a high-temperature source for a low-temperature duty when a cooler source suffices.
 \section{Heat exchanger}
 \subsection{Energy balance}
 \begin{gather*}
-  \dot{Q} = \dot{m}c_p\Delta\vartheta =CP\Delta\vartheta,\quad \dot{Q} = \const\\
+  \dot{Q} = \dot{m}c_p|\Delta\vartheta| =CP|\Delta\vartheta|,\quad CP=\dot m c_p\\
   \dot{m}_1 c_{p1} \Delta\vartheta_1 = \dot{m}_2 c_{p2} \Delta\vartheta_2 \Longleftrightarrow CP_1 \Delta\vartheta_1 = CP_2 \Delta\vartheta_2
 \end{gather*}
 
+Use positive temperature changes in the duty balance. For a phase change use $\dot Q=\dot m |\Delta h|$. A horizontal line can carry a finite duty.
 \subsection{Average temperature difference}
-\begin{center}
-  \includegraphics[width=\linewidth]{media/heatexchangers.png}
-\end{center}
 
 \subsubsection{Logarithmic mean temperature difference (LMTD)}
 \figbox{$\dm \Delta T_m = \dfrac{\Delta T_a - \Delta T_b}{\ln\dfrac{\Delta T_a}{\Delta T_b}}$}
 \[\Delta T_a = \left|\vartheta_{1,a} - \vartheta_{2,a}\right|\quad ; \quad \Delta T_b = \left|\vartheta_{1,b} - \vartheta_{2,b}\right|\]
-
-\subsubsection{Corrected mean temperature heat flow}
+\columnplot{heatexchangers.png}
+\subsubsection{Corrected mean temperature difference}
 \begin{center}
-  \fbox{$\dot{Q} = kA\Delta T_m \cdot F_T$} , with $0 < F_T < 1$
+  \fbox{$\dot{Q} = kA\Delta T_m \cdot F_T$}, with $0 < F_T \leq 1$
 \end{center}
 
-\begin{center}
-  \includegraphics[\lw=.9]{media/HEXcorrection.png}
-\end{center}
+\columnplot[.9]{HEXcorrection.png}
 
 \subsection{Co-current vs countercurrent flow heat exchanger}
 \begin{gather*}
@@ -290,6 +359,13 @@
   \dfrac{A_\text{co}}{A_\text{count}} = \dfrac{\dot{Q}_\text{co}}{\dot{Q}_\text{count}}\cdot \dfrac{\Delta T_{m,\text{count}}}{\Delta T_{m,\text{co}}},\quad \text{if } \dot{Q}_1 \neq \dot{Q}_2
 \end{gather*}
 
+\subsubsection{Drawing the two temperature profiles}
+\begin{enumerate}
+ \item Draw temperature vertically and transferred duty horizontally. Put the hot inlet on the left and the hot outlet on the right. Both streams exchange the same duty.
+ \item For co-current flow place the cold inlet on the left. For countercurrent flow put the cold outlet on the left and its inlet on the right. Add arrows in the actual flow directions.
+ \item Join the endpoints for constant $CP$. A larger $CP$ gives a flatter line. Draw a horizontal segment for condensation or evaporation.
+ \item Read each end gap vertically at the same position. Use these two gaps for $\Delta T_m$. If a stream changes phase, also check the gap at the change of slope.
+\end{enumerate}
 \subsection{Heat capacity rate ratio (Capacity ratio)}
 It measures the relative ability of stream 1 vs. stream 2 to carry
 heat per kelvin:
@@ -298,7 +374,15 @@ heat per kelvin:
   R_1 = \dfrac{CP_1}{CP_2} = \dfrac{\vartheta_{2,\omega} - \vartheta_{2,\alpha}}{\vartheta_{1,\alpha}-\vartheta_{1,\omega}} = \dfrac{\Delta \vartheta_2}{\Delta \vartheta_1}
 \end{gather*}
 
-\section{T,H diagram}
+\subsection{Double-pipe heat exchanger}
+With the inner area as reference (Exercise 2.2),
+\[
+ \frac{1}{k_i}=\frac{1}{\alpha_i}+R_{f,i}
+ +\frac{r_i}{\lambda}\ln\frac{r_o}{r_i}
+ +\frac{r_i}{r_o}\left(R_{f,o}+\frac{1}{\alpha_o}\right).
+\]
+First find $kA=\dot Q/\Delta T_m$, then $l=kA/(k_i\pi d_i)$. Fouling increases the required length for a fixed duty and fixed terminal temperatures.
+\section{Temperature--enthalpy flow diagram}
 \subsection{Cold and Hot streams}
 The process is extracted into material streams that must be heated
 (heating need) or cooled (cooling need):
@@ -334,34 +418,52 @@ The process is extracted into material streams that must be heated
 \end{tabularx}
 \endgroup
 
-\begin{center}
-  \includegraphics[\lw]{media/C,H streams.png}
-\end{center}
 
 \subsubsection{Slope of the streams}
-\begin{gather*}\dm
-  \frac{\Delta T}{\Delta \dot{H}} \Longleftrightarrow \frac{\Delta T_1}{CP_1 \cdot \Delta T_1} = \frac{1}{CP_1} \Longleftrightarrow \frac{\Delta T_2}{CP_2 \cdot \Delta T_2} = \frac{1}{CP_2}
+\begin{gather*}
+  \frac{\Delta T_i}{|\Delta\dot H_i|}=\frac{1}{CP_i}
 \end{gather*}
 
+\columnplot{C,H streams.png}
 \subsection{Composite curve}
 \figbox{$\dm \frac{1}{CP_n} = \frac{\Delta T_n}{\Delta \dot{H}_n} = \frac{\Delta T_n}{\sum_i CP_i \Delta T_n} = \frac{1}{\sum_i CP_i}$}
 
-\begin{center}
-  \includegraphics[\lw=.8]{media/composite-curve.png}
-\end{center}
+\columnplot[.8]{composite-curve.png}
 
-\includegraphics[\lw]{media/composite-curve2.png}
+\columnplot{composite-curve2.png}
 
 \part{Energy and Cost Targets}
 \noindent\resizebox{\linewidth}{!}{%
 \begin{tabular}{|l|c|c|c|c|c|}
-  \hline $\Delta T_\text{min}$ & \makecell{HR\\Potential} & \makecell{Required\\Utilities} & \makecell{HEX\\Area} & \makecell{Investments\\Costs} & \makecell{Energy\\Costs} \\
+  \hline $\Delta T_\text{min}$ & \makecell{HR\\Potential} & \makecell{Required\\Utilities} & \makecell{HEX\\Area} & \makecell{Investment\\Costs} & \makecell{Energy\\Costs} \\
   \hline decreases & increases & decreases & increases & increases & decreases \\
   \hline increases & decreases & increases & decreases & decreases & increases \\
   \hline 
 \end{tabular}%
 }
 
+\section{Construction of the CCs}
+\begin{enumerate}
+ \item Sort the hot stream end temperatures. Within each interval add the active $CP$ values and multiply by the interval height. Accumulate the duties from low to high temperature.
+ \item Repeat for the cold streams. Insert each latent duty at its phase change temperature.
+ \item Slide the cold CC horizontally until the smallest vertical gap equals $\Delta T_\text{min}$. Check every corner of both curves.
+ \item Read HR from the horizontal overlap, CU from the hot tail on the left and HU from the cold tail on the right.
+\end{enumerate}
+\figbox{$\begin{aligned}
+ \sum |\Delta\dot H_\text{hot}|&=\dot Q_\text{HR}+\dot Q_\text{CU}\\
+ \sum |\Delta\dot H_\text{cold}|&=\dot Q_\text{HR}+\dot Q_\text{HU}
+\end{aligned}$}
+\note Increasing HR by 1 kW saves 1 kW of each utility for unchanged process requirements.
+\subsection{From the stream table to the CC coordinates}
+\exs Exercise 3.2. Start the hot CC at $(0,45)$ with duty in kW on the horizontal axis and temperature in \cel{} on the vertical axis.
+\begin{enumerate}
+ \item From 45 to 65 only H1 is present. Move right by $10(65-45)=200$ and up to 65.
+ \item From 65 to 125 both hot streams are present. Move right by $(10+40)(125-65)=3\,000$. The next point is $(3\,200,125)$.
+ \item Above 125 only H1 remains. Finish at $(3\,700,175)$. Build the cold CC separately, starting at $(0,20)$.
+ \item For $\Delta T_\text{min}=12.6$ K test the hot corner at 125. The corresponding cold temperature is 112.4. Interpolate along the cold segment from $(2\,920,112)$ to get $2\,920+20(0.4)=2\,928$ kW.
+ \item Move \emph{every} cold point right by $3\,200-2\,928=272$ kW. Verify that no other corner has a smaller vertical gap. The first 272 kW of the hot curve require CU.
+\end{enumerate}
+\wrn For the area target draw vertical lines through the CC corners. For the problem table draw horizontal lines at the shifted temperatures. The two constructions divide the diagram in different directions.
 \section{Cost targets}
 \subsection{Calculation of Annual Total Costs (Annualized Total Costs)}
 \figbox{$C_\text{tot} = AC_\text{inv} + C_\text{Op}$}
@@ -471,6 +573,18 @@ Assuming an equal distribution of the total heat transfer area among the require
   $S_\text{below}$ & \footnotesize Number of streams including utilities below the pinch
 \end{tabularx}
 
+\subsection{Super targeting}
+\begin{enumerate}
+ \item Choose $\Delta T_\text{min}$ and find HU and CU. Add both utilities to form the balanced CCs.
+ \item Draw a vertical line through every change of slope. In each enthalpy interval read both end gaps and find $\Delta T_{m,k}$. Allocate the duty to the active streams on each side.
+ \item Apply the Uniform Bath Formula with $\dot Q$ in kW and $\alpha$ in kW/(m$^2$ K). Sum areas, count units and annualise the investment.
+ \item Repeat for other approaches. Read $\Delta T_\text{min,opt}$ at the minimum of $C_\text{tot}$. In a flat minimum compare practical designs.
+\end{enumerate}
+\note The target uses equal areas. For a designed HEN cost each installed HEX separately. Use the same operating hours and price basis.
+\subsubsection{Reading the cost curve}
+Plot one point per trial $\Delta T_\text{min}$ and cost component. At each trial add the annual operating cost and annualised investment vertically. Project the lowest point of the total curve onto the temperature axis. The intersection of the component curves only shows where the two costs are equal.
+\subsection{Profitability}
+Simple payback divides the additional investment by the annual net savings. Deduct additional operation and maintenance before dividing. For discounted cash flows, discount each surplus by $(1+Z)^t$ in year $t$ and subtract the initial investment from their sum. A positive net present value exceeds the required return.
 \section{Energy targets}
 \subsection{Three main pinch rules}
 \figbox{\begin{enumerate}
@@ -481,35 +595,40 @@ Assuming an equal distribution of the total heat transfer area among the require
 
 \subsection{Characteristics of the pinch point}
 The pinch divides the total system into two subsystems with:
-\vspace*{-.2cm}
 \begin{itemize}
   \item Heat deficit above the pinch
   \item Heat excess below the pinch.
 \end{itemize}
 
-\begin{center}
-  \includegraphics[\lw=.8]{media/above-below-pinch.png}
-\end{center}
+\columnplot[.62]{above-below-pinch.png}
 
-\newcolumn
 \part{Heat Exchanger Network (HEN)}
+PT = Pinch temperature\\
 MER = Maximum Energy Recovery (for HR)\\
 MER = Minimum Energy Requirement (for CU/HU)\\[1ex]
 Inwards = Stream that is approaching the PT\\
 Outwards = Stream temperature that is leaving the PT
 
+\section{Drawing the HEN grid}
+\begin{enumerate}
+ \item Use one vertical line per stream. Place high temperatures at the top. Hot streams flow down and cold streams flow up. Label each line with its $CP$ and both endpoint temperatures.
+ \item Draw the horizontal pinch line. Label the hot crossings with $T_{h,P}$ and cold crossings with $T_{c,P}$. A stream entirely above or below the pinch ends on its own side.
+ \item Split the duty of each crossing stream at its pinch temperature. Write the remaining kW separately on either side. Match streams within one region at a time.
+ \item Connect each matched pair horizontally. Write the duty once, update both temperatures and subtract the same duty from both remaining loads. Crossed lines without a HEX symbol do not exchange heat.
+ \item Supply remaining cold demand above the pinch with HU. Remove remaining hot surplus below it with CU. Check that every stream reaches its target and the utility totals agree with the cascade.
+\end{enumerate}
+\exs Exercise 4.1, W72. Follow the 225 kW connection from H2 to C3. Starting at the pinch and moving upwards, H2 reaches $95+225/3=170$\,\cel{} and C3 reaches $80+225/4=136.25$\,\cel. The gaps are 15 and 33.75 K. Only C3 continues to the 15 kW heater.
 \section{Rules for the design of HENs}
-\includegraphics[\lw]{media/Addendum HEN Design Rules.pdf}
 
-\newcolumn
+\columnplot[.92]{Addendum HEN Design Rules.pdf}
 These design rules help to achieve the targets.
 \begin{enumerate}
   \item Start from the pinch and progress outwards
-  \item Number rule: $N_\text{out} \geq N_\text{in}$ : every stream which heads in the direction of the pinch has a match partner in a HEX
-  \item Begin with the largest $CP_\text{in}$ : stream which heads in the direction of the pinch with the largest $CP_\text{in}$
-  \item $CP$ rule: $CP_\text{out} \geq CP_\text{in}$ : no HEX less than $\Delta T_\text{min}$
+  \item Number rule $N_\text{out} \geq N_\text{in}$. Each incoming stream needs an outgoing partner.
+  \item Start with the incoming stream with the largest $CP_\text{in}$.
+  \item At the pinch require $CP_\text{out} \geq CP_\text{in}$ to maintain $\Delta T_\text{min}$.
   \item HEX Optimization:
-  \begin{enumerate}[label=\alph*)]
+  \begin{enumerate}[label={\alph*.}]
     \item \textcolor{red}{\textbf{``Tick Off Rule''}}: minimize the number of HEX and/or
     \item \textcolor{red}{\textbf{``Driving Force Plot''}}: minimize the area of the HEN
   \end{enumerate}
@@ -517,8 +636,44 @@ These design rules help to achieve the targets.
   \item If all HEXs at the Pinch are set, then proceed with the stream closest to the Pinch that leads to the Pinch
 \end{enumerate}
 
+\subsection{Which stream should be split?}
+\begin{center}
+\begin{tabular}{lccc}
+\rowcolor{headerblue}Region & In & Out & At the pinch\\
+Above & Hot & Cold & $CP_h\leq CP_c$\\
+Below & Cold & Hot & $CP_c\leq CP_h$
+\end{tabular}
+\end{center}
+If there are too few outgoing branches, split an outgoing stream. If the largest incoming $CP$ exceeds every outgoing $CP$, split that incoming stream. The branch $CP$ values must sum to the parent $CP$. Recheck both rules.
+\subsection{Setting a match}
+Transfer the smaller of the two remaining duties to finish one stream, provided both end gaps are feasible. Calculate the temperature changes as $\dot Q/CP$. Away from the pinch check the actual gaps. A different $CP$ ordering can then be feasible.
 \part{Process requirements}
-{\color{red}TODO}
+\section{Extraction of streams}
+\begin{enumerate}
+ \item Remove existing HR exchangers and storage from the model. Keep the required inlet and outlet states, including changes imposed by the reaction or separation.
+ \item Keep hot streams hot and cold streams cold. Avoid mixing different temperatures before HR.
+ \item Model on the safe side. If temperatures are uncertain, lower the source temperature and raise the sink temperature.
+ \item Use a substitute stream for a bath, dryer or other distributed load. Preserve duty and a feasible temperature level.
+ \item Mark soft streams. A hard target must be reached. A soft target can be relaxed where no useful HR remains, e.g. exhaust discharged to the surroundings.
+ \item Combine compatible flows with the same supply conditions. Heat the common flow first and split at the first target temperature.
+\end{enumerate}
+\subsection{Stream table}
+Record $T_\text{in},T_\text{out},CP$ or $\dot m,c_p$, duty, film coefficient, pressure and operating time. Split at phase changes, changes of $c_p$ and process constraints. Never count the same duty on both a process stream and its heating circuit.
+\subsubsection{From the process diagram to one row}
+\begin{enumerate}
+ \item Follow the material from one required process state to the next. Mark the required temperatures before considering existing heaters, coolers or HR.
+ \item If a preheater and a steam heater serve the same uninterrupted heating requirement, enter one cold stream. An intermediate process constraint requires separate rows.
+ \item Enter the direction, $CP$ and duty. Mark a target as soft only if the process permits a different outlet temperature. Check the sum against the process balance.
+\end{enumerate}
+\exs In the FS17 pasteurisation task the product changes at mixing. End the water row at 40\,\cel. Start a solution row from 40 to 75\,\cel{} and a separate cooling row from 75 to 12\,\cel.
+\subsection{Mass and energy balances}
+\begin{itemize}
+ \item At a mixer conserve mass and enthalpy. For constant $c_p$, equate the heat lost by the warmer flow to the heat gained by the colder flow.
+ \item For evaporation balance the non-volatile solids first, then subtract the concentrate from the feed to obtain the vapour flow.
+ \item For humid air use the dry air flow with the enthalpy per kg of dry air. Use the humidity difference for the transferred water. Include work and losses in the overall balance.
+\end{itemize}
+\courseplot{flash}{Exercise 5.1. Follow feed, concentrate and vapour separately.}
+
 
 \part{Optimizing energy supply systems (ESS)}
 \section{Optimizing utilities ESS}
@@ -526,53 +681,118 @@ These design rules help to achieve the targets.
 GCC is formed from the Composite Curves (CC) and applies only for
 a certain $\Delta T_\text{min}$.
 
+\noindent
+\begin{minipage}[c]{.48\linewidth}
+\raggedright
 To construct the GCC, the CCs are each shifted vertically by $\dm \pm\frac{\Delta T_\text{min}}{2}$
 until they touch at the pinch point.
-\begin{center}
-  \includegraphics[\lw=.7]{media/GCC.png}
-\end{center}
-The horizontal distance correspond to the required hot and cold utilities.
 
-The horizontal distance between the shifted CCs are transferred into another $T,\dot H$-diagram
-\begin{center}
-  \includegraphics[\lw]{media/shifted-GCC.png}
-\end{center}
+Plot the horizontal gap at each shifted temperature against $T^*$. Read HU at the top, CU at the bottom and a pinch wherever the gap is zero.
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\columnplot{GCC.png}
+\end{minipage}\par
+
+\subsection{Building the problem table}
+\textbf{Example 6.1, Figs. 6.2--6.4.} The problem table gives the surplus or deficit \emph{within} each temperature interval. The cascade gives the heat left \emph{at} each boundary.
+
+\subsubsection{Temperature levels and stream population}
+\begin{enumerate}
+ \item Shift both ends of each hot stream down by $\Delta T_\text{min}/2$ and both ends of each cold stream up by the same amount. For 14 K the shift is 7 K.
+ \item List all shifted end temperatures once, highest first. Draw a horizontal line at each level. Eight levels give seven intervals. Fig. 6.2 numbers them from the bottom, so start the calculation in interval 7.
+ \item Give each stream its own vertical arrow from shifted inlet to shifted outlet. Hot arrows point down, cold arrows up. Write $CP$ in kW/K beside each arrow.
+\end{enumerate}
+\resultplot{45}{W93. Read the two shifted endpoints of each arrow here.}
+\exs H2 runs from $180-7=173$ to $90-7=83$\,\cel. C1 runs from $30+7=37$ to $120+7=127$\,\cel. Their arrows overlap from 127 to 83\,\cel.
+
+\subsubsection{Filling one row}
+\begin{enumerate}
+ \item Subtract the lower boundary from the upper one to get $\Delta T_\text{interval}$. Draw a horizontal line through the \emph{middle} of the row. Count only arrows it crosses.
+ \item Add the cold $CP$ values and subtract the hot ones. Multiply by the interval height:
+ \[\Delta\dot H_\text{interval}=
+ (\sum CP_c-\sum CP_h)\Delta T_\text{interval}.\]
+ \item Mark a positive result D (deficit), a negative result S (surplus). A zero leaves the cascade unchanged. Enter an isothermal phase change as a separate duty at its shifted level.
+\end{enumerate}
+\resultplot{47}{W109. Fig. 6.2. Read across a row from the arrows to S or D.}
+\begin{itemize}
+ \item \textbf{173 to 127.} Only H2 crosses the row. The hot stream releases heat, so $(0-5)46=-230$ kW (S).
+ \item \textbf{127 to 123.} C1 joins H2. H3 starts at the lower boundary and does not cross this row. Thus $(9-5)4=16$ kW (D).
+ \item \textbf{123 to 107.} H3 now joins H2. The result changes sign, $[9-(5+10)]16=-96$ kW (S).
+ \item \textbf{107 to 83.} All four arrows cross. The deficit is $[(9+20)-(5+10)]24=336$ kW.
+\end{itemize}
+\textbf{Remaining rows.} At 83\,\cel{} remove H2 for the next row. At 77 remove C4 and at 37 remove C1. The last three duties are $114,-40,-140$ kW.
+
+\subsection{Heat cascade and pinch}
+\begin{enumerate}
+ \item Place each signed duty in a box between its two temperature levels. Start with zero HU. Subtract the box value from the heat entering it. A surplus increases the heat passed down.
+ \item Write the result on the lower boundary. The first three values are $0-(-230)=230$, $230-16=214$ and $214-(-96)=310$ kW.
+ \item Continue through every box. The first negative value is $310-336=-26$ kW. The lowest is $-26-114=-140$ kW. Heat cannot flow back up from a lower interval.
+ \item Supply 140 kW at the top. Add 140 to every first-pass boundary value, leaving the box duties unchanged. The lowest residual is now zero. The bottom gives CU $=40+140=180$ kW.
+\end{enumerate}
+\resultplot{48}{W110. Fig. 6.3. Left, trial cascade. Right, minimum feasible HU.}
+At the zero residual, $T^*_P=77$\,\cel. Undo the shifts:
+\[
+ T_{h,P}=77+7=84\,\cel,\qquad
+ T_{c,P}=77-7=70\,\cel.
+\]
+\textbf{Check.} The hot streams release $450+1\,000=1\,450$ kW. The cold streams need $810+600=1\,410$ kW. Both balances give HR $=1\,450-180=1\,410-140=1\,270$ kW.
+
+\subsection{Drawing the GCC from the cascade}
+\begin{enumerate}
+ \item Use the corrected residual in kW on the horizontal axis and $T^*$ in \cel{} on the vertical axis. Include the top and bottom boundaries.
+ \item Plot the first points $(140,173)$, $(370,127)$, $(354,123)$ and $(450,107)$. Continue through $(114,83)$, $(0,77)$, $(40,37)$ and $(180,23)$.
+ \item Join consecutive points in descending temperature order. Moving down, a surplus goes right and a deficit goes left. A horizontal step represents an isothermal duty.
+\end{enumerate}
+\resultplot{49}{W111. Fig. 6.4. The curve touches the vertical axis at the pinch.}
+\textbf{Graphical check.} At any boundary the horizontal gap between the shifted CCs must equal the corrected residual. At 107\,\cel{} the gap is 450 kW. At 77\,\cel{} it vanishes.
 
 \subsubsection{Pockets in the GCC}
 Pockets show internal heat recovery. Heat released at higher temperatures
 supplies process heat demand at lower temperatures, without external utilities.
 
+To identify a pocket, follow a surplus down to the deficit that uses it. In Fig. 6.4 draw a vertical line from $(140,173)$ down to the first return to 140 kW. The enclosed region is internally balanced. Read duties from horizontal distances, never from the shaded area.
+\columnplot{shifted-GCC.png}
 \subsubsection{Optimization of the utility system temperature levels}
 Calculation of the real temperature of the hot utility from the optimized
 shifted temperature, according to the GCC:
 \[T_{HU} = T^*_{HU} + \frac{\Delta T_\text{min}}{2}\quad ; \quad T_{CU} = T^*_{CU} - \frac{\Delta T_\text{min}}{2}\]
 
-\begin{center}
-  \includegraphics[\lw]{media/optimal-GCC.png}
-\end{center}
 
+\section{Utility selection}
+Supply heat at the lowest feasible temperature and remove heat at the highest feasible temperature. Move the shifted utility profile up to first contact with the GCC. Check the full profile for sensible utilities. Supply the remaining high-temperature demand with hotter HU. Reserve refrigeration for the remaining low-temperature demand.
+\columnplot{optimal-GCC.png}
+\subsection{Placing utilities on the GCC}
+\resultplot{58}{W117. Exercise 6.1. Read the duty horizontally and the limiting temperature vertically.}
+\begin{enumerate}
+ \item Start at the process pinch, $T^*=120\,\cel$. Read 4\,950 kW at the top and 750 kW at the bottom. The shaded pocket already exchanges heat internally.
+ \item For the lower steam level move right from zero to the left edge of the pocket at 1\,750 kW. Follow this vertical line down to the lower corner at 155\,\cel. This is the minimum shifted temperature for HU1 to supply the full 1\,750 kW.
+ \item HU2 starts at 1\,750 kW and ends at 4\,950 kW. Its width is 3\,200 kW. The highest process point requires at least 285\,\cel{} on the shifted scale.
+ \item Below the pinch the coldest point limits CU to at most 45\,\cel{} shifted. With $\Delta T_\text{min}=10$ K the actual limits are $155+5=160$ and $285+5=290$\,\cel{} for steam and $45-5=40$\,\cel{} for CU.
+\end{enumerate}
+\wrn If the utility temperatures are given instead, shift them first. Draw a horizontal line for condensing steam or a sloping line for sensible heating or cooling. Read the maximum feasible width before the utility crosses the process profile.
 \section{Utility optimization and consequences for the HEN design}
 HEN has to be constructed on the CCs including the utilities\\
 $\to$ Balanced Composite Curve (BCC)
 
 \subsection{Balanced Composite Curves (BCCs) and BGCCs}
-\begin{center}
-  \includegraphics[\lw]{media/BCC.png}
-\end{center}
+\begin{enumerate}
+ \item Enter each HU as a hot stream and each CU as a cold stream with its assigned duty. Use actual temperatures for the BCCs. Include steam condensation as a horizontal segment.
+ \item Rebuild both CCs including these streams, starting at the same horizontal coordinate. The two total duties must now agree.
+ \item Shift the temperatures as for the process GCC. Repeat the cascade including the utilities. Start and finish at zero because all external duties are already included.
+ \item Plot the residuals to obtain the BGCC. Mark each interior zero. Compare with the process GCC to distinguish a new utility pinch from the original process pinch.
+\end{enumerate}
+\columnplot{BCC.png}
 
 \figbox{\begin{enumerate}
   \item The pinch rules must be applied at the Utility-Pinch
   \item Between two pinches is a clash of the pinch rules
-  \item Always start at the most constaint pinch
+  \item Always start at the most constrained pinch
 \end{enumerate}}
 
-\newpage
 \part{Integrating ECUs}
 ECU = Energy Conversion Unit
 
-\begin{center}
-  \includegraphics[\lw]{media/GCC-complete.png}
-\end{center}
+\columnplot{GCC-complete.png}
 
 \section{Combined Heat and Power (CHP) systems}
 \begin{itemize}
@@ -582,9 +802,6 @@ ECU = Energy Conversion Unit
 \end{itemize}
 
 \subsection{Integrating CHP}
-\begin{center}
-  \includegraphics[\lw]{media/CHP-integration.png}
-\end{center}
 
 \subsubsection{False integration -- Below the Pinch}
 The heat surplus is increased by the amount of heat generated
@@ -594,23 +811,22 @@ by the CHP. This results in a higher cooling requirement.
 The heat deficit is decreased by the amount of heat generated
 by the CHP. This results in a decrease of the heating requirement.
 
+\columnplot{CHP-integration.png}
 \subsection{Method to integrate a steam turbine}
-\begin{center}
-  \includegraphics[\lw]{media/CHP-steam.png}
-\end{center}
+Mark both shifted steam levels on the GCC. Read the part of HU that must remain at high pressure. The remaining horizontal width is the maximum low-pressure duty. Pass only the steam needed at low pressure through the turbine. Check that its exhaust can supply that duty.
+\columnplot{CHP-steam.png}
 
 \subsection{Method to integrate a gas turbine}
-\begin{center}
-  \includegraphics[\lw]{media/CHP-gas.png}
-\end{center}
+Plot the exhaust cooling line from the turbine outlet towards the minimum stack temperature. Fit the useful part above the pinch. Check the gap at every GCC corner. Read the useful heat from the horizontal span up to the limiting contact. The heat left in the stack gas is unavailable.
+\columnplot{CHP-gas.png}
 
 \subsection{Organic Rankine Cycle (ORC) Systems}
 Basics:\\
-1 \to 2: adiabatic (polytropic) compression\\
-2 \to 3: isobaric heat input (high temperature level)\\
-3 \to 4: adiabatic expansion\\
-4 \to 1: isobaric heat output (low temperature level)
-\includegraphics[\lw]{media/ORC-integration.png}
+$1 \to 2$ adiabatic (polytropic) compression\\
+$2 \to 3$ isobaric heat input (high temperature level)\\
+$3 \to 4$ adiabatic expansion\\
+$4 \to 1$ isobaric heat output (low temperature level)
+\columnplot{ORC-integration.png}
 
 \subsubsection{False integration -- Over the Pinch}
 The heat deficit is increased by the amount of electrical power
@@ -626,16 +842,16 @@ generated leading to a higher heating requirement
 The ORC reduces the cooling demand of the process and the
 associated operating costs.
 
-\includegraphics[\lw]{media/ORC.png}
+\columnplot{ORC.png}
 
 \subsection{Integrating Heat Pumps (HP)}
 Basics:\\
-1 \to 2: adiabatic (polytropic) compression\\
-2 \to 3: isobaric heat output (high temperature level)\\
-3 \to 4: adiabatic expansion\\
-4 \to 1: isobaric heat input (low temperature level)
+$1 \to 2$ adiabatic (polytropic) compression\\
+$2 \to 3$ isobaric heat output (high temperature level)\\
+$3 \to 4$ adiabatic expansion\\
+$4 \to 1$ isobaric heat input (low temperature level)
 
-\includegraphics[\lw]{media/HP-integration.png}
+\columnplot{HP-integration.png}
 
 \subsubsection{False integration -- Below the Pinch}
 The heat surplus is increased by the amount of compressor
@@ -650,32 +866,46 @@ integration is equivalent to electrical heating.
 The heat pump reduces both the cooling and the heating
 demands of the process and the associated operating costs.
 
+\subsection{Choosing an ECU from the GCC}
+\begin{enumerate}
+ \item Mark the pinch and pockets. For CHP, look for a continuous heating demand above the pinch. For a heat pump, find a source below and a sink above it.
+ \item Compare the required temperature ranges with Table 7.17 in Exercise 7.1. An engine supplies both low-temperature cooling heat and high-temperature exhaust heat. Check that both fit. A gas turbine supplies a hot exhaust stream over a wider temperature range.
+ \item Draw the proposed heat supply profile on the same shifted temperature scale. Increase the duty until first contact with the GCC. Check intermediate corners as well as the endpoints. Read the horizontal width in the units of the particular graph.
+\end{enumerate}
+\subsection{Sizing from the GCC}
+Read the source and sink limits at the selected evaporation and condensation temperatures. Use absolute temperatures for the Carnot ratios.
+\[
+ \varepsilon_{\text{Carnot,HP}}=\frac{T_\text{cond}}{T_\text{cond}-T_\text{evap}},
+ \quad \varepsilon_{\text{Carnot,ch}}=\frac{T_\text{evap}}{T_\text{cond}-T_\text{evap}}
+\]
+For a given second-law efficiency $\zeta$, use $COP=\zeta\varepsilon_\text{Carnot}$ for the corresponding machine.
+\[\dot Q_\text{cond}=\dot Q_\text{evap}+P_\text{el}\]
+Use $\dot Q_\text{cond}/P_\text{el}$ for heating and $\dot Q_\text{evap}/P_\text{el}$ for cooling. If either side exceeds the available duty, reduce the size and recalculate both sides.
 \subsubsection{Correct integration and basic design using the GCC}
-A heat pump may only absorb heat below the pinch (excess heat) and
-give off heat above the pinch (heat deficit) to the process.
+For direct utility savings, draw the evaporator duty below the process pinch and the condenser duty above it. Draw both horizontal segments at their shifted levels. The condenser segment is longer by $P_\text{el}$.
 
-\includegraphics[\lw]{media/HP.png}
+\columnplot{HP.png}
 
 \subsubsection{HP integration across the Process Pinch or Utility Pinch}
-\includegraphics[\lw]{media/HP-integration2.png}
+\exs In Exercise 7.1e the sink at 50\,\cel{} limits the condenser to about 240 kW. For the alternative, mark the near pinch at 75--82\,\cel{} and read the pocket width at the evaporator level. Removing about 1\,000 kW there leaves a deficit inside the pocket. Charge the replacement low-pressure steam and electricity against the high-pressure steam saved.
+\columnplot{HP-integration2.png}
 
 \subsection{Principle of Mechanical Vapor Recompression (MVR)}
-\includegraphics[\lw]{media/MVR.png}
+\panelplot{MVR.png}{.47}{0}
 
 The drive energy of the compressor is usually less than 10\% of the heat
 when supplied by direct heating.
+\panelplot{MVR.png}{0}{.53}
 
-\newcolumn
 \subsection{Principle of Thermal Vapor Recompression (TVR)}
-A typical application of an TVR is for the compression of exhaust steam to a higher pressure
-\includegraphics[\lw]{media/TVR.png}
+A typical application of a TVR is for the compression of exhaust steam to a higher pressure
+\panelplot{TVR.png}{.41}{0}
 
-The resulting enthalpy of the resulting mixture of the two steam flows is typically between 3 to 6 times
-higher the enthalpy of the exhaust steam! This fact makes a TVR suitable for different energetic situations
-than an MVR.
+A TVR entrains exhaust vapour with high-pressure motive steam. Account for both mass flows at the discharge. An MVR uses compressor work instead.
+\panelplot{TVR.png}{0}{.59}
 
 \subsection{Integration of MVR/TVR}
-\includegraphics[\lw]{media/VR-integration.png}
+\columnplot{VR-integration.png}
 
 \subsubsection{False integration -- Below the Pinch}
 The heat surplus is increased by the amount of compressor
@@ -685,15 +915,15 @@ electrical power leading to a higher cooling requirement.
 The MVR/TVR reduces both the cooling and the heating
 demands of the process and the associated operating costs.
 
-\includegraphics[\lw]{media/VR.png}
+\columnplot{VR.png}
 
 A vapor recompression may only absorb heat below the pinch
 (excess heat) and give off heat above the pinch (heat deficit).
 
 \part{Optimizing Heat Exchanger Networks}
-Relaxed HEN: allows violation of the three pinch rules and the $\Delta T_\text{min}$
+A relaxed HEN may deviate from the three pinch rules and the selected $\Delta T_\text{min}$.
 
-Relaxen HEN is used to:
+A relaxed HEN is used to:
 \begin{itemize}
   \item optimize the heat exchanger network
   \item to assess the current process design for retrofit purposes
@@ -714,40 +944,843 @@ $N_B$ = Number of streams below the Pinch.
 \subsection{With subsystem}
 \[N_\text{Units,MER} = (N_A - S_A) + (N_B - S_B)\]
 where\\
-$S_A$ = Subsystem above Pinch,\\
-$S_B$ = Subsystem of streams below the Pinch.
+$S_A$ = Number of independent subsystems above the pinch,\\
+$S_B$ = Number of independent subsystems below the pinch.
 
-\part{ Energy targeting of multiple processes operating concurrently}
+\textbf{Counting on the grid.} Cover the region below the pinch. Pick one active stream and trace every HEX connection to another stream, including utilities. Mark all reachable streams as one subsystem. Repeat from an unmarked stream until all are counted. Start afresh below the pinch. In Example 8.1a, five streams in two groups above and three in one group below give $(5-2)+(3-1)=5$ units.
+\subsection{Loops and paths}
+A loop returns to its starting point through connected HEXs. A path connects a heater to a cooler through process HEXs.
+\begin{enumerate}
+ \item Mark the smallest duty on the loop. Subtract it there, then alternately add and subtract the same duty around the loop. Each stream still balances.
+ \item Remove the zero-duty HEX. Recalculate temperatures and check both ends of every changed match.
+ \item If an approach is too small, follow a path through the limiting HEX. Reduce its duty and alternate signs along the path. Check the new HU, CU and annual total costs.
+\end{enumerate}
+\wrn A relaxed design may trade energy for fewer units. A temperature cross is physically infeasible.
 
+\part{Concurrent processes}
+\section{Direct and indirect heat transfer}
+\begin{itemize}
+ \item Direct HR requires a feasible temperature difference and simultaneous operation. One process HEX couples the two streams.
+ \item An intermediate loop (IL) separates the fluids and can bridge a distance. Both HEXs need a temperature difference. Without storage the source and sink must still operate simultaneously.
+ \item Compare HR for the combined plant with the sum of the individual HR targets. Only the difference is additional HR.
+\end{itemize}
+\section{Split Grand Composite Curve}
+\begin{enumerate}
+ \item Construct the GCC for each process. Read HU and CU before coupling. Identify a surplus in one process and a deficit in the other.
+ \item Mirror one profile as shown below so that source and sink face each other. Move the curves horizontally. Check the temperature separation over the entire overlap.
+ \item Read the overlap in kW. Place the IL between the profiles, allowing for the approaches on both sides. The diagram shows the \emph{real} loop temperatures.
+ \item Add a cold IL stream to the source process and a hot IL stream to the sink process. Use the same duty. Recalculate the two utility balances.
+\end{enumerate}
+\courseplot{split}{Example 9.2. The RTO/CLW process heats the loop. The spray dryer cools it.}
+\exs For 800 kW from 85 to 118\,\cel, $CP_\text{IL}=800/(118-85)=24.24$ kW/K. The dryer HU decreases from about 3\,300 to 2\,500 kW. Source CU falls by the same duty. Readings from the graph are approximate.
 
+\part{Multiple operating cases}
+\section{Operating case (OC)}
+An OC is a period with constant process requirements. A change of flow, temperature or active process starts a new OC. Draw a time line, split at every change and combine identical cases.
+\[
+ C_\text{En}=\sum_i\tau_i
+ (\dot Q_{\text{HU},i}c_{\text{HU},i}+
+  \dot Q_{\text{CU},i}c_{\text{CU},i})
+\]
+Add the energy costs of ECUs separately. Multiply the load by the hours of its own OC before adding annual energies.
+\subsection{Reuse of heat transfer area}
+\begin{enumerate}
+ \item Design each OC. List the hot partner, cold partner, position along the stream and area for each HEX.
+ \item \textbf{Separate design.} Install every HEX independently. Add all areas.
+ \item \textbf{Conventional design.} Reuse matching pairs in the same order. Install the larger area for each shared position. Keep unshared units.
+ \item \textbf{Resequence design.} Valves change the order between OCs. Check piping, control and the number of switching operations.
+\end{enumerate}
+\courseplot{reuse}{Exercise 10.1. Black connections are shared. Coloured connections depend on the OC.}
+\subsection{Different areas for the same match}
+For an oversized HEX bypass part of the flow or mix recirculated outlet fluid with the inlet. For an undersized HEX use utilities for the missing duty.
+\exs In the lecture, OC A needs 200 kW and OC B needs 210 kW. The smaller area transfers only 180.9 kW in A. Add $200-180.9=19.1$ kW to both HU and CU in A.
 
+\part{Batch processes}
+\section{Gantt diagrams}
+\begin{itemize}
+ \item Batch process duration (BPD) is the time to complete one batch. Batch cycle duration (BCD) is the interval between consecutive starts.
+ \item The equipment Gantt chart shows occupancy, including filling, holding, emptying and cleaning. The stream Gantt chart shows when heating and cooling occur.
+ \item Draw copies shifted by one BCD. If a unit is still occupied at the next start of its operation, increase the BCD or provide parallel equipment.
+\end{itemize}
+\subsection{From the schedule to the stream Gantt chart}
+\begin{enumerate}
+ \item Draw time horizontally. Give each thermal operation a separate row. Start each bar when heat transfer begins and stop it when the target is reached. Leave an unheated holding period blank.
+ \item Copy the bars at each batch start. Draw vertical cuts through all rows at every start or end of heat transfer. Read down each strip to identify simultaneous sources and sinks.
+ \item Write the strip width in hours next to the active duties. A bar crossing a cut retains its duty on both sides. Allocate only the energy transferred during each strip.
+\end{enumerate}
+\subsection{Repeating operation period}
+A stream-wise repeating operation period (SROP) repeats the thermal loads. A batch may overlap another in a different process step. An equipment-wise repeating operation period (EROP) also restores the equipment assignment when parallel units alternate.
+\courseplot{pulp}{Exercise 13.1. In the first time slice, vapour from batch $n+2$ can supply earlier process steps of other batches.}
+\exs In the apple pulp chart, draw cuts at 0, 0.25 and 0.75 h. Preheating ends at 0.25 h. Pasteurization and cooling start there. Defrosting and exhaust vapour continue across the cut. Use 0.25 h for TS1 and $0.75-0.25=0.50$ h for TS2.
+\wrn Include streams from batches already running at the left boundary. Count each occurrence only once per repeating period.
 
+\part{Energy modelling of a batch stream}
+\section{Time-dependent requirements}
+\begin{enumerate}
+ \item For a tank heated from $T_1$ to $T_2$, find the sensible energy $m c_p(T_2-T_1)$. Divide by the heating duration to obtain the average duty. Convert kJ to kWh before dividing by hours.
+ \item Split a varying load into time segments. Preserve the energy of each segment. Use the higher limiting temperature for heating and the lower one for cooling.
+ \item Check whether heating during filling or cooling during discharge converts the tank load into a flow with constant inlet and outlet temperatures.
+\end{enumerate}
+\subsection{Rescheduling}
+Move a flexible step to overlap a suitable partner. Check residence time, product quality, spare equipment and buffer capacity. A shorter step with unchanged energy requires a higher duty.
 
+\part{Energy targeting for batch processes}
+\section{Time Average Model (TAM)}
+Replace each stream duty by its energy per period. Plot the CCs in kWh with the same temperature constraints. The TAM ignores timing and gives an upper bound on HR. It cannot size an instantaneous HEX.
+\section{Time Slice Model (TSM)}
+\begin{enumerate}
+ \item Mark all start and stop times in one repeating period. Adjacent times define a time slice (TS). Include empty slices.
+ \item List active streams and actual duties in kW. A slice containing only cold streams needs HU. A slice containing only hot streams needs CU for hard targets.
+ \item Construct CCs or a cascade per TS. Check both temperatures and simultaneous availability.
+ \item Multiply each result by its duration in hours. Sum the energies, then multiply by the number of periods per year.
+\end{enumerate}
+\figbox{$Q_\text{HR,period}=\sum_i\dot Q_{\text{HR},i}\Delta t_i$}
+\subsection{Building the time slice result table}
+Use one row per TS. Enter start, end, duration, active streams, HU, CU and HR in kW. Multiply each of the last three entries by the duration to obtain kWh. Sum the energy columns only.
+\exs Exercise 13.2. In the row from 0.5 to 3 h the feed needs 550 kW. The temperature constraint leaves 120 kW for HU. Enter $550-120=430$ kW under HR and $430(3-0.5)=1\,075$ kWh under recovered energy. An idle row contributes time but no energy.
+\subsection{Direct or indirect HR}
+Compare the TAM with the TSM on the same time and temperature basis. The difference bounds the additional HR from storage or rescheduling. A short slice can have a large duty and little annual benefit. Reuse HEXs between slices where feasible.
 
+\part{Thermal energy storage}
+\section{Indirect Source Sink Profile (ISSP)}
+\begin{enumerate}
+ \item Complete direct HR first. Extract residual hot streams cooled by CU and residual cold streams heated by HU, including their remaining temperature ranges.
+ \item Convert each residual duty to kWh per period. Shift sources down and sinks up by the specified stream-specific approach $\Delta T_{\text{min},s}$ to the storage medium.
+ \item Combine the source and sink profiles. Their feasible overlap gives indirect heat recovery (IHR). Select storage temperatures inside the feasible region.
+ \item Check each inlet separately. A source colder than the hot layer cannot charge it. Introduce an intermediate layer if needed.
+\end{enumerate}
+\subsection{Drawing the ISSP and assigning storage levels}
+\begin{enumerate}
+ \item Use shifted temperature vertically and energy per SROP horizontally. Build one curve for residual sources and one for residual sinks as for the CCs. Each horizontal increment is now the interval duty times the active duration.
+ \item Slide the sink curve horizontally until the largest feasible overlap is reached. Read CU on the uncovered source end, IHR in the overlap and HU on the uncovered sink end.
+ \item Draw horizontal lines for the proposed storage temperatures. A source must be hot enough to reach the upper level of its loop. A sink must allow the water to return to the lower level. Check the individual streams behind each composite segment.
+ \item If one stream limits the common loop, mark its limiting point. Choose an intermediate temperature in the assignment zone. Use it as the top of the lower loop and the bottom of the upper loop.
+\end{enumerate}
+\exs Example 14.1. At 1.4 MWh the H2 limit is 130\,\cel. H2 cannot supply the 195\,\cel{} layer. With 122\,\cel{} as the shared level, H2 supplies the lower loop and H1 can charge the upper loop.
+\section{Heat exchanger and storage network (HESN)}
+Follow the energy in chronological order. Add charging energy and subtract discharging energy. The difference between maximum and minimum cumulative inventory gives the usable capacity. Shift the starting inventory so that the minimum is zero. The final inventory must equal the initial inventory for cyclic operation without losses.
+\textbf{Drawing the connections.} Draw each storage level once. For charging, take water from the lower level, heat it in a source HEX and return it higher up. For discharging, reverse the route through a sink HEX. Label the connections in kW and the stored energy in kWh.
+\courseplot{assignment}{Example 14.1. H2 limits the assignment zone. The intermediate level at 122\,\cel{} serves both loops.}
+\subsection{Water storage}
+Using the approximation in the old examinations,
+\[
+ V\,[\mathrm{m^3}]\simeq
+ \frac{Q_\text{stored}\,[\mathrm{kWh}]}{1.2\,(T_\text{high}-T_\text{low})}.
+\]
+Use the given material data if specified. Size each HEX from its own charging or discharging \emph{power}.
+\courseplot{store}{Example 14.2. The tank receives 210 kW for 2 h and supplies 420 kW for 1 h. Both transfer 420 kWh.}
+\subsection{Checks without a calculator}
+\begin{itemize}
+ \item Why does crossing the pinch waste energy? Heat leaves the deficit region and enters the surplus region. Both utility demands rise by the transferred duty.
+ \item Why can a GCC pocket disappear? An ECU or utility can use a surplus that previously heated another stream. Replace the displaced heat in the new balance.
+ \item Why can a large TAM overlap give zero direct HR? Source and sink occur at different times.
+ \item Why can one storage loop be insufficient? An individual stream may cross the loop profile even when the combined curves overlap.
+\end{itemize}
+\part{Worked exercises}\label{worked}
+\section{Print index}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\rowcolor{headerblue}Section in \texttt{Exam.pdf} & PDF pages\\
+Introduction and fundamentals & 1--29\\
+Energy, costs and HEN design & 30--63\\
+Process requirements and utilities & 64--106\\
+ECUs, subsystems and split GCC & 107--121\\
+Operating cases and batch processes & 122--148\\
+Storage, laboratory and metal processing & 149--170\\
+SS17, SS18 and SS19 extracts & 171--195\\
+FS17 complete paper and key & 196--230\\
+AS20 complete paper and key & 231--255
+\end{tabularx}
+\par \worksheetref{1}{9--11} means task W1 and solution W9--11. The W numbers at the top right identify the worksheets in both print files. Gaps indicate omitted pages. Each worked solution includes its result or diagram. Use the W numbers to find the original questions and full derivations. Duties are in kW unless stated otherwise.
+\worked{1.1 Demineralization of water}{1}{9--11}
+\begin{enumerate}
+ \item Feed duty $=3(4.2)(100-20)=1\,008$.
+ \item Split the feed in the ratio $1:2$ to match the two hot $CP$ values. With 5 K approach both hot outlets can reach $20+5=25$\,\cel.
+ \item Concentrate gives $1(4.2)(100-25)=315$. Condensate gives $2(4.2)(105-25)=672$.
+ \item The branches reach 95 and 100\,\cel. Mixing gives $(95+2\cdot100)/3=98.33$\,\cel. HR is 987 and HU is $1\,008-987=21$.
+\end{enumerate}
+\resultplot{1}{W10. Series arrangement.}
+\resultplot{2}{W10. Temperature profiles in series.}
+\resultplot{3}{W11. Split feed.}
+\resultplot{4}{W11. Temperature profiles after splitting.}
 
+\worked{1.2 Heat exchanger network}{2--3}{12--14}
+\begin{enumerate}
+ \item A needs $4(100-30)=280$, B needs $10(130-70)=600$. C releases $8(140-40)=800$.
+ \item Existing HR is 280. Subtract it to obtain HU $=600$ and CU $=520$.
+ \item With a 5 K approach, C can supply B down to $70+5=75$\,\cel. Transferring $8(140-75)=520$ to B first would require A to reach 100\,\cel{} using C at only 75\,\cel. This order is infeasible.
+ \item Split C at 140\,\cel{} into two branches cooling to 75\,\cel. For B use $CP=400/65$ and for A use $CP=120/65$. They sum to 8. Recombine and cool C to 55\,\cel{} to preheat A from 30 to 70\,\cel. This supplies another 160. HR $=680$, HU $=200$, CU $=120$.
+ \item With $k=0.5$ kW/(m$^2$ K) the HR areas on W14 are $400/(0.5\cdot14)$, $120/(0.5\cdot16.8)$ and $160/(0.5\cdot12.4)$, about 97 m$^2$ in total. For the original HR match use $140-100=40$ and $(140-280/8)-30=75$ K, so $A_\text{HR}=280/(0.5\cdot55.68)\simeq10.1$ m$^2$. More area reduces annual utility costs.
+\end{enumerate}
+\resultplot{5}{W13. Without a stream split, first arrangement.}
+\resultplot{6}{W13. Without a stream split, second arrangement.}
+\resultplot{7}{W14. With a stream split, first arrangement.}
+\resultplot{8}{W14. With a stream split, second arrangement.}
 
+\worked{1.3 Chemical process}{4}{15}
+\begin{enumerate}
+ \item Hot H1 and H2 release $10(175-45)+40(125-65)=3\,700$.
+ \item Cold C3 and C4 need $20(155-20)+15(112-40)=3\,780$.
+ \item Every feasible design has HU$-$CU $=80$. At 13 K the pinch pair is 125 and 112\,\cel. H1 above the pinch gives $10(175-125)=500$ to C3, heating it from 112 to 137\,\cel. HU supplies $20(155-137)=360$.
+ \item One feasible network below the pinch splits H2 into two branches of 20 kW/K. Cool one from 125 to 65\,\cel{} to heat C3 from 52 to 112\,\cel. Cool the other from 125 to 71\,\cel{} to heat C4 from 40 to 112\,\cel.
+ \item H1 supplies $20(52-20)=640$ to preheat C3 and leaves at $125-640/10=61$\,\cel. CU removes $10(61-45)+20(71-65)=280$. Check $360-280=80$. W15 shows another layout. Exercise 3.2 uses 12.6 K.
+\end{enumerate}
+\resultplot{9}{W15. Chemical process and stream duties.}
 
+\worked{1.4 Two operating cases}{5--8}{16--19}
+\begin{enumerate}
+ \item For each OC close the reactor balance, then list the feed and product duties. Use 3\,000 h for OC1 and 4\,000 h for OC2.
+ \item Existing annual costs are $3\,000(820\cdot0.12+560\cdot0.04)=362\,400$ and $4\,000(540\cdot0.12+900\cdot0.04)=403\,200$.
+ \item Recover 400 in OC1 and 540 in OC2. The remaining (HU, CU) pairs are $(420,160)$ and $(0,360)$. Annual costs fall to $170\,400+57\,600=228\,000$, saving 537\,600 per year.
+ \item For each shared unit take the larger area. W17 gives $32+24+55.1=111.1$ m$^2$. Sum $100\,000(A_i/100)^{0.71}$ using the unrounded areas on W17. Payback $=146\,304/537\,600=0.27$ years. Compare the reduced areas of the other two layouts on W18--19.
+\end{enumerate}
+\resultplot{10}{W16. First layout, OC1.}
+\resultplot{11}{W16. First layout, OC2.}
+\resultplot{12}{W16. Recovered heat and utility duties.}
+\resultplot{13}{W17. Existing annual costs.}
+\resultplot{14}{W17. Annual costs after HR.}
+\resultplot{15}{W18. Second layout, OC1.}
+\resultplot{16}{W18. Second layout, OC2.}
+\resultplot{17}{W18. Second layout, duties.}
+\resultplot{18}{W19. Third layout, OC1.}
+\resultplot{19}{W19. Third layout, OC2.}
+\resultplot{20}{W19. Third layout, duties.}
 
+\worked{2.1 Temperature profiles}{20--22}{25--26}
+\begin{enumerate}
+ \item Label flow directions. Over the same duty the smaller $CP$ has the larger temperature change. Equal $CP$ gives parallel lines in countercurrent flow on the $T,\dot H$ diagram.
+ \item On the area axis the local heat flow per area is $k\Delta T$. Flatten each profile where the gap decreases. In co-current flow both outlets approach a common temperature.
+ \item For the derivation on W26, write the gap as a linear function of duty. Substitute $d\dot Q=k\Delta T\,dA$, separate $d(\Delta T)/\Delta T$ and integrate between the terminal gaps.
+\end{enumerate}
+\resultplot{21}{W25. Temperature profiles along the HEX.}
+\resultplot{22}{W26. Comparison of flow arrangements.}
 
+\worked{2.2 Double-pipe HEX}{23}{27--28}
+\begin{enumerate}
+ \item $\dot Q=1.5(4.18)(80-20)=376.2$. Hot outlet $=170-376.2/(2.2\cdot4.31)=130.32$\,\cel.
+ \item End gaps are $170-80=90$ and $130.32-20=110.32$ K. LMTD is 99.82 K, hence $kA=3.77$ kW/K.
+ \item Use $r_i=0.0075$ m, $r_o=0.010$ m and the clean resistances. With $k_i=552.23$ W/(m$^2$ K), $l=3\,770/(552.23\pi\cdot0.015)\simeq144.8$ m.
+ \item Add the fouling resistances on the same area basis. The new $k_i$ is 437.54, so $l'=182.79$ m. The increase is $(182.79/144.80-1)100=26.24\%$.
+\end{enumerate}
+\par\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\rowcolor{headerblue}Condition & $k_i$ [W/(m$^2$ K)] & $l$ [m]\\
+Clean & 552.23 & 144.80\\
+Fouled & 437.54 & 182.79
+\end{tabular*}
+\end{minipage}\par
 
+\worked{2.3 Combined heat and power}{24}{29}
+\begin{enumerate}
+ \item Convert 18 L/s to 0.018 m$^3$/s. With absolute pressures and temperatures, $\dot V_N=\dot V_G(T_N/T_G)(p_G/p_N)=0.0165$ m$^3$/s.
+ \item Use the unrounded flow. Fuel input $=\dot V_N(11.31)(3\,600)=673.0$ kW. Electrical efficiency $=185/673=27.5\%$.
+ \item Mass flow $=28(985)/3\,600=7.66$ kg/s. Use both heat sources, hence $T_5-T_2=9.6$ K. Useful heat $=302.3$. Overall efficiency $=(185+302.3)/673=72.4\%$.
+\end{enumerate}
+\resultplot{23}{W29. CHP energy balance.}
 
+\worked{Examples 3.1--3.5 Target calculations}{30--37}{44--52}
+\begin{enumerate}
+ \item In the two-stream case the limiting hot outlet rises by $50-20=30$ K. With $CP_h=5$, HR falls by 150 from 400 to 250. HU and CU rise by 150 to 450 and 400.
+ \item In the three-stream case existing HR is $7(54-20)=238$. The target from the 6 K cascade in Exercise 6.2 is 298. Subtract the extra 60 from both existing utilities, giving HU $=122$ and CU $=222$.
+ \item For Example 3.3 use the three actual HEX areas on W47. Cost each and sum to obtain 207\,400 CHF. In Example 3.4 distribute 151.1 m$^2$ equally among three units before costing. The estimate increases to 221\,100 CHF.
+ \item For Example 3.5 count five units. On W50--52 the interval areas sum to $7.4+10.05+45.83+25.53+3.02=91.83$ m$^2$. Thus $C_\text{HEN}=5(120\,000)[91.83/(5\cdot100)]^{0.71}\simeq180\,136$ CHF.
+\end{enumerate}
+\resultplot{24}{W44. Energy targets for both approaches.}
+\resultplot{25}{W44. Effect of increasing $\Delta T_{\min}$.}
+\resultplot{26}{W45. Existing plant and targets at 6 K.}
+\resultplot{27}{W46. Graphical construction of the CCs.}
+\resultplot{28}{W47. Heat transfer intervals.}
+\resultplot{29}{W47. Area and cost by interval.}
+\resultplot{30}{W48. Annual costs.}
+\resultplot{31}{W49. Comparison of cost estimates.}
+\resultplot{32}{W50. Five heat transfer intervals.}
 
+\worked{3.1 Composite curves}{38}{53--54}
+\begin{enumerate}
+ \item Draw verticals at the ends of the overlap. Read CU $\simeq91$, HR $\simeq419$ and HU $\simeq51$. The total hot and cold duties are therefore about 510 and 470.
+ \item Measure the smallest vertical separation, approximately 17 K. Mark the pinch (about 88\,\cel{} in the key). Label the upper region as a deficit and the lower one as a surplus.
+\end{enumerate}
+\resultplot{33}{W53. Read CU, HR and HU from the CCs.}
+\resultplot{34}{W54. Pinch and utility regions.}
 
+\worked{3.2 Chemical process}{39--41}{55--56}
+\resultplot{139}{W39. Present plant.}
+\resultplot{140}{W39. Stream requirements.}
+\resultplot{141}{W40. Fig. 3.9. Annual costs and optimum approach.}
+\begin{enumerate}
+ \item Existing HU $=20(155-85)=1\,400$. Existing CU $=40(98-65)=1\,320$.
+ \item Construct each CC from its own origin. The entries below are cumulative duties.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{rr|rr}
+\rowcolor{headerblue}$T_h$ [\cel]&$\dot H_h$ [kW]&$T_c$ [\cel]&$\dot H_c$ [kW]\\
+45&0&20&0\\
+65&200&40&400\\
+125&3\,200&112&2\,920\\
+175&3\,700&155&3\,780
+\end{tabular}
+\end{center}
+\begin{enumerate}[start=3]
+ \item Read 12.6 K from the minimum of the supplied cost curve. At 125\,\cel{} the cold CC must reach $125-12.6=112.4$\,\cel. Its cumulative duty is $2\,920+20(0.4)=2\,928$.
+ \item Shift the cold CC right by $3\,200-2\,928=272$. Hence CU $=272$, HR $=3\,700-272=3\,428$ and HU $=3\,780-3\,428=352$.
+ \item Both utilities fall by 1\,048 kW. Divide by the respective existing demands to obtain 74.9\% and 79.4\%. Of the existing HU, $20(112.4-85)=548$ is below the pinch. H1 transfers another $10(175-125)=500$ across it. W55 rounds the cold pinch to 112\,\cel{} in part e.
+\end{enumerate}
+\resultplot{35}{W56. Chemical process, graphical solution.}
 
+\section{3.3 Two streams \hfill W42--43}
+\resultplot{142}{W42. Stream profiles and HEX arrangement.}
+\resultplot{143}{W42. Process requirements.}
+\resultplot{144}{W43. Utility temperatures and prices.}
+\resultplot{145}{W43. Investment parameters.}
+\subsection{Calculation for individual HEXs}
+\begin{enumerate}
+ \item $CP_h=650/130=5$, $CP_c=700/35=20$ kW/K. The steeper hot line limits the cold end of HR. For a trial approach of 4 K the hot outlet after HR is $100+4=104$\,\cel.
+ \item CU $=5(104-70)=170$. HR $=650-170=480$. The cold outlet after HR is $100+480/20=124$\,\cel. HU $=700-480=220$.
+ \item Pair the countercurrent ends. Use $1/k=1/\alpha_h+1/\alpha_c$ with the coefficients on W42--43. Calculate each area separately.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{lrrrr}
+\rowcolor{headerblue}HEX & Gaps [K] & $\Delta T_m$ [K] & $k$ [W/(m$^2$ K)] & $A$ [m$^2$]\\
+CU &69, 55&61.74&95.24&28.91\\
+HR &76, 4&24.45&90.91&215.93\\
+HU &36, 25&30.17&833.33&8.75
+\end{tabular}
+\end{center}
+\begin{enumerate}[start=4]
+ \item For each area use $120\,000(A/100)^{0.71}$. Sum the three investments. With $Z=0.05$ and $n=8$, the annuity factor is 0.15472.
+ \item $C_\text{Op}=4\,000(220\cdot0.08+170\cdot0.01)=77\,200$ CHF/a. Add the annual investment. Repeat with another trial approach, changing all three duties and areas.
+\end{enumerate}
+\subsection{Cost curve by hand}
+Use the same method for every row. The CU inlet and outlet on W43 are 15 and 35\,\cel. For a trial approach $d$, the CU gaps are $65+d$ and 55 K.
+\begin{center}
+\begin{tabular}{rrrrr}
+\rowcolor{headerblue}$d$ [K]&HR [kW]&$C_\text{Op}$&$AC_\text{Inv}$&$C_\text{tot}$\\
+2 & 490 & 73\,600 & 47\,867 & 121\,467\\
+3 & 485 & 75\,400 & 45\,060 & 120\,460\\
+3.8 & 481 & 76\,840 & 43\,413 & 120\,253\\
+3.87 & 480.65 & 76\,966 & 43\,286 & 120\,252\\
+4 & 480 & 77\,200 & 43\,056 & 120\,256\\
+5 & 475 & 79\,000 & 41\,499 & 120\,499\\
+6 & 470 & 80\,800 & 40\,229 & 121\,029\\
+\end{tabular}
+\end{center}
+\par\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.23cm,y=1.75cm,font=\footnotesize]
+ \draw[->] (1.8,120)--(6.4,120) node[below left] {$d$ [K]};
+ \draw[->] (1.8,120)--(1.8,121.8) node[right] {$C_\text{tot}$ [kCHF/a]};
+ \foreach \x in {2,3,4,5,6} \draw (\x,120.025)--(\x,119.975) node[below] {\x};
+ \foreach \y in {120,120.5,121,121.5} {
+   \draw[gray!40] (1.8,\y)--(6,\y);
+   \node[left] at (1.8,\y) {\y};
+ }
+ \draw[thick,col3] plot[mark=*,mark size=1pt] coordinates {
+   (2,121.467) (3,120.460) (3.8,120.253) (3.87,120.252)
+   (4,120.256) (5,120.499) (6,121.029)};
+ \draw[->] (3.87,120.85) node[above] {3.87 K} -- (3.87,120.29);
+\end{tikzpicture}
+\end{minipage}\par
+All costs in the table are in CHF/a. Refine the spacing near the lowest point. Here the minimum is near 3.87 K, or 4 K to the nearest kelvin. The equal-area target uses a different investment estimate (Examples 3.3--3.5, W47--52).
 
+\worked{Examples 4.1 and 4.2 Stream splitting}{58--59}{66--67}
+\resultplot{146}{W58. Initial grid and pinch.}
+\resultplot{147}{W59. Streams below the pinch.}
+\begin{enumerate}
+ \item Above the pinch H2 and H3 both need a match. Only C1 leaves the pinch, so split C1. H1 starts at the pinch and belongs only to the lower region.
+ \item Below the pinch three hot streams are available, but their $CP$ values of 5, 2 and 3 are all smaller than 6. Split C1 below the pinch for the $CP$ rule.
+ \item To finish H1 use $5(70-25)=225$. The cold branch needs $CP=225/(65-15)=4.5$. The other branch has $6-4.5=1.5$ and needs $1.5(65-15)=75$. Supply 30 and 45 from the other hot streams. Remove the last 35 by CU.
+\end{enumerate}
+\resultplot{36}{W67. Stream split at the pinch.}
 
+\worked{4.1 HEN design}{63}{71--72}
+\resultplot{148}{W63. Stream duties above and below the pinch.}
+\begin{enumerate}
+ \item Mark $T_{h,P}=95$ and $T_{c,P}=80$\,\cel. Above the pinch match H2 to C3. H2 gives $3(170-95)=225$. C3 reaches $80+225/4=136.25$\,\cel{} and needs another 15.
+ \item H4 gives $1.5(150-95)=82.5$ to C1. C1 reaches $80+82.5/2=121.25$\,\cel. HU adds $2(135-121.25)=27.5$.
+ \item Below the pinch, C1 requires 120. Match H2 at the pinch for $3(95-60)=105$. Its cold partner enters this HEX at $80-105/2=27.5$\,\cel.
+ \item Preheat C1 from 20 to 27.5\,\cel{} with 15 from H4. This HEX is away from the pinch. H4 leaves at 85\,\cel{} and needs $1.5(85-30)=82.5$ CU. Total HU $=42.5$.
+\end{enumerate}
+\resultplot{37}{W72. Completed HEN.}
 
+\worked{Examples 5.1 and 5.2 Extraction}{73--74}{83--84}
+\begin{enumerate}
+ \item For pasteurisation remove the recuperator and follow the product through the buffer. Heating needs $5.4(125-20)=567$. Cooling releases $5.4(125-30)=513$.
+ \item For the plastics factory keep the catalytic converter. The waste air must reach 291\,\cel{} from 59\,\cel. The reaction raises it to 396.5\,\cel{} without an external heater. Use clean gas as a source down to ambient where useful. Retain hard targets for oil, water and fresh air.
+\end{enumerate}
+\resultplot{38}{W83. Hot and cold stream requirements.}
+\resultplot{39}{W84. Hard and soft targets.}
 
+\worked{5.1 Flash vaporization}{75--76}{85}
+\begin{enumerate}
+ \item Mass balance $2-1.89=0.11$ kg/s of vapour. Feed heating $=2(4.2)(115-40)=630$.
+ \item Concentrate cooling $=1.89(4.2)(85-60)=198.45$. Vapour cooling $=0.11(2)(85-80)=1.10$. Condensation $=0.11(2\,300)=253$.
+ \item Existing feed preheat $=2(4.2)(70-40)=252$. Hence HU $=630-252=378$ and CU $=198.45+1.10+253-252=200.55$.
+\end{enumerate}
+\courseplot{flash}{Feed, concentrate and vapour at the flash vessel.}
+\resultplot{40}{W85. Flash vaporization, stream duties.}
 
+\worked{5.2 Specialty chemicals}{78--79}{88}
+\resultplot{149}{W78. Existing plant before stream extraction.}
+\begin{enumerate}
+ \item Trace each stream past the existing exchangers. Retain the process temperatures at production equipment. Leave the unspecified reactor heater outside the balance.
+ \item Cold duties are $9(120-30)=810$ and $20(100-70)=600$. Hot duties are $5(180-90)=450$ and $10(130-30)=1\,000$.
+ \item Cooling exceeds heating by 40. For unchanged requirements CU must exceed HU by 40.
+\end{enumerate}
+\resultplot{41}{W88. Specialty chemicals, process flows.}
+\resultplot{42}{W88. Extracted streams.}
 
+\worked{5.3 Spray drying}{81--82}{91--92}
+\resultplot{150}{W82. Spray dryer and fluidized beds.}
+\begin{enumerate}
+ \item Separate the air branches. Convert t/h to kg/s by dividing by 3.6. For the feed $CP=(7.5/3.6)3.1=6.46$ kW/K. Heating to 75\,\cel{} needs $6.46(75-50)\simeq161.5$.
+ \item For primary air $CP=(80/3.6)(1.0151)=22.56$ kW/K. The duty is $22.56(190-20)\simeq3\,835$. Repeat for each target. Keep the waste air available down to ambient.
+ \item Below the useful recovery range, waste air can cool by mixing with the surroundings. Mark this part soft. Heat compatible air branches together up to the first required outlet.
+\end{enumerate}
+\resultplot{43}{W91. Spray dryer, process requirements.}
+\resultplot{44}{W92. Combined hot air supply.}
 
+\worked{Examples 6.1 and 6.2 Utilities}{93--98}{108--112}
+\begin{enumerate}
+ \item For the chemicals process shift by 7 K. In the first two intervals the signed duties are $-5(46)=-230$ and $4(4)=16$. Subtract each signed duty from the previous residual to obtain a first-pass minimum of $-140$. Add 140 HU and read 180 CU.
+\end{enumerate}
+\resultplot{45}{W93. Example 6.1, stream data.}
+\resultplot{46}{W108. Fig. 6.1. Original and shifted CCs.}
+\resultplot{47}{W109. Fig. 6.2. Solved problem table.}
+\par\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\rowcolor{headerblue}$T^*$ [\cel] & $\Delta\dot H$ [kW] & First [kW] & Final [kW]\\
+173 & & 0 & 140\\
+127 & $-230$ & 230 & 370\\
+123 & 16 & 214 & 354\\
+107 & $-96$ & 310 & 450\\
+83 & 336 & $-26$ & 114\\
+\rowcolor{notebg}77 & 114 & $-140$ & 0\\
+37 & $-40$ & $-100$ & 40\\
+23 & $-140$ & 40 & 180
+\end{tabular*}
+\end{minipage}\par
+\resultplot{48}{W110. Fig. 6.3. First and corrected cascades.}
+\resultplot{49}{W111. Fig. 6.4. GCC from the corrected cascade.}
+The corrected cascade reaches zero at $T^*=77$\,\cel. Undo the shift to obtain 84\,\cel{} on the hot side and 70\,\cel{} on the cold side.
+\subsection{Example 6.2 Utility placement}
+\resultplot{50}{W97. Example 6.2, available utilities.}
+\resultplot{51}{W97. Process CCs before utility placement.}
+\begin{enumerate}
+ \item The original annual bill is $5\,000(140\cdot0.08+66\cdot0.04)=69\,200$ CHF.
+ \item Replace 50 of steam duty with waste steam. Use 50 for building heating and 11 for river water, leaving 5 for brine. The new costs are $5\,000(50\cdot0.005+90\cdot0.08)=37\,250$ and $5\,000(61\cdot0.005+5\cdot0.04)=2\,525$. Save 29\,425 CHF/a.
+\end{enumerate}
+\resultplot{52}{W112. Fig. 6.5. Utility placement on the GCC.}
+\par\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\rowcolor{headerblue}Utility & Duty [kW] & Cost [CHF/a]\\
+Waste steam & 50 & 1\,250\\
+5 bar steam & 90 & 36\,000\\
+Building heating water & 50 & 1\,250\\
+River water & 11 & 275\\
+Brine & 5 & 1\,000\\
+\rowcolor{notebg}Total & & 39\,775
+\end{tabular*}
+\end{minipage}\par
 
+\worked{Example 6.4 Five streams}{100--101}{115--116}
+\begin{enumerate}
+ \item At 14 K the hot pinch is 84\,\cel{} and the cold pinch is 70\,\cel. Above it the cold demand is $1\,000+2.5(100-70)=1\,075$. Available heat is $2(260-84)+4(120-84)=496$. HU is 579 and CU $=579+790-1\,175=194$.
+ \item At the shifted waste steam level of 104\,\cel{} the actual cold temperature is 97\,\cel{} and the hot temperature is 111\,\cel. Higher temperatures need $10(170-97)+2.5(100-97)-2(260-111)-4(120-111)\simeq404$. With the unrounded steam temperature W115 gives 402 from 11 bar steam and 177 from waste steam.
+ \item Cooling water at 12\,\cel{} can cool the last hot stream only to 26\,\cel. Refrigeration takes $2(26-10)=32$. Cooling water takes 162. The annual saving is $312\,840-184\,770=128\,070$ CHF.
+\end{enumerate}
+\resultplot{53}{W115. Utility duties at 14 K.}
+\resultplot{54}{W116. Initial utility system.}
+\resultplot{55}{W116. CCs and GCC before adding utilities.}
+\resultplot{56}{W116. Revised utility system.}
 
+\worked{6.1 Utility temperatures}{102}{117}
+\begin{enumerate}
+ \item Exclude the pocket. Read total HU $=4\,950$ and CU $=750$. The lower steam level covers 1\,750, leaving $4\,950-1\,750=3\,200$.
+ \item With $\Delta T_\text{min}=10$ K add 5 K to 155 and 285\,\cel{} for HU. Subtract 5 K from 45\,\cel{} for CU. Real temperatures are 160, 290 and 40\,\cel.
+\end{enumerate}
+\resultplot{57}{W117. Required utility duties.}
+\resultplot{58}{W117. Limiting utility temperatures.}
 
+\worked{6.2 Three-stream cascade}{103--106}{118--121}
+\resultplot{151}{W103. Stream duties and heat capacity flow rates.}
+\begin{enumerate}
+ \item Shift H1 and H2 down by 3 K, C1 up by 3 K. Include the kink at 27\,\cel. Between 83 and 57\,\cel{} the deficit is $(7-2)(83-57)=130$.
+ \item Subtract each interval duty going downwards. The lowest first-pass residual is $-122$. Start again with 122 HU.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{rrrrr}
+\rowcolor{headerblue}$T^*$ [\cel]&$\sum CP_c-\sum CP_h$&$\Delta\dot H$&First&Final\\
+87 & & &0&122\\
+83 &$-2$&$-8$&8&130\\
+\rowcolor{notebg}57 &5&130&$-122$&0\\
+27 &$-5$&$-150$&28&150\\
+23 &$-3$&$-12$&40&162\\
+17 &$-10$&$-60$&100&222
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=.029cm,y=.045cm,font=\footnotesize]
+ \draw[->] (0,0)--(252,0) node[below left] {$\Delta\dot H$ [kW]};
+ \draw[->] (0,0)--(0,100) node[right] {$T^*$ [\cel]};
+ \foreach \x in {50,100,150,200} \draw (\x,1)--(\x,-1) node[below] {\x};
+ \foreach \y in {17,27,57,87} \draw (0,\y)--(-3,\y) node[left] {\y};
+ \draw[thick,col3] (122,87)--(130,83)--(0,57)--(150,27)--(162,23)--(222,17);
+ \fill[red] (0,57) circle (2pt) node[right] {Pinch};
+ \node[above] at (122,87) {HU 122};
+ \node[above] at (222,17) {CU 222};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[start=3]
+ \item Plot the final residuals against $T^*$. The real pinch pair is 60 and 54\,\cel. Check HR $=420-122=520-222=298$.
+\end{enumerate}
+\resultplot{59}{W118. Fig. 6.9. Original and shifted CCs.}
+\resultplot{60}{W119. Fig. 6.10. Solved problem table.}
+\resultplot{61}{W120. Fig. 6.11. Energy cascade.}
+\resultplot{62}{W121. GCC at 6 K.}
 
+\worked{6.3 Two distillation columns}{107}{122--125}
+\begin{enumerate}
+ \item Shift by 2.5 K. Retain the 1 K intervals representing the phase changes. In the top interval the net duty is $(1\,200+20)1=1\,220$.
+ \item In descending order subtract $1\,220,80,-300,770,-120,190$. Starting at zero gives $-1\,220,-1\,300,-1\,000,-1\,770,-1\,650,-1\,840$.
+ \item Supply 1\,840 at the top. The pinch occurs at $T^*=-21.5$\,\cel. Continue from zero with $-1\,190,150,0,-800$. The residuals are $1\,190,1\,040,1\,040,1\,840$. Thus HU and CU are equal.
+\end{enumerate}
+\resultplot{63}{W107. Columns and condensers.}
+\resultplot{64}{W107. Stream data for both columns.}
+\resultplot{65}{W122. Original and shifted CCs.}
+\resultplot{66}{W123. Solved problem table.}
+\resultplot{67}{W124. First and corrected cascades.}
+\resultplot{68}{W125. GCC with the pinch below zero.}
 
+\worked{7.1 Choosing an ECU}{135--136}{150--152}
+\subsection{7.1.1 ECU selection}
+Table 7.17 (W150). Compare the typical thermal and electrical sizes separately. The heating range refers to the heat supplied by the unit.
+\par\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\rowcolor{headerblue}ECU & MW$_{\mathrm{th}}$ & MW$_{\mathrm{el}}$ & Heating range [\cel]\\
+Gas turbine & 2--30 & 1--20 & 100--500\\
+ICE CHP & 0.2--5 & 0.2--5 & 100--300 and $<80$
+\end{tabular*}
+\end{minipage}\par
+\begin{enumerate}
+ \item Mark the pinch, pockets and temperature ranges. For a heating deficit test whether the engine cooling and exhaust profiles both fit above the pinch.
+ \item In a and b the key fits a 1 MW combustion engine and a 10 MW gas turbine. In c and d match low-temperature surplus to higher demand with HPs of 1 MW and 800 kW. Check both ends on W152.
+\end{enumerate}
+\par\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\rowcolor{headerblue}GCC & ECU & Size\\
+a & Combustion engine & 1 MW\\
+b & Gas turbine & 10 MW\\
+c & Heat pump & 1 MW\\
+d & Heat pump & 800 kW
+\end{tabular*}
+\end{minipage}\par
+\subsection{7.1.2--7.1.3 Integration and sizing}
+Read the horizontal duty on each GCC. The scale in b is MW. In a, c and d, divide the reading in kW by 1\,000 to obtain MW. Keep both heat pump levels on the feasible side of the curve.
+\resultplot{69}{W152. (a) Combustion engine, 1 MW.}
+\resultplot{70}{W152. (b) Gas turbine, 10 MW.}
+\resultplot{71}{W152. (c) Heat pump, 1 MW.}
+\resultplot{72}{W152. (d) Heat pump, 800 kW.}
+\subsection{7.1.4 Near pinch}
+Compare the process pinch at 45\,\cel{} with the near pinch between 75 and 82\,\cel.
+In e, the sink at 50\,\cel{} accepts only about 240 kW across the process pinch. At the near pinch the evaporator can instead use about 1\,000 kW from a pocket. Replace that pocket duty with low-pressure steam and compare the saved high-pressure steam with the new steam and electricity costs.
 
+\resultplot{73}{W152. (e) Heat pump across the near pinch.}
 
+\worked{Example 8.1 Subsystems}{158--159}{169}
+\begin{enumerate}
+ \item Draw a line at the pinch. On each side count active streams including the utilities. Trace the matches to identify independent groups.
+ \item For process a, $(5-2)+(3-1)=5$ units. For b, $(3-1)+(6-2)=6$. Assuming one group on each side would overestimate both by one.
+\end{enumerate}
+\resultplot{74}{W158. Count streams on each side of the pinch.}
+\resultplot{75}{W158. Process a, MER HEN.}
+\resultplot{76}{W159. Process b, MER HEN.}
+\resultplot{77}{W169. Subsystems and minimum unit counts.}
+
+\worked{Example 9.2 Split GCC}{186--188}{194--197}
+\begin{enumerate}
+ \item Mark each process pinch. Read the HU and CU intercepts before moving either curve. Mark only heat left after internal HR.
+ \item Mirror the source profile. Slide the profiles until the loop drawn between them still satisfies both temperature approaches. For the illustrated construction each process contributes 10 K of the required 20 K gap.
+ \item Read the 800 kW overlap. Enter $85\to118$\,\cel{} on the source side and $118\to85$\,\cel{} on the sink side. Check the balances using the same 800 kW on both sides.
+\end{enumerate}
+\resultplot{78}{W194. Individual CCs and GCCs.}
+\resultplot{79}{W195. Targets before coupling.}
+\resultplot{80}{W195. Source and sink on the same axes.}
+\resultplot{81}{W196. Targets with the intermediate loop.}
+\resultplot{82}{W197. Intermediate loop temperatures.}
+
+\section{10.1 Four streams \hfill W214--215}
+\resultplot{152}{W214. OC1, stream data.}
+\resultplot{153}{W214. OC2, stream data.}
+\resultplot{154}{W214. Utilities for both OCs.}
+\subsection{Hand calculation at 35 K}
+Use the approach in the lecture design to compare the two OCs. All duties in this calculation and the result table are in MW.
+\begin{enumerate}
+ \item OC1 releases $50(280-50)/1\,000+70(210-100)/1\,000=19.2$. Demand is $40(190-30)/1\,000+60(280-150)/1\,000=14.2$.
+ \item At the 210/175\,\cel{} pinch, H1 supplies 3.5 to C2 above the pinch. C2 needs $60(280-175)/1\,000-3.5=2.8$ HU. C1 needs 0.6 HU above the pinch.
+ \item Below it, H1 supplies 5.8 to C1 and H2 supplies 1.5 to C2. Cool H1 by 2.2 and H2 by 6.2. Thus HR $=10.8$, HU $=3.4$ and CU $=8.4$.
+ \item OC2 releases $60(290-80)/1\,000+50(180-110)/1\,000=16.1$. Its demand is $40(300-160)/1\,000+60(130-70)/1\,000=9.2$.
+ \item H1 heats C1 up to $290-35=255$\,\cel{} and then heats C2. Recover $40(255-160)/1\,000=3.8$ and $60(130-70)/1\,000=3.6$. Hence HU $=1.8$ and CU $=16.1-7.4=8.7$.
+ \item Annual HU is $3.4(4\,664)+1.8(3\,336)$ MWh. Use 8.4 and 8.7 for CU. Multiply by 30 and 3 CHF/MWh respectively. H1 serves C2 then C1 in OC1, but C1 then C2 in OC2. This is why resequencing permits more reuse.
+\end{enumerate}
+\par\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\rowcolor{headerblue}OC & Hot [MW] & Cold [MW] & HR & HU & CU\\
+1 & 19.2 & 14.2 & 10.8 & 3.4 & 8.4\\
+2 & 16.1 & 9.2 & 7.4 & 1.8 & 8.7
+\end{tabular*}
+\end{minipage}\par
+\courseplot{reuse}{Shared matches in black and OC-specific connections in colour.}
+
+\worked{11.1 Brewery}{227--228}{230}
+\begin{enumerate}
+ \item Place the mash tun, wort boiler and whirlpool operations on separate rows. Count transfers and cleaning. The single production sequence shown ends at 490 min.
+ \item Repeat it every 360 min. The overlap is $490-360=130$ min. Check each equipment row independently.
+ \item The boiler is occupied for 280 min, leaving $360-280=80$ min spare. At 360 min a SROP suffices. Below 280 min the boiler would be needed twice simultaneously.
+\end{enumerate}
+\resultplot{83}{W230. Brewery schedule and heat duties.}
+
+\worked{12.1 Rescheduling in a brewery}{233--234}{237}
+\begin{enumerate}
+ \item Compare the wort cooling interval with the early demand for brewing water. Mashing has no simultaneous source.
+ \item Use wort cooling to heat brewing water to 76\,\cel. Store the water until mashing. The buffer decouples production from use. Check storage time and water quality.
+\end{enumerate}
+\resultplot{84}{W234. Wort cooler and brewing water circuit.}
+\resultplot{85}{W234. Timing of one batch.}
+
+\worked{Example 13.1 Nutrient salt}{238--241}{252--253}
+\begin{enumerate}
+ \item Draw the solvent, vapour, base and reaction mixture separately on the process diagram. Keep evaporation and condensation as separate duties.
+ \item Transfer the start and end times to the Gantt chart. Cut it at each change. In TS1 the solvent alone needs $7(80-20)=420$. In TS2 the vapour alone gives heat. Neither slice permits direct HR.
+ \item In TS3 list only simultaneous streams. Compare the hottest available source with the cold target plus the required approach before assigning a duty.
+\end{enumerate}
+\resultplot{86}{W252. Nutrient salt, process requirements.}
+\resultplot{87}{W253. Heating and cooling by time slice.}
+
+\worked{13.1 Defrosting apple pulp}{245--247}{257, W259}
+\resultplot{155}{W245. Single batch, four time slices.}
+\resultplot{156}{W246. Process layout for apple pulp.}
+\begin{enumerate}
+ \item For a single batch the substitute stream needs $620.6(0.75)=465.45$ kWh. Preheating needs $1\,497.3(1-0.75)=374.33$ kWh.
+ \item Vapour appears from 1 to 1.75 h. Sum desuperheating, condensation and subcooling to get $10.5+2\,101.8+184.8=2\,297.1$. It arrives after preheating ends. Recompression can raise the condensation temperature to supply evaporation.
+ \item Offset successive batches by 0.75 h. During the first 0.25 h of the repeating pattern, defrosting and preheating coincide with vapour. In the next 0.50 h preheating has stopped. Rebuild the stream list for each slice.
+\end{enumerate}
+\resultplot{88}{W257. Apple pulp, stream requirements.}
+\resultplot{89}{W259. Overlapping batches, TS1 and TS2.}
+
+\section{13.2 Batch rectification \hfill W248--249}
+\subsection{Direct HR at 6 K}
+\begin{enumerate}
+ \item Mark $0,0.5,3,3.5,4,6,7,8,9$ h. Keep the idle half hour from 3.5 to 4 separate. The active slices are numbered without this gap.
+ \item From 0 to 0.5 h overhead cooling provides 160. Feed at $CP=10$ warms from 40 to 56\,\cel. The overhead cannot supply bottom heating at 110\,\cel.
+ \item From 0.5 to 3 h the overhead and intermediate product release $160+140=300$. The bottom product can cool to $40+6=46$\,\cel, giving $3(110-46)=192$. Check the internal pinch as well.
+ \item At the 80/74\,\cel{} boundary the feed still needs $10(95-74)=210$. Only the bottom product above 80\,\cel{} can supply $3(110-80)=90$. Thus at least 120 HU is needed for the feed and HR is $550-120=430$.
+ \item After 3 h the feed has stopped. From 4 to 6 h the reactor feed has no source. From 6 to 7 h reactor cooling and product cooling can supply the whole $8(90-50)=320$. After 7 h there is no sink.
+ \item Direct HR per batch is $160(0.5)+430(2.5)+320(1)=1\,475$ kWh. At $2(5)(48)=480$ batches/a both utilities fall by 708 MWh/a. Remaining HU and CU are $1\,521.6-708=813.6$ and $1\,684.8-708=976.8$ MWh/a. Savings are $708(60+6)=46\,728$ CHF/a.
+\end{enumerate}
+\resultplot{90}{W249. Rectification, stream requirements.}
+\resultplot{91}{W249. Annual utility demand before HR.}
+\par\noindent\begin{minipage}{\linewidth}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\rowcolor{headerblue}Time [h] & HR [kW] & Duration [h] & HR [kWh]\\
+0--0.5 & 160 & 0.5 & 80\\
+0.5--3 & 430 & 2.5 & 1\,075\\
+3--6 & 0 & 3 & 0\\
+6--7 & 320 & 1 & 320\\
+7--9 & 0 & 2 & 0\\
+\rowcolor{notebg}Batch & & 9 & 1\,475
+\end{tabular*}
+\end{minipage}\par
+
+\worked{Example 14.1 Storage levels}{271--272}{280--281}
+\resultplot{157}{W271. Available sources and sink over time.}
+\begin{enumerate}
+ \item Test the proposed single loop against H2 at its inlet. H2 cannot reach the top storage level, even though H1 can.
+ \item Mark the H2 boundary at 130\,\cel{} and 1.4 MWh. Choose the intermediate point in the shaded assignment zone, e.g. 122\,\cel.
+ \item Draw two loops with that shared temperature. Allocate each stream to a feasible layer and read its horizontal duty. Verify each terminal approach.
+\end{enumerate}
+\resultplot{92}{W280. Single loop, limiting stream H2.}
+\resultplot{93}{W281. Two loops with an intermediate level.}
+
+\part{Laboratory and case study}
+\section{Single HEX \hfill W291--295}
+For each of the four measurement sheets enter the actual inlet and outlet readings. The sheets leave them blank.
+\begin{enumerate}
+ \item Convert flows to kg/s. Calculate $CP_h$ and $CP_c$. Plot both lines over the same transferred duty, using the flow arrows to pair the ends.
+ \item Compare $CP_h(T_{h,i}-T_{h,o})$ with $CP_c(T_{c,o}-T_{c,i})$. Inspect losses or readings if they differ.
+ \item Use the measured gaps for the LMTD. For the 4 m$^2$ HEX calculate $k=\dot Q/(4\Delta T_m)$ with consistent units.
+\end{enumerate}
+\resultplot{94}{W291. Single HEX, end temperatures and balances.}
+
+\worked{Coupling two HEXs}{298--303}{305--306}
+\begin{enumerate}
+ \item Divide all water duties by the same $c_p$. The hot stream offers $0.7(40-20)=14$. C1 needs $0.75(36-24)=9$ and C2 needs $0.3(24-10)=4.2$.
+ \item If C2 is heated first, the hot stream falls to $40-4.2/0.7=34$\,\cel. It can no longer heat C1 to 36\,\cel.
+ \item Supply C1 first at the high temperature level. Then supply C2. Check the actual HEX outlets and bypass mixing on W306. The upper bound from the energy balance alone is $13.2c_p$.
+\end{enumerate}
+\resultplot{95}{W305. Option 1, heat transfer across the pinch.}
+\resultplot{96}{W305. Option 1, HEX profiles.}
+\resultplot{97}{W306. Option 2, corrected connections.}
+\resultplot{98}{W306. Option 2, HEX profiles.}
+
+\worked{Metal processing, present state}{308--310}{311--312}
+\begin{enumerate}
+ \item Balance the water circuits separately. On W312 the first exchanger gives $T_4=15+1.2(65-50)=33$\,\cel. Mixing gives $T_5=(1.2\cdot50+3.6\cdot55)/4.8=53.75$\,\cel.
+ \item DHW needs $4.2(60-33)=113.4$. Heating water needs $4.2[13.5(55-45)-3.6(65-55)]=415.8$. HU is 529.2. The recooler removes $4.2[4.8(53.75-40)+19(30-25)]=676.2$.
+ \item Convert the tariffs to CHF/kWh. Heating costs $529.2(2\,500)(0.080)=105\,840$. Cooling costs $676.2(2\,500)(0.015)=25\,357.50$. Total 131\,197.50 CHF/a.
+\end{enumerate}
+\resultplot{99}{W312. Metal processing, present state.}
+
+\part{Old examinations}
+\worked{SS17 Container washing}{338--340}{341--343}
+\begin{enumerate}
+ \item Set the boundary around the washer. Incoming water leaves as wastewater or as additional moisture in the exhaust. On a dry air basis,
+ \[\dot m_\text{WW}=0.333-1.55(0.055-0.0092)=0.262\ \mathrm{kg/s}.\]
+ \item Use the given $h=1.0T+X(2\,500+1.9T)$ with $T$ in \cel. At 20 and 42\,\cel{} obtain 43.4 and 183.9 kJ/kg dry air.
+ \item Add the enthalpy increase of air, container heating, wastewater enthalpy and 40 kW losses. Subtract incoming water enthalpy and 113.5 kW electrical input.
+ \[\begin{aligned}
+ \dot Q_\text{CW}&=1.55(183.9-43.35)+0.083(1.7)(30)\\
+ &\quad+0.262(4.2)(50)+40\\
+ &\quad-0.333(4.2)(60)-113.5\simeq119.7.
+ \end{aligned}\]
+ \item For the complete FS17 task use $0.333(4.2)(60-12)=67.1$ for DHW. Wastewater and exhaust are soft. Draw the CCs at 10 K. Read about 37 HR and $119.7+67.1-37\simeq150$ HU. Consider a HP from exhaust to washing water for the remaining deficit.
+\end{enumerate}
+\resultplot{100}{W343. Washer balance boundary.}
+
+\worked{SS18 Fruit spirit liquor}{344--345}{346--348}
+\begin{enumerate}
+ \item During evaporation no feed enters. The tank mass decreases at the vapour flow rate, $dm_B/dt=-\dot m_D$.
+ \item Steam and stirring supply energy. Vapour and losses remove it. For the tank boundary,
+ \[\begin{aligned}
+ \frac{d(m_B c_p T_B)}{dt}&=kA(T_\text{HS}-T_B)+P_\text{St}\\
+ &\quad-\dot m_D h_D-\dot Q_\text{loss}.
+ \end{aligned}\]
+ \item The chiller lift is 40 K. $COP_\text{ch}=0.5(280/40)=3.5$. Input $=140/3.5=40$ kW. Raising the evaporation temperature reduces the lift if cooling remains feasible.
+ \item With the stated approximation the tank stores $10(1.2)(18-12)=72$ kWh.
+\end{enumerate}
+\resultplot{101}{W348. Distillation, chiller and storage.}
+
+\worked{SS19 Solvent separation}{349--350}{351--354}
+\begin{enumerate}
+ \item Evaporate at $-15-5=-20$\,\cel{} and condense at $34+1=35$\,\cel. $COP_\text{ch}=0.5(253/55)=2.3$.
+ \item $P_\text{el}=278/2.3=120.87$ kW. At 3\,000 h/a this gives 362.61 MWh/a and $362.61(80)\simeq29\,009$ CHF/a. \wrn W353 changes 120.87 to 121.87 in the next line. Keep the power from the division.
+ \item Before condensation $\dot m=(9\,700+1\,000)/3\,600$. HR $=(10\,700/3\,600)1.09(55-10)=145.8$.
+ \item After removing 700 kg/h, the return flow is 10\,000 kg/h. Thus $T_6=-5+145.8/(1.09\cdot10\,000/3\,600)=43.15$\,\cel. Steam supplies $(10\,000/3\,600)1.09(155-43.15)=338.7$.
+ \item Gas volume $=338.7(3\,000)/(0.85\cdot11)=108\,674$ normal m$^3$/a. Gas costs $338.7(3)(50)/0.85=59\,771$ CHF/a.
+ \item The end gaps are $55-43.15$ and $10-(-5)$ K. With the mean of 13.4 K used in the key and $k=0.05$ kW/(m$^2$ K), $A=145.8/(0.05\cdot13.4)=217.6$ m$^2$.
+ \item Avoided cooling and heating cost $145.8(3)(80/2.3+50/0.85)=40\,943$ CHF/a. Payback $=217\,600/40\,943=5.3$ years.
+\end{enumerate}
+\resultplot{102}{W352. Dryer and solvent recovery circuit.}
+
+\worked{SS19 Plastics factory}{355--358}{359--362}
+\begin{enumerate}
+ \item Multiply seasonal duties by their own hours. P1 uses 188 and district heating about 1\,828 MWh/a. Gas input is $(188+1\,828)/0.87\simeq2\,317$ MWh/a. Multiply by 55 CHF/MWh.
+ \item For the first variant recover $2.1(1.03)(141.5-70)=154.7$. End gaps 71.5 and 20 K give 40.4 K LMTD.
+ \item $k=(1/50+1/2\,000)^{-1}=48.8$ W/(m$^2$ K). Round $154\,700/(48.8\cdot40.4)$ up to 79 m$^2$.
+ \item Investment $=79(500)=39\,500$ CHF. Savings $=1\,880(0.1547)(55)/0.87\simeq18\,386$ CHF/a. Payback is about 2.1 years.
+ \item Repeat at 125\,\cel{} inlet. HR becomes 119, the LMTD 34.6 K and area 71 m$^2$. The smaller investment has a longer payback of about 2.5 years.
+\end{enumerate}
+\resultplot{103}{W359. Seasonal operating hours and energy.}
+\resultplot{104}{W360. First variant, temperature profile.}
+\resultplot{105}{W361. Second variant, temperature profile.}
+
+\section{FS17 ProcInt}
+\worked{1--3 Profiles, balances and splitting}{363--365}{380--382}
+\begin{enumerate}
+ \item With $CP_1=4CP_2$, fluid 2 changes temperature four times as much as fluid 1. Place the inlets using the arrows. Draw the steeper profile for fluid 2 and reduce the local slope as the gap closes.
+ \item Use the column boundary on W381. Cancel internal flows. Include $\dot Q_L$ if heat losses are counted. If the condenser lies inside the boundary, include its cooling duty as well. For feed F, distillate D and residue R,
+ \[\begin{aligned}
+ \dot m_F&=\dot m_D+\dot m_R,\\
+ \dot m_F\omega_F&=\dot m_D\omega_D+\dot m_R\omega_R,\\
+ \dot m_F h_F+\dot Q_S&=\dot m_D h_D+\dot m_R h_R+\dot Q_L.
+ \end{aligned}\]
+ \item Below the pinch a cold $CP=20$ cannot be matched directly to hot $CP=10$ at the limiting gap. Split the incoming cold stream into two branches of 10. For the matched branch the permitted 10 K change gives 100 kW.
+\end{enumerate}
+\resultplot{106}{W380. Temperature profiles.}
+\resultplot{107}{W381. Tank balance boundary.}
+\resultplot{108}{W382. Stream split below the pinch.}
+
+\worked{4--6 Split GCC, extraction and batches}{366--370}{383--387}
+\begin{enumerate}
+ \item Mark the HU and CU endpoints of each GCC first. For a 20 K approach allow 10 K on each side of the IL. Read the feasible overlap as about 790 kW.
+ \item For pasteurisation use fresh water $12\to40$\,\cel, then sugar solution $40\to75$ and $75\to12$\,\cel. Remove the existing preheater. For the wastewater case keep $10\to65$\,\cel{} as hard and $37\to20$\,\cel{} as soft.
+ \item Do not change the dryer internals. Take its exhaust, cooling circuit and steam requirement at the indicated boundary. Preserve humidity and phase information.
+ \item Read the two uncovered ends of the ISSP on W387. The remaining HU and CU are each about 2\,000 kWh. Convert utility levels back from 122 and 15\,\cel{} with the appropriate half-shift.
+\end{enumerate}
+\resultplot{109}{W383. Split GCC and intermediate loop.}
+\resultplot{110}{W384. Pasteurisation, process diagram.}
+\resultplot{111}{W384. Pasteurisation, stream table.}
+\resultplot{112}{W385. Wastewater, process diagram.}
+\resultplot{113}{W385. Wastewater, stream table.}
+\resultplot{114}{W386. Dryer, process boundary.}
+\resultplot{115}{W386. Dryer, stream table.}
+\resultplot{116}{W387. ISSP and residual utilities.}
+
+\worked{7--8 Washer and chemical plant}{372--379}{388--398}
+\begin{enumerate}
+ \item Use the washer balance above. For the chemical plant calculate $CP$ before and after mixing. The feeds have duties $2.5(60-20)=100$ and $9.4(110-70)=376$.
+ \item Products release $5(90-20)=350$ and $4.4(130-60)=308$. The CC overlap is about 370. Subtract it to obtain HU $=106$ and CU $=288$.
+ \item Existing utility costs are $7(282\cdot80+463.2\cdot10)=190\,344$ CHF/a. At the target they are $7(106\cdot80+288\cdot10)=79\,520$ CHF/a. Savings are 110\,824 CHF/a.
+ \item Assign process matches from the pinch. Compare the MER design and the alternative on W397--398 using HR area, utility area and additional utility duties separately.
+\end{enumerate}
+\resultplot{117}{W389. Washer, process flows.}
+\resultplot{118}{W391. Washer, balance boundary.}
+\resultplot{119}{W391. Washer, stream table.}
+\resultplot{120}{W392. Washer, CCs at 10 K.}
+\resultplot{121}{W394. Chemical plant, process flows.}
+\resultplot{122}{W394. Chemical plant, stream table.}
+\resultplot{123}{W395. Chemical plant, energy targets.}
+\resultplot{124}{W397. MER HEN.}
+\resultplot{125}{W398. Alternative HEN.}
+
+\section{AS20 Pinch Analysis}
+\worked{1--2 Heat transfer and distillates}{399--402}{415--416}
+\begin{enumerate}
+ \item Apply the profile construction on W380. During heating the tank receives steam and stirring power and loses heat. Omit the vapour outlet term until evaporation starts.
+ \item With the printed 280 and 317 K, $COP_\text{ch}=0.45(280/37)=3.41$. Hence $P_\text{el}\simeq41.1$ kW, or about 1\,973 CHF/a at $2(200)$ h and 0.12 CHF/kWh. W416 rounds $280/37$ to 8 before multiplying and obtains 39 kW.
+ \item Here use the specified $c_p$. Capacity $=10(1\,000)(4.2)(6)/3\,600=70$ kWh. Only $140-105=35$ kW is available for charging. Time $=70/35=2$ h.
+\end{enumerate}
+\resultplot{126}{W400. Distillation and storage.}
+\resultplot{127}{W415. HEX temperature profiles.}
+
+\worked{3--5 Utilities and process requirements}{403--406}{417--418}
+\begin{enumerate}
+ \item The duties are the same as Exercise 6.1, but the approach is 30 K. Add 15 K to 285 and 155\,\cel{} and subtract it from 45\,\cel. Supply 3\,200 at 300\,\cel, 1\,750 at 170\,\cel{} and remove 750 at 30\,\cel.
+ \item With the actual steam levels mark the additional pinch at 225\,\cel. Start at the process pinch because condensing steam is flexible.
+ \item After dissolution, $1\,200+1\,800=3\,000$ kg/h of solution undergo heating and cooling. Use the process targets on W418. For the split GCC use the same construction as FS17 question 4.
+\end{enumerate}
+\resultplot{128}{W417. Utility levels at 30 K.}
+\resultplot{129}{W417. Additional pinch at 225\,\cel.}
+\resultplot{130}{W418. Solution preparation, stream table.}
+\resultplot{131}{W418. Split GCC and intermediate loop.}
+
+\worked{6 Plastics factory}{407--410}{419--421}
+\begin{enumerate}
+ \item Cold demand is $2.06(290-60)+10.5(70-50)=683.8$. Available exhaust heat is $2.06(370-70)=618$. Compressor cooling adds 100.
+ \item At the 70/50\,\cel{} pinch recover 618. HU is $683.8-618=65.8$ and CU is 100. The unused exhaust can leave without purchased cooling.
+ \item Using the rounded present input of 241 in the key, savings are $1\,880(241-65.8)0.08\simeq26\,350$ CHF/a. CU is unchanged.
+ \item Place the HP across the pinch. For the illustrated 90/25\,\cel{} levels the condenser supplies 66 and the evaporator takes 42. Hence $P_\text{el}=24$ and $COP_\text{HP}=66/24=2.75$.
+\end{enumerate}
+\resultplot{132}{W419. Plastics factory, stream data.}
+\resultplot{133}{W419. CCs at 20 K.}
+\resultplot{134}{W420. HEN at maximum HR.}
+\resultplot{135}{W421. Heat pump across the pinch.}
+
+\worked{7 Nutrient salt storage}{411--414}{422--423}
+\begin{enumerate}
+ \item Choose 90 and 50\,\cel{} inside the feasible range. The usable volume is $473.6/[1.2(90-50)]=9.87$ m$^3$. The tank costs $5\,700(9.87)^{0.71}\simeq28\,956$ CHF.
+ \item For HEX 1 the gaps are 9.6 and 49.6 K. LMTD $=24.4$ K. $k=(1/4\,000+1/2\,000)^{-1}=1\,333$ W/(m$^2$ K). Thus $A_1=237\,000/(1\,333\cdot24.4)=7.3$ m$^2$.
+ \item Repeat for the two discharging HEXs. Areas are 3.2 and 23.1 m$^2$. Use square metres for all three areas. Sum $4\,560A_i^{0.71}$ for the three units to obtain about 71\,510 CHF using the key's rounded values.
+ \item Annual savings $=473.6(576)(0.08+0.03)=30\,007$ CHF/a. Payback $=(28\,956+71\,510)/30\,007=3.35$ years.
+ \item A larger storage temperature difference reduces volume. Check whether an additional layer and HEXs become necessary.
+\end{enumerate}
+\resultplot{136}{W411. Storage and HEX data.}
+\resultplot{137}{W412. ISSP and storage temperatures.}
+\resultplot{138}{W412. Charging and discharging connections.}
 
 \end{multicols*}
 \end{document}
